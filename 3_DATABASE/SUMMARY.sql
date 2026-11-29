@@ -20581,7 +20581,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('He was happy to be done with his former job','Anh ấy rất hạnh phúc vì đã làm tốt với công việc cũ của mình','00:01:29.800','00:01:32.800','4000-essential-english-words-2-30');
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
 	('Rhino Reader The Map','Rhino Reader – Bản đồ','00:00:00.640','00:00:03.100','cec-rhino-readers-2-1'),
-	('RSay the sounds','Hãy đọc các âm','00:00:03.100','00:00:05.840','cec-rhino-readers-2-1'),
+	('Say the sounds','Hãy đọc các âm','00:00:03.100','00:00:05.840','cec-rhino-readers-2-1'),
 	('S, snake','Chữ S, con rắn','00:00:06.500','00:00:08.460','cec-rhino-readers-2-1'),
 	('Z, pigs','Chữ Z, những chú heo','00:00:08.460','00:00:10.940','cec-rhino-readers-2-1'),
 	('O, orange','Chữ O, quả cam','00:00:11.540','00:00:13.600','cec-rhino-readers-2-1'),
@@ -20611,7 +20611,10 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('To','Đến','00:01:05.210','00:01:06.310','cec-rhino-readers-2-1'),
 	('Has','Có','00:01:06.390','00:01:07.530','cec-rhino-readers-2-1'),
 	('Now let\'s read together','Bây giờ chúng ta cùng đọc nhé','00:01:08.130','00:01:10.170','cec-rhino-readers-2-1'),
-	('The Map Sam Has The Map Ben Has The Backpack Go on','Tấm bản đồ. Sam có tấm bản đồ. Ben có chiếc ba lô. Đi tiếp nào!','00:01:10.770','00:01:25.210','cec-rhino-readers-2-1'),
+	('The Map','Tấm bản đồ','00:01:10.770','00:01:12.100','cec-rhino-readers-2-1'),
+	('Sam has the map','Sam có tấm bản đồ','00:01:12.100','00:01:17.100','cec-rhino-readers-2-1'),
+	('Ben has the backpack','Ben có chiếc ba lô','00:01:17.100','00:01:23.100','cec-rhino-readers-2-1'),
+	('Go on','Đi tiếp nào!','000:01:23.100','00:01:25.210','cec-rhino-readers-2-1'),
 	('Go in','Đi vào trong','00:01:25.510','00:01:26.870','cec-rhino-readers-2-1'),
 	('Go up to the top','Đi lên đến đỉnh','00:01:27.210','00:01:30.810','cec-rhino-readers-2-1'),
 	('Go in the gap','Đi vào khe hở','00:01:31.290','00:01:34.630','cec-rhino-readers-2-1'),

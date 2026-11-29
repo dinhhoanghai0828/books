@@ -39,5 +39,5 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Go in the gap','Đi vào khe hở','00:01:31.290','00:01:34.630','cec-rhino-readers-2-1'),
 	('Hiss','Suỵt!','00:01:34.910','00:01:35.930','cec-rhino-readers-2-1'),
 	('Ben and Sam go back','Ben và Sam quay trở lại','00:01:36.570','00:01:39.690','cec-rhino-readers-2-1'),
-	('Mam','Mẹ','00:01:40.070','00:01:40.950','cec-rhino-readers-2-1'),
+	('Mum','Mẹ','00:01:40.070','00:01:40.950','cec-rhino-readers-2-1'),
 	('Ben and Sam dig in','Ben và Sam bắt đầu đào bới','00:01:41.530','00:01:45.130','cec-rhino-readers-2-1');
