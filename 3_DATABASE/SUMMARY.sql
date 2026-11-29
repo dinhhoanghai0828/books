@@ -473,7 +473,7 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 
 
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
-	(UUID(),'cec-rhino-readers-2-1','The map','Tấm bản đồ','cec-rhino-readers-2-1.mp3',NULL,'00:00:00.000','00:02:11.000','cec-rhino-readers-2',1,1,0,1);
+	(UUID(),'cec-rhino-readers-2-1','The map','Tấm bản đồ','CEC-RHINO-READERS-2-1.mp3',NULL,'00:00:00.000','00:02:11.000','cec-rhino-readers-2',1,1,0,1);
 	
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'4000-essential-english-words-1-1','The lion and the rabbit','Sư tử và thỏ','4000_ESSENTIAL_ENGLISH_WORDS_1_1.mp3',NULL,'00:00:00.000','00:02:11.000','4000-essential-english-words-1',1,1,0,1),
@@ -20579,6 +20579,46 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('"I want you to work for me"','Tôi muốn anh làm việc cho tôi','00:01:23.800','00:01:25.800','4000-essential-english-words-2-30'),
 	('The next day, Peter started his job at the bank','Ngày hôm sau, Peter bắt đầu công việc tại ngân hàng','00:01:25.800','00:01:29.800','4000-essential-english-words-2-30'),
 	('He was happy to be done with his former job','Anh ấy rất hạnh phúc vì đã làm tốt với công việc cũ của mình','00:01:29.800','00:01:32.800','4000-essential-english-words-2-30');
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+	('Rhino Reader The Map','Rhino Reader – Bản đồ','00:00:00.640','00:00:03.100','cec-rhino-readers-2-1'),
+	('RSay the sounds','Hãy đọc các âm','00:00:03.100','00:00:05.840','cec-rhino-readers-2-1'),
+	('S, snake','Chữ S, con rắn','00:00:06.500','00:00:08.460','cec-rhino-readers-2-1'),
+	('Z, pigs','Chữ Z, những chú heo','00:00:08.460','00:00:10.940','cec-rhino-readers-2-1'),
+	('O, orange','Chữ O, quả cam','00:00:11.540','00:00:13.600','cec-rhino-readers-2-1'),
+	('T, tea','Chữ T, trà','00:00:14.240','00:00:16.000','cec-rhino-readers-2-1'),
+	('D, drum','Chữ D, cái trống','00:00:16.600','00:00:18.540','cec-rhino-readers-2-1'),
+	('U, umbrella','Chữ U, chiếc ô','00:00:19.120','00:00:21.120','cec-rhino-readers-2-1'),
+	('N, nut','Chữ N, hạt quả khô','00:00:22.040','00:00:24.220','cec-rhino-readers-2-1'),
+	('M, meatballs','Chữ M, những viên thịt','00:00:24.880','00:00:27.540','cec-rhino-readers-2-1'),
+	('I, insect','Chữ I, côn trùng','00:00:27.880','00:00:29.960','cec-rhino-readers-2-1'),
+	('A, apple','Chữ A, quả táo','00:00:29.660','00:00:32.440','cec-rhino-readers-2-1'),
+	('B, bat','Chữ B, con dơi','00:00:33.340','00:00:35.600','cec-rhino-readers-2-1'),
+	('E, egg','Chữ E, quả trứng','00:00:36.000','00:00:38.120','cec-rhino-readers-2-1'),
+	('P, puppy','Chữ P, chú chó con','00:00:38.600','00:00:40.580','cec-rhino-readers-2-1'),
+	('H, house','Chữ H, ngôi nhà','00:00:41.080','00:00:43.100','cec-rhino-readers-2-1'),
+	('G, girl','Chữ G, bé gái','00:00:43.740','00:00:45.720','cec-rhino-readers-2-1'),
+	('Socks','Những đôi tất','00:00:47.740','00:00:48.900','cec-rhino-readers-2-1'),
+	('Kiss','Nụ hôn','00:00:50.570','00:00:51.490','cec-rhino-readers-2-1'),
+	('Read the focus words','Hãy đọc các từ trọng tâm','00:00:52.270','00:00:54.290','cec-rhino-readers-2-1'),
+	('Gap','Khe hở','00:00:54.450','00:00:55.550','cec-rhino-readers-2-1'),
+	('Hiss','Tiếng rít','00:00:56.070','00:00:57.070','cec-rhino-readers-2-1'),
+	('Back','Quay lại','00:00:57.590','00:00:58.670','cec-rhino-readers-2-1'),
+	('Backpack','Ba lô','00:00:59.110','00:01:00.310','cec-rhino-readers-2-1'),
+	('Read the sight words','Hãy đọc các từ nhận diện nhanh','00:01:00.770','00:01:02.730','cec-rhino-readers-2-1'),
+	('Has','Có','00:01:02.230','00:01:02.850','cec-rhino-readers-2-1'),
+	('The','Cái','00:01:03.130','00:01:03.850','cec-rhino-readers-2-1'),
+	('Go','Đi','00:01:03.830','00:01:05.150','cec-rhino-readers-2-1'),
+	('To','Đến','00:01:05.210','00:01:06.310','cec-rhino-readers-2-1'),
+	('Has','Có','00:01:06.390','00:01:07.530','cec-rhino-readers-2-1'),
+	('Now let\'s read together','Bây giờ chúng ta cùng đọc nhé','00:01:08.130','00:01:10.170','cec-rhino-readers-2-1'),
+	('The Map Sam Has The Map Ben Has The Backpack Go on','Tấm bản đồ. Sam có tấm bản đồ. Ben có chiếc ba lô. Đi tiếp nào!','00:01:10.770','00:01:25.210','cec-rhino-readers-2-1'),
+	('Go in','Đi vào trong','00:01:25.510','00:01:26.870','cec-rhino-readers-2-1'),
+	('Go up to the top','Đi lên đến đỉnh','00:01:27.210','00:01:30.810','cec-rhino-readers-2-1'),
+	('Go in the gap','Đi vào khe hở','00:01:31.290','00:01:34.630','cec-rhino-readers-2-1'),
+	('Hiss','Suỵt!','00:01:34.910','00:01:35.930','cec-rhino-readers-2-1'),
+	('Ben and Sam go back','Ben và Sam quay trở lại','00:01:36.570','00:01:39.690','cec-rhino-readers-2-1'),
+	('Mam','Mẹ','00:01:40.070','00:01:40.950','cec-rhino-readers-2-1'),
+	('Ben and Sam dig in','Ben và Sam bắt đầu đào bới','00:01:41.530','00:01:45.130','cec-rhino-readers-2-1');
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'economist-1','China approves the world\'s most expensive infrastructure project','Trung Quốc phê duyệt dự án cơ sở hạ tầng đắt nhất thế giới','NEWS_DAILY_NEW_01_ECONOMIST_001.mp3',NULL,'00:00:00.000','00:03:29.270','economist',1,0,1) */
 	('China','Trung Quốc','00:00:02.400','00:00:04.110','economist-1'),
