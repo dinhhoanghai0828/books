@@ -89,6 +89,7 @@ public class RunSQLComponent {
 
         // Thêm các file ENGLISH_*.sql theo format ENGLISH_<ROOT_PARENT>_<CATEGORY>.sql
         scripts.add(path + "ENGLISH_BOOK_4000_ESSENTIAL_ENGLISH_WORDS.sql");
+        scripts.add(path + "ENGLISH_BOOK_CEC-RHINO-READERS.sql");
         scripts.add(path + "ENGLISH_NEWS_NEWS.sql");
         scripts.add(path + "ENGLISH_PRESENTATION_TRO_CHUYEN_HANG_NGAY.sql");
         scripts.add(path + "ENGLISH_STORY_TRUYEN_CO_TICH.sql");
