@@ -41,6 +41,8 @@ INSERT INTO CATEGORIES(UUID, SLUG, ENG, VI, PARENT_SLUG, NUMBER) VALUES
 	(UUID(), 'esl-fast-upper-intermediate', 'Upper Intermediate (B2)', 'Upper Intermediate (B2)', 'esl-fast', NULL),
 /* ============================================================================================================================================================================================ */
     -- Sách
+	-- Sách - Sách trung tâm CEC
+	(UUID(), 'cec-rhino-readers', 'Trung tâm CEC', 'Trung tâm CEC', 'book', NULL),
 	-- Sách - Sách IELTS
 	(UUID(), 'ielts-books', 'Sách IELTS', 'Sách IELTS', 'book', NULL),
 	-- Sách - 4000 Essential English Words
@@ -100,7 +102,13 @@ INSERT INTO BOOKS(UUID,SLUG,ENG,VI,AUTHOR,DESCRIPTION,CATEGORY_SLUG,IMG,NUMBER) 
 	/* tro-chuyen-hang-ngay */
 	(UUID(),'dhar-mann-studio','Dhar Mann Studio','Dhar Mann Studio','Nhiều tác giả','Các cuộc hội thoại ngắn thường ngày','tro-chuyen-hang-ngay','DHAR_MANN_STUDIO.png',1),
 
-	
+/* ============================================================================================================================================================================================ */
+    -- Sách
+	-- Sách - Sách trung tâm CEC
+	(UUID(),'cec-rhino-readers-1','Rhino Readers 1','Rhino Readers tập 1','Nhiều tác giả','Tập đọc','cec-rhino-readers','CEC_RHINO_READERS_1.png',1),
+	(UUID(),'cec-rhino-readers-2','Rhino Readers 2','Rhino Readers tập 2','Nhiều tác giả','Tập đọc','cec-rhino-readers','CEC_RHINO_READERS_2.png',2),
+
+	-- Sách - 4000 Essential English Words
 	(UUID(),'4000-essential-english-words-1','4000 Essential English Words 1','4000 từ Tiếng Anh quan trọng tập 1','Nadin Miles & Artur Krotkov','Sách 4000 từ tiếng anh thông dụng','4000-essential-english-words','4000_ESSENTIAL_ENGLISH_WORDS_1.png',1),
 	(UUID(),'4000-essential-english-words-2','4000 Essential English Words 2','4000 từ Tiếng Anh quan trọng tập 2','Nadin Miles & Artur Krotkov','Sách 4000 từ tiếng anh thông dụng','4000-essential-english-words','4000_ESSENTIAL_ENGLISH_WORDS_2.png',1),
 	(UUID(),'4000-essential-english-words-3','4000 Essential English Words 3','4000 từ Tiếng Anh quan trọng tập 3','Nadin Miles & Artur Krotkov','Sách 4000 từ tiếng anh thông dụng','4000-essential-english-words','4000_ESSENTIAL_ENGLISH_WORDS_3.png',1),
@@ -232,6 +240,10 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'4000-essential-english-words-6-29','The Shortcut','Đường tắt','4000_ESSENTIAL_ENGLISH_WORDS_6_29.mp3',NULL,'00:00:00.000','00:01:50.300','4000-essential-english-words',0,0,0,179),
 	(UUID(),'4000-essential-english-words-6-30','The Mad Hatter','Thợ làm mũ điên','4000_ESSENTIAL_ENGLISH_WORDS_6_30.mp3',NULL,'00:00:00.000','00:01:57.000','4000-essential-english-words',0,0,0,180);
 
+
+INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
+	(UUID(),'cec-rhino-readers-2-1','The map','Tấm bản đồ','CEC-RHINO-READERS-2-1.mp3',NULL,'00:00:00.000','00:02:11.000','cec-rhino-readers-2',1,1,0,1);
+	
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'4000-essential-english-words-1-1','The lion and the rabbit','Sư tử và thỏ','4000_ESSENTIAL_ENGLISH_WORDS_1_1.mp3',NULL,'00:00:00.000','00:02:11.000','4000-essential-english-words-1',1,1,0,1),
 	(UUID(),'4000-essential-english-words-1-2','The laboratory','Phòng thí nghiệm','4000_ESSENTIAL_ENGLISH_WORDS_1_2.mp3',NULL,'00:00:00.000','00:02:13.800','4000-essential-english-words-1',1,1,0,2),
