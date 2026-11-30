@@ -11696,6 +11696,8 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('scarf','khăn troàng'),
 	('scary','rùng rợn'),
 	('scary','sợ'),
+	('scary','đáng sợ'),
+	('scary','đáng sợ quá'),
 	('scattered to the wind','bị phân tán'),
 	('scenarios','tình huống'),
 	('scene','cảnh'),
