@@ -240,10 +240,6 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'4000-essential-english-words-6-29','The Shortcut','Đường tắt','4000_ESSENTIAL_ENGLISH_WORDS_6_29.mp3',NULL,'00:00:00.000','00:01:50.300','4000-essential-english-words',0,0,0,179),
 	(UUID(),'4000-essential-english-words-6-30','The Mad Hatter','Thợ làm mũ điên','4000_ESSENTIAL_ENGLISH_WORDS_6_30.mp3',NULL,'00:00:00.000','00:01:57.000','4000-essential-english-words',0,0,0,180);
 
-
-INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
-	(UUID(),'cec-rhino-readers-2-1','The map','Tấm bản đồ','CEC-RHINO-READERS-2-1.mp3',NULL,'00:00:00.000','00:02:11.000','cec-rhino-readers-2',1,1,0,1);
-	
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'4000-essential-english-words-1-1','The lion and the rabbit','Sư tử và thỏ','4000_ESSENTIAL_ENGLISH_WORDS_1_1.mp3',NULL,'00:00:00.000','00:02:11.000','4000-essential-english-words-1',1,1,0,1),
 	(UUID(),'4000-essential-english-words-1-2','The laboratory','Phòng thí nghiệm','4000_ESSENTIAL_ENGLISH_WORDS_1_2.mp3',NULL,'00:00:00.000','00:02:13.800','4000-essential-english-words-1',1,1,0,2),
@@ -314,6 +310,9 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'animatters-3','I accidentally sent an embarrassing photo to my CEO','Tôi vô tình gửi một bức ảnh đáng xấu hổ cho CEO của mình','STORIES_ADULT_STORY_01_ANIMATERS_003.mp3',NULL,'00:00:00.120','00:10:10.000','animatters',0,0,0,3),
 	(UUID(),'animatters-4','I fell in love with my husband\'s best friend','Tôi đã yêu người bạn thân nhất của chồng tôi','STORIES_ADULT_STORY_01_ANIMATERS_004.mp3',NULL,'00:00:00.120','00:10:10.000','animatters',0,0,0,4),
 	(UUID(),'animatters-5','I Went To A Millionaire\'s Bedroom To Save The Love Of My Life','Tôi đã vào phòng ngủ của một triệu phú để cứu tình yêu của đời mình','STORIES_ADULT_STORY_01_ANIMATERS_005.mp3',NULL,'00:00:00.120','00:10:15.300','animatters',0,0,0,5);
+
+INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
+	(UUID(),'cec-rhino-readers-2-1','The map','Tấm bản đồ','CEC-RHINO-READERS-2-1.mp3',NULL,'00:00:00.000','00:02:11.000','cec-rhino-readers-2',1,1,0,1);
 
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'dhar-mann-studio-1','Mean girls reject teen from tiktok dance group, they live to regret their decision','Những cô gái kiêu kỳ từ chối cô thiếu niên tham gia nhóm nhảy TikTok, họ phải hối hận vì quyết định này','CONVERSATIONS_DAILY_CONVERSATION_01_DHAR_MANN_STUDIO_001.mp3',NULL,'00:00:00.000','00:05:24.290','dhar-mann-studio',0,0,0,1),
@@ -2005,7 +2004,7 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'little-cat-tire-town-school-4','Crash!','Vụ va chạm!','LITTLE_CAT_TIRE_TOWN_SCHOOL_4.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,4),
 	(UUID(),'little-cat-tire-town-school-5','Field Trip','Chuyến tham quan','LITTLE_CAT_TIRE_TOWN_SCHOOL_5.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,5),
 	(UUID(),'little-cat-tire-town-school-6','The Car Wash','Tiệm rửa xe','LITTLE_CAT_TIRE_TOWN_SCHOOL_6.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,6),
-	(UUID(),'little-cat-tire-town-school-7','Eddy in the Car Wash','Eddy ở tiệm rửa xe','LITTLE_CAT_TIRE_TOWN_SCHOOL_7.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,7),
+	(UUID(),'little-cat-tire-town-school-7','Eddy in the Car Wash','Eddy ở tiệm rửa xe','LITTLE_CAT_TIRE_TOWN_SCHOOL_7.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,7),
 	(UUID(),'little-cat-tire-town-school-8','Poppy Is Scared','Poppy sợ hãi','LITTLE_CAT_TIRE_TOWN_SCHOOL_8.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,8),
 	(UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,9),
 	(UUID(),'little-cat-tire-town-school-10','Safety Class','Lớp học an toàn','LITTLE_CAT_TIRE_TOWN_SCHOOL_10.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,10),
