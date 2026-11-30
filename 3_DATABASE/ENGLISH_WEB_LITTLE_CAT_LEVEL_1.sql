@@ -196,7 +196,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Poppy frowned','Poppy cau mày','00:02:16.100','00:02:18.380','little-cat-tire-town-school-7'),
 	('"I am not going in there!"','"Tớ không vào trong đó đâu!"','00:02:18.460','00:02:21.400','little-cat-tire-town-school-7'),
 
-	/* (UUID(),'little-cat-tire-town-school-8','Poppy Is Scared','Poppy sợ hãi','LITTLE_CAT_TIRE_TOWN_SCHOOL_8.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,8) */
+	/* (UUID(),'little-cat-tire-town-school-8','Poppy Is Scared','Poppy sợ hãi','LITTLE_CAT_TIRE_TOWN_SCHOOL_8.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,8) */
 	('Tire Town School - Episode 8: Poppy is Scared','Trường học Tire Town - Tập 8: Poppy sợ hãi','00:00:01.610','00:00:06.630','little-cat-tire-town-school-8'),
 	('Poppy looked at the noisy building','Poppy nhìn tòa nhà ồn ào trước mặt','00:00:17.430','00:00:20.170','little-cat-tire-town-school-8'),
 	('"I\'m not going in," she said','"Tớ không vào trong đâu," cô nàng nói','00:00:23.910','00:00:27.070','little-cat-tire-town-school-8'),
@@ -213,8 +213,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('"Hmm," said Poppy','"Ừm..." Poppy đáp','00:01:18.880','00:01:21.540','little-cat-tire-town-school-8'),
 	('Water is kind of fun','Nước cũng khá là vui đấy chứ!','00:01:21.760','00:01:24.300','little-cat-tire-town-school-8'),
 	('"There are bubbles," said Eddy','"Ở đó còn có cả bong bóng nữa," Eddy nói','00:01:35.960','00:01:38.940','little-cat-tire-town-school-8'),
-	('Poppy\'s eyes got wide','Mắt Poppy mở to đầy thích thú','00:01:39.820','00:01:42.220','little-cat-tire-town-school-8'),
-	('"Bubbles!" she said','"Bong bóng ư!" cô nàng reo lên','00:01:41.720','00:01:45.040','little-cat-tire-town-school-8'),
+	('Poppy\'s eyes got wide','Mắt Poppy mở to đầy thích thú','00:01:39.820','00:01:42.200','little-cat-tire-town-school-8'),
+	('"Bubbles!" she said','"Bong bóng ư!" cô nàng reo lên','00:01:42.200','00:01:45.040','little-cat-tire-town-school-8'),
 	('I love bubbles','Tớ thích bong bóng lắm!','00:01:46.820','00:01:49.220','little-cat-tire-town-school-8'),
 	('Honk, honk!','Bíp, bíp!','00:01:49.740','00:01:51.180','little-cat-tire-town-school-8'),
 	('Poppy raced into the car wash','Poppy phóng nhanh vào tiệm rửa xe','00:01:52.960','00:01:55.340','little-cat-tire-town-school-8'),
@@ -589,7 +589,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('But you can\'t always play','Nhưng cháu không thể lúc nào cũng chỉ lo chơi được','00:02:01.000','00:02:03.500','little-cat-tire-town-school-20'),
 	('You must take care of yourself','Cháu phải biết tự chăm sóc bản thân mình','00:02:03.000','00:02:06.120','little-cat-tire-town-school-20'),
 	('Okay, said Poppy','Vâng ạ! Poppy đáp','00:02:07.200','00:02:09.700','little-cat-tire-town-school-20'),
-	('Then she raced over to Eddie','Sau đó, cô bé nhanh chóng chạy đến chỗ Eddie','00:02:12.240','00:02:14.960','little-cat-tire-town-school-20'),
+	('Then she raced over to Eddie','Sau đó, cô bé lao nhanh đến chỗ Eddie','00:02:12.240','00:02:14.960','little-cat-tire-town-school-20'),
 	('Dad, said Poppy','Bố ơi! Poppy gọi','00:02:19.620','00:02:22.080','little-cat-tire-town-school-20'),
 	('You\'re it!','Bố phải đuổi bắt con nhé!','00:02:22.400','00:02:23.540','little-cat-tire-town-school-20');
 
