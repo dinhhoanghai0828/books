@@ -93,6 +93,8 @@ public class RunSQLComponent {
         scripts.add(path + "ENGLISH_NEWS_NEWS.sql");
         scripts.add(path + "ENGLISH_PRESENTATION_TRO_CHUYEN_HANG_NGAY.sql");
         scripts.add(path + "ENGLISH_STORY_TRUYEN_CO_TICH.sql");
+        scripts.add(path + "ENGLISH_STORY_CHUYEN_NGAN.sql");
+
         scripts.add(path + "ENGLISH_STORY_TRUYEN_CUOC_SONG.sql");
         scripts.add(path + "ENGLISH_STORY_TRUYEN_KINH_DI.sql");
         scripts.add(path + "ENGLISH_STORY_TRUYEN_TRUYEN_CAM_HUNG.sql");

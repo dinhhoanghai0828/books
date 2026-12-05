@@ -87,6 +87,7 @@ INSERT INTO BOOKS(UUID,SLUG,ENG,VI,AUTHOR,DESCRIPTION,CATEGORY_SLUG,IMG,NUMBER) 
 	(UUID(),'nightmare-tales','Nightmare Tales','Câu chuyện lúc nửa đêm','Patreon','Những câu chuyện ngắn kinh dị lúc nửa đêm','truyen-kinh-di','NIGHTMARE_TALES.png', 1),
 	-- Truyện - Truyện cổ tích
 	(UUID(),'english-fairy-tales','English Fairy Tales','Chuyện Cổ Tích','Nhiều tác giả','Những câu chuyện cổ tích','truyen-co-tich','ENGLISH_FAIRY_TALES.png', 1),
+	(UUID(),'short-story','Short Story','Truyện ngắn','Nhiều tác giả','Những câu chuyện cổ tích','truyen-co-tich','SHORT_STORY.png', 1),
 	-- Truyện - Truyện tuổi teen
 	(UUID(),'your-animated-story-show','Your Animated Story Show','Chương trình hoạt hình','Nhiều tác giả','Những câu chuyện tuổi teen về tình yêu, gia đình, tình bạn và những mối quan hệ trong cuộc sống','truyen-tuoi-teen','YOUR_ANIMATED_STORY_SHOW.png', 2),
 	-- Truyện - Truyện cuộc sống
@@ -2078,6 +2079,10 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'nightmare-tales-4','The hotel','Khách sạn','STORIES_HORROR_STORY_01_NIGHTMARE_TALE_004.mp3',NULL,'00:00:06.020','00:04:57.620','nightmare-tales',0,0,0,4),
 	(UUID(),'nightmare-tales-5','The Nanny','Người Giữ Trẻ','STORIES_HORROR_STORY_01_NIGHTMARE_TALE_005.mp3',NULL,'00:00:06.020','00:04:57.620','nightmare-tales',0,0,0,5),
 	(UUID(),'nightmare-tales-6','The dinner','Quán ăn','STORIES_HORROR_STORY_01_NIGHTMARE_TALE_006.mp3',NULL,'00:00:06.020','00:04:57.620','nightmare-tales',0,0,0,6);
+
+INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
+	(UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,0,1),
+	(UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,0,1);
 
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'tedtalks-1','What do all languages have in common?','Tất cả các ngôn ngữ có điểm chung gì?','CONVERSATIONS_ACADEMIC_CONVERSATION_01_TEDTALKS_001.mp3',NULL,'00:00:06.000','00:05:01.121','tedtalks',0,0,0,1),
