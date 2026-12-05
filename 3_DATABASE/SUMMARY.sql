@@ -4646,6 +4646,7 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('capacity','tư cách'),
 	('capacity','vai trò'),
 	('capacity of','công suất của'),
+	('cape','áo choàng'),
 	('capital','thủ đô'),
 	('captain','thuyền trưởng'),
 	('captain','đội trưởng'),
@@ -9126,6 +9127,7 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('honored','vinh hạnh'),
 	('honour','danh tiếng'),
 	('honour','vinh dự'),
+	('hood','mũ trùm đầu'),
 	('hoof','móng'),
 	('hoops','vòng'),
 	('hop','nhảy'),
@@ -18023,6 +18025,7 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('woke up','tỉnh dậy'),
 	('woke up','tỉnh giấc'),
 	('woke up','đánh thức'),
+	('wolf','sói'),
 	('woman','bà'),
 	('woman','cô gái'),
 	('woman','nữ'),
@@ -21398,76 +21401,6 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('And when you share my videos, you\'re helping to change lives as well','Và khi bạn chia sẻ video của tôi, bạn cũng đang giúp thay đổi cuộc sống','00:08:08.080','00:08:12.020','dhar-mann-studio-3'),
 	('Thank you guys, and I\'ll see you in the next video','Cảm ơn các bạn, và tôi sẽ gặp lại các bạn trong video tiếp theo','00:08:12.400','00:08:15.260','dhar-mann-studio-3');
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,1) */
-	('Once, a girl lived with her mother near the woods','Ngày xửa ngày xưa, có một cô bé sống cùng mẹ gần khu rừng','00:00:00.440','00:00:04.020','short-story-1'),
-	('She often wore a red cape with a hood, so people called her Little Red Riding Hood','Cô bé thường mặc chiếc áo choàng đỏ có mũ trùm đầu, vì thế mọi người gọi cô là Cô Bé Quàng Khăn Đỏ','00:00:04.040','00:00:10.820','short-story-1'),
-	('One day, Little Red Riding Hood\'s mother asked her to bring some soup to her grandma','Một hôm, mẹ của Cô Bé Quàng Khăn Đỏ nhờ cô mang một ít súp đến cho bà ngoại','00:00:11.080','00:00:17.640','short-story-1'),
-	('Mother said, Go straight to your grandma\'s house and don\'t talk to strangers','Mẹ dặn: "Con cứ đi thẳng đến nhà bà ngoại và đừng nói chuyện với người lạ nhé!"','00:00:17.600','00:00:23.540','short-story-1'),
-	('Little Red Riding Hood promised and left home','Cô Bé Quàng Khăn Đỏ hứa với mẹ rồi lên đường','00:00:23.820','00:00:27.720','short-story-1'),
-	('On the path, Little Red Riding Hood met a wolf','Trên đường đi, Cô Bé Quàng Khăn Đỏ gặp một con sói','00:00:33.610','00:00:38.010','short-story-1'),
-	('Where are you going?','Cháu đang đi đâu vậy?','00:00:37.990','00:00:40.130','short-story-1'),
-	('the wolf asked','Con sói hỏi','00:00:40.010','00:00:41.690','short-story-1'),
-	('I am going to my grandma\'s house at the end of this path','Cháu đang đến nhà bà ngoại ở cuối con đường này ạ','00:00:41.470','00:00:45.850','short-story-1'),
-	('The wolf pointed at some flowers and said, Why don\'t you pick some flowers for your grandma?','Con sói chỉ vào mấy bông hoa rồi nói: "Sao cháu không hái một ít hoa tặng bà ngoại nhỉ?"','00:00:46.310','00:00:53.170','short-story-1'),
-	('That\'s a good idea','Ý hay đấy ạ!','00:00:53.670','00:00:55.630','short-story-1'),
-	('She will love it','Bà chắc chắn sẽ thích lắm','00:00:55.490','00:00:57.310','short-story-1'),
-	('As Little Red Riding Hood picked flowers, the wolf ran to grandma\'s house','Trong lúc Cô Bé Quàng Khăn Đỏ mải mê hái hoa, con sói chạy thật nhanh đến nhà bà ngoại','00:00:58.070','00:01:07.150','short-story-1'),
-	('I will eat grandma first, then I will wait and eat the girl','Ta sẽ ăn thịt bà ngoại trước, sau đó đợi cô bé đến rồi ăn thịt luôn','00:01:07.410','00:01:12.590','short-story-1'),
-	('The wolf went into the house and swallowed grandma at once','Con sói vào nhà và nuốt chửng bà ngoại ngay lập tức','00:01:13.530','00:01:18.290','short-story-1'),
-	('Then, it decided to put on grandma\'s clothes and wait for Little Red Riding Hood','Sau đó, nó quyết định mặc quần áo của bà ngoại rồi chờ Cô Bé Quàng Khăn Đỏ đến','00:01:18.330','00:01:24.450','short-story-1'),
-	('Soon, Little Red Riding Hood came in the house','Chẳng bao lâu sau, Cô Bé Quàng Khăn Đỏ bước vào nhà','00:01:25.130','00:01:29.230','short-story-1'),
-	('Seeing grandma in bed, she thought, Grandma looks very strange today','Thấy bà đang nằm trên giường, cô bé thầm nghĩ: "Hôm nay bà trông lạ quá!"','00:01:30.360','00:01:36.780','short-story-1'),
-	('Grandma, your ears are very big today','Bà ơi, hôm nay tai bà to quá!','00:01:37.220','00:01:40.960','short-story-1'),
-	('My big ears can hear you better, sweetie','Tai to thì bà có thể nghe cháu rõ hơn đấy, cháu yêu','00:01:41.180','00:01:45.220','short-story-1'),
-	('Grandma, your hands are very big today','Bà ơi, hôm nay tay bà to quá!','00:01:45.660','00:01:49.480','short-story-1'),
-	('My big hands can hug you better, sweetie','Tay to thì bà có thể ôm cháu thật chặt đấy, cháu yêu','00:01:51.480','00:01:55.960','short-story-1'),
-	('Grandma, your mouth is very big today','Bà ơi, hôm nay miệng bà to quá!','00:01:58.240','00:02:02.340','short-story-1'),
-	('My big mouth can eat you better','Miệng to thì ta mới ăn thịt cháu dễ dàng hơn chứ!','00:02:02.920','00:02:07.120','short-story-1'),
-	('Right away, the wolf jumped up and swallowed the girl whole','Ngay lập tức, con sói bật dậy và nuốt chửng cô bé','00:02:07.580','00:02:12.200','short-story-1'),
-	('After the big meal, it fell asleep on grandma\'s bed','Sau bữa ăn no nê, nó nằm ngủ thiếp đi trên giường của bà ngoại','00:02:12.500','00:02:16.840','short-story-1'),
-	('Just then, a huntsman passed by the house and heard the wolf snoring','Đúng lúc đó, một người thợ săn đi ngang qua nhà và nghe thấy tiếng ngáy của con sói','00:02:18.020','00:02:23.680','short-story-1'),
-	('He went inside and used his knife to cut open the wolf\'s big belly','Ông bước vào nhà và dùng dao rạch bụng con sói','00:02:23.720','00:02:28.940','short-story-1'),
-	('Little Red Riding Hood and Grandma were saved by the huntsman','Cô Bé Quàng Khăn Đỏ và bà ngoại đã được người thợ săn cứu thoát','00:02:29.720','00:02:35.040','short-story-1'),
-	('From then on, Little Red Riding Hood never spoke to strangers','Kể từ đó, Cô Bé Quàng Khăn Đỏ không bao giờ nói chuyện với người lạ nữa','00:02:35.680','00:02:41.040','short-story-1'),
-
-	/* (UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,1) */
-	('Once upon a time, on a cold New Year\'s Eve, a little girl walked alone in the snow','Ngày xửa ngày xưa, vào một đêm giao thừa giá rét, có một cô bé lầm lũi bước đi một mình giữa trời tuyết','00:00:00.160','00:00:07.660','short-story-2'),
-	('She wore a thin dress and carried a small bundle of matches in her hand','Cô bé mặc một chiếc váy mỏng manh và cầm trên tay một bó diêm nhỏ','00:00:07.640','00:00:14.040','short-story-2'),
-	('So cold!','Lạnh quá!','00:00:13.940','00:00:15.960','short-story-2'),
-	('Please buy my matches!','Xin hãy mua diêm giúp cháu!','00:00:16.040','00:00:18.520','short-story-2'),
-	('People passed by quickly','Mọi người vội vã đi ngang qua','00:00:18.920','00:00:21.700','short-story-2'),
-	('Some didn\'t even look at her','Có người thậm chí còn chẳng buồn nhìn cô bé','00:00:22.120','00:00:24.600','short-story-2'),
-	('Others shook their heads','Những người khác thì chỉ lắc đầu','00:00:24.980','00:00:27.300','short-story-2'),
-	('I can\'t go home','Mình không thể về nhà được','00:00:26.800','00:00:30.260','short-story-2'),
-	('Father will be angry if I don\'t sell anything','Nếu không bán được que diêm nào, cha sẽ nổi giận mất','00:00:30.400','00:00:34.040','short-story-2'),
-	('She sat quietly, watching the lights in the windows','Cô bé lặng lẽ ngồi xuống, ngắm nhìn ánh đèn le lói qua những ô cửa sổ','00:00:34.420','00:00:38.860','short-story-2'),
-	('Families were warm inside','Bên trong những ngôi nhà, các gia đình đang quây quần ấm áp bên nhau','00:00:39.380','00:00:42.100','short-story-2'),
-	('Just one match to warm my fingers','Chỉ cần đốt một que diêm thôi, để sưởi ấm những ngón tay của mình','00:00:42.140','00:00:47.480','short-story-2'),
-	('In the flame, she saw a bright iron stove','Trong ánh lửa, cô bé nhìn thấy một chiếc lò sưởi bằng sắt sáng rực','00:00:50.170','00:00:54.950','short-story-2'),
-	('The fire danced, warming her hands','Ngọn lửa bập bùng, sưởi ấm đôi bàn tay cô bé','00:00:55.030','00:00:58.670','short-story-2'),
-	('The flame went out','Ngọn lửa vụt tắt','00:00:58.170','00:01:00.650','short-story-2'),
-	('The stove disappeared','Chiếc lò sưởi cũng biến mất','00:01:00.630','00:01:02.710','short-story-2'),
-	('It was cold again','Trời lại trở nên lạnh buốt','00:01:02.810','00:01:04.690','short-story-2'),
-	('She lit a second match','Cô bé quẹt que diêm thứ hai','00:01:04.790','00:01:07.310','short-story-2'),
-	('This time, she saw a big table full of food','Lần này, cô bé nhìn thấy một chiếc bàn lớn đầy ắp thức ăn','00:01:07.510','00:01:12.610','short-story-2'),
-	('So delicious!','Trông ngon quá!','00:01:12.870','00:01:15.470','short-story-2'),
-	('The match burned out','Que diêm cháy hết','00:01:16.590','00:01:18.790','short-story-2'),
-	('The food was gone','Thức ăn cũng biến mất','00:01:18.590','00:01:20.830','short-story-2'),
-	('Her stomach rumbled','Bụng cô bé réo lên vì đói','00:01:21.150','00:01:23.110','short-story-2'),
-	('She lit a third match','Cô bé quẹt que diêm thứ ba','00:01:23.750','00:01:27.110','short-story-2'),
-	('A tall Christmas tree appeared, shining with candles','Một cây thông Noel cao lớn hiện ra, lung linh ánh nến','00:01:29.490','00:01:34.210','short-story-2'),
-	('So beautiful!','Đẹp quá!','00:01:34.570','00:01:36.750','short-story-2'),
-	('She lit another match','Cô bé lại quẹt thêm một que diêm nữa','00:01:37.370','00:01:40.430','short-story-2'),
-	('This time, she saw her kind grandmother smiling at her','Lần này, cô bé nhìn thấy người bà hiền hậu đang mỉm cười với mình','00:01:40.830','00:01:46.230','short-story-2'),
-	('Her grandmother looked warm and gentle','Bà trông thật ấm áp và dịu dàng','00:01:46.270','00:01:49.550','short-story-2'),
-	('Grandma, please take me with you','Bà ơi, xin hãy đưa cháu đi cùng với bà','00:01:49.810','00:01:53.550','short-story-2'),
-	('Come, my dear','Lại đây nào, cháu yêu của bà','00:01:53.050','00:01:56.190','short-story-2'),
-	('I\'ll take you to a better place','Bà sẽ đưa cháu đến một nơi tốt đẹp hơn','00:01:56.170','00:01:59.610','short-story-2'),
-	('The next morning, people found the little girl in the snow','Sáng hôm sau, mọi người tìm thấy cô bé nằm giữa trời tuyết','00:02:00.610','00:02:06.050','short-story-2'),
-	('She fell into a deep, cold sleep','Cô bé đã chìm vào một giấc ngủ sâu giữa giá lạnh','00:02:06.010','00:02:09.749','short-story-2'),
-	('In the sky, the little girl flew with her grandmother','Trên bầu trời, cô bé bay đi cùng bà ngoại','00:02:09.910','00:02:14.850','short-story-2'),
-	('And in that place of light, she was never cold, never hungry, and never alone again','Và ở nơi tràn ngập ánh sáng ấy, cô bé sẽ không bao giờ còn phải chịu lạnh, chịu đói hay cô đơn thêm một lần nào nữa','00:02:15.110','00:02:25.070','short-story-2'),
-
 	/* (UUID(),'english-fairy-tales-1','An Eternal Winter','Mùa đông vĩnh cửu','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_001.mp3',NULL,'00:00:05.300','00:15:11.000','english-fairy-tales',1,0,1) */
 	('Once upon a time, far away at the foot of a hill, in a humble farming village, there lived a jovial young girl by the name of Elsa','Ngày xửa ngày xưa, xa xa dưới chân núi nọ, ở một ngôi làng thuần nông bình thường, có một cô gái trẻ vui tính tên là Elsa','00:00:10.000','00:00:20.560','english-fairy-tales-1'),
 	('She lived with her foster family, but Elsa didn\'t know that','Cô sống cùng cha mẹ nuôi, nhưng Elsa không hề hay biết','00:00:20.560','00:00:24.971','english-fairy-tales-1'),
@@ -21981,11 +21914,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Love does conquer all','Tình yêu đã vượt qua tất cả','00:12:41.590','00:12:42.770','english-fairy-tales-3'),
 	('True love, that is, not a mere fad','Tình yêu đích thực, chứ không phải chỉ là nhất thời','00:12:43.270','00:12:45.610','english-fairy-tales-3'),
 	('And so it was, Prince Merliflor gave up his fickle ways and became a committed, focused man','Và thế là, Hoàng tử Merliflor đã từ bỏ tính hay thay đổi và trở thành một người đàn ông chú tâm và tận tụy','00:12:45.790','00:12:53.310','english-fairy-tales-3'),
-	('And together, Prince Merliflor and Princess Rosanella lived happily ever after','Và cùng nhau, Hoàng tử Merliflor và Công chúa Rosanella sống hạnh phúc mãi mãi về sau','00:12:53.310','00:13:00.050','english-fairy-tales-3');
+	('And together, Prince Merliflor and Princess Rosanella lived happily ever after','Và cùng nhau, Hoàng tử Merliflor và Công chúa Rosanella sống hạnh phúc mãi mãi về sau','00:12:53.310','00:13:00.050','english-fairy-tales-3'),
 
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-4','The gardener','Người làm vườn','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_004.mp3',NULL,'00:00:05.600','00:15:51.170','english-fairy-tales',0,0,4) */
 	('The gardener','Người làm vườn','00:00:05.000','00:00:07.000','english-fairy-tales-4'),
 	('Five miles from the hustle-bustle of the city of London, there was a small town, quiet, lush and beautiful, where great noblemen and ministers held their summer mansions','Cách thành phố Luân Đôn đông đúc nhộn nhịp năm dặm, có một thị trấn nhỏ, bình lặng, xanh tươi và xinh đẹp nơi giới quý tộc và các quan đại thần sở hữu các dinh thự mùa hè','00:00:07.000','00:00:19.580','english-fairy-tales-4'),
@@ -22336,8 +22266,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Yes, it\'s only fitting','Phải, như vậy hợp lý nhất','00:10:01.960','00:10:03.800','english-fairy-tales-5'),
 	('Both couples got married at the royal altar','Cả hai cặp đôi đã kết hôn tại điện thờ hoàng gia','00:10:03.800','00:10:09.780','english-fairy-tales-5'),
 	('Kate is rewarded as promised in gold coins and in love','Kate được thưởng như đã hứa bằng những đồng vàng và tình yêu','00:10:14.510','00:10:17.850','english-fairy-tales-5'),
-	('And they all lived happily ever after','Và tất cả họ đều sống hạnh phúc mãi mãi về sau','00:10:18.290','00:10:20.750','english-fairy-tales-5'),
+	('And they all lived happily ever after','Và tất cả họ đều sống hạnh phúc mãi mãi về sau','00:10:18.290','00:10:20.750','english-fairy-tales-5');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-6','Touch Wood','Chạm vào gỗ - May mắn','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_006.mp3',NULL,'00:00:00.000','00:14:36.000','english-fairy-tales',0,0,6) */
 	('So so glad that the gloomy days are behind us. Touch Wood','Thật là mừng vì những ngày u ám đã đi qua. Chạm gỗ','00:00:00.000','00:00:00.000','english-fairy-tales-6'),
 	('Daddy, why did you do that?','Bố ơi, sao bố lại làm thế?','00:00:00.000','00:00:00.000','english-fairy-tales-6'),
@@ -22677,11 +22610,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Yes','Đúng','00:00:00.000','00:00:00.000','english-fairy-tales-8'),
 	('That\'s where he hid himself','Đó là nơi anh ta ẩn mình','00:00:00.000','00:00:00.000','english-fairy-tales-8'),
 	('And if you look carefully you might still see him hiding there today','Và nếu bạn nhìn kỹ bà có thể vẫn thấy anh ấy trốn ở đó hôm nay','00:00:00.000','00:00:00.000','english-fairy-tales-8'),
-	('But you will never see him crazy about beans anymore','Nhưng bạn sẽ không bao giờ thấy anh ấy phát cuồng vì đậu nữa','00:00:00.000','00:00:00.000','english-fairy-tales-8');
+	('But you will never see him crazy about beans anymore','Nhưng bạn sẽ không bao giờ thấy anh ấy phát cuồng vì đậu nữa','00:00:00.000','00:00:00.000','english-fairy-tales-8'),
 
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-9','The shrew farmer','Người nông dân thông minh','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_009.mp3',NULL,'null','null','english-fairy-tales',0,0,9) */
 	('Once upon a time, there lived a farmer who worked far from his home in the fields of a rich baron','Ngày xửa ngày có một anh nông dân phải làm việc xa nhà ngoài các cánh đồng của một nam tước giàu có','00:00:00.000','00:00:00.000','english-fairy-tales-9'),
 	('In the past, gangs of bandits hid in the mountains rising behind the plains but the emperor has sent his soldiers to find and kill the thieves and now the area was safe and quite','Vào thời xa xưa, các toán cướp thường lẩn trốn trong các dãy núi nhô lên ở phía sau các vùng đồng bằng nhưng hoàng đế đã đưa quân đi tìm và giết bọn cướp, và giờ đây cả vùng đã an toàn và bình yên','00:00:00.000','00:00:00.000','english-fairy-tales-9'),
@@ -22902,8 +22832,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('The nurse restores to Rosette all her dresses and jewels and the bushel of gold pieces','Mụ vú em trả lại cho Rosette toàn bộ váy, đồ nữ trang và một giỏ những thỏi vàng','00:13:06.610','00:13:12.510','english-fairy-tales-10'),
 	('The king of the peacocks made ample amends to the king and prince for the way in which they had been treated','Vua công đã đền bù thỏa đáng cho vua và hoàng tử vì những gì họ bị đối xử','00:13:13.250','00:13:19.830','english-fairy-tales-10'),
 	('The wedding was held at once, and they all lived happily ever after','Hôn lễ được tổ chức ngay lập tức và tất cả họ sống hạnh phúc mãi mãi về sau','00:13:20.910','00:13:26.470','english-fairy-tales-10'),
-	('Even Frisk, who enjoyed the greatest luxuries and grandest treats, lived happily ever after','Ngay cả Frisk, cũng được hưởng những thứ xa xỉ và những món ăn tuyệt vời nhất, sống hạnh phúc mãi mãi về sau','00:13:26.870','00:13:34.910','english-fairy-tales-10'),
+	('Even Frisk, who enjoyed the greatest luxuries and grandest treats, lived happily ever after','Ngay cả Frisk, cũng được hưởng những thứ xa xỉ và những món ăn tuyệt vời nhất, sống hạnh phúc mãi mãi về sau','00:13:26.870','00:13:34.910','english-fairy-tales-10');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-11','The Sibling Menace','Mối Nguy Hiểm Của Anh Chị Em','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_011.mp3',NULL,'00:00:04.000','00:13:34.910','english-fairy-tales',0,0,11) */
 	('The Sibling Menace','Mối Nguy Hiểm Của Anh Chị Em','00:00:05.020','00:00:08.000','english-fairy-tales-11'),
 	('In a quaint, far-off town, nestled away from the chaos of the world, there lived two siblings, Jamie and Izzie','Tại một thị trấn cổ kính, xa xôi, tách biệt khỏi sự hỗn loạn của thế giới, có hai chị em, Jamie và Izzie','00:00:08.000','00:00:16.400','english-fairy-tales-11'),
@@ -23546,11 +23479,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('You are my true bride','Em là cô dâu thực sự của anh','00:13:36.200','00:13:39.800','english-fairy-tales-13'),
 	('And so, through all the hardships that came their way, Clover and Seth pushed through with their strong love for each other','Và như vậy, vượt qua tất cả khó khăn trên con đường của họ, Cỏ ba lá và Seth đã vượt qua bằng tình yêu mãnh liệt của họ dành cho nhau','00:13:39.800','00:13:48.300','english-fairy-tales-13'),
 	('Even if the world is full of wrongs or lies, there is only one power that is strong enough to drown it all out','Ngay cả khi thế giới đầy rẫy những điều sai trái hay dối trá, chỉ có một sức mạnh duy nhất đủ mạnh để nhấn chìm tất cả','00:13:48.700','00:13:56.800','english-fairy-tales-13'),
-	('And that is the power of love','Và đó là sức mạnh của tình yêu','00:13:56.800','00:13:59.900','english-fairy-tales-13');
+	('And that is the power of love','Và đó là sức mạnh của tình yêu','00:13:56.800','00:13:59.900','english-fairy-tales-13'),
 
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-14','Maiden of the seas','Thiếu nữ của biển cả','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_014.mp3',NULL,'00:00:04.000','00:11:54.000','english-fairy-tales',0,0,14) */
 	('Maiden of the Seas','Thiếu nữ của biển cả','00:00:04.170','00:00:06.000','english-fairy-tales-14'),
 	('A long time ago, in the coast of Yolana, there lived a fisherman named Samson','Cách đây rất lâu, ở bờ biển Yolana, có một ngư dân tên là Samson','00:00:06.000','00:00:12.250','english-fairy-tales-14'),
@@ -23915,7 +23845,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Because you\'ve been deflecting a lot of the tension with humor lately','Bởi vì dạo này người đã giải tỏa rất nhiều căng thẳng bằng sự hài hước','00:09:39.300','00:09:43.300','english-fairy-tales-15'),
 	('Maybe you just need to lighten up','Có lẽ ông chỉ cần thư giãn một chút','00:09:44.460','00:09:46.300','english-fairy-tales-15'),
 	('Hey, aren\'t we usually greeted by the princess of the kingdom by now?','Này, chẳng phải chúng ta thường được công chúa của các vương quốc chào đón bây giờ sao?','00:09:57.640','00:10:02.000','english-fairy-tales-15'),
-	('Oh, we already have been','Ồ, chúng ta đã được chào đón rồi','00:10:02.100','00:10:04.660','english-fairy-tales-15'),
+	('Oh, we already have been','Ồ, chúng ta đã được chào đón rồi','00:10:02.100','00:10:04.660','english-fairy-tales-15');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-15','How to be a Princess','Cách để trở thành công chúa','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_015.mp3',NULL,'00:00:04.280','00:15:36.940','english-fairy-tales',0,0,15) */
 	('What are you talking about?','Ông đang nói cái gì vậy?','00:10:05.060','00:10:06.780','english-fairy-tales-15'),
 	('Princess Urena, meet Princess Niabi','Công chúa Urena, hãy gặp Công chúa Niabi đi','00:10:12.510','00:10:16.500','english-fairy-tales-15'),
 	('She\'s been tracking our carriage for the last fifty miles','Cô ấy đã theo dõi xe ngựa của chúng ta suốt năm mươi dặm qua','00:10:17.570','00:10:21.530','english-fairy-tales-15'),
@@ -24559,12 +24494,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('I\'ve only heard stories about this waterfall','Tôi chỉ nghe kể về thác nước này thôi','00:11:20.880','00:11:23.740','english-fairy-tales-18'),
 	('How did you find it?','Làm sao bạn tìm thấy nó?','00:11:24.380','00:11:25.880','english-fairy-tales-18'),
 	('Well, that\'s a secret','À, đó là bí mật','00:11:26.640','00:11:28.460','english-fairy-tales-18'),
-	('Maybe some tea leaves will reveal it','Có lẽ một vài lá trà sẽ tiết lộ nó','00:11:29.000','00:11:30.980','english-fairy-tales-18');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-18','Sanely in love','Tỉnh táo trong tình yêu','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_018.mp3',NULL,'00:00:05.140','00:13:22.930','english-fairy-tales',0,0,18) */
+	('Maybe some tea leaves will reveal it','Có lẽ một vài lá trà sẽ tiết lộ nó','00:11:29.000','00:11:30.980','english-fairy-tales-18'),
 	('I\'ve heard so much about you, Fabiola','Tôi đã nghe rất nhiều về bạn, Fabiola','00:11:38.070','00:11:40.090','english-fairy-tales-18'),
 	('Your leadership and generosity have won me over','Sự lãnh đạo và lòng hào phóng của bạn đã thuyết phục tôi','00:11:40.630','00:11:43.270','english-fairy-tales-18'),
 	('I understand if you choose a braver prince over someone shy and awkward like me, but I\'d still be honored to be your friend','Tôi hiểu nếu bạn chọn một hoàng tử dũng cảm hơn thay vì một người nhút nhát và vụng về như tôi, nhưng tôi vẫn sẽ rất vinh dự nếu được làm bạn của bạn','00:11:43.650','00:11:49.630','english-fairy-tales-18'),
@@ -24763,8 +24693,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('That kind of thinking, that is what will make for a wonderful queen','Suy nghĩ như vậy chính là điều sẽ làm nên một nữ hoàng tuyệt vời','00:14:16.200','00:14:21.040','english-fairy-tales-19'),
 	('And I am ashamed','Và tôi cảm thấy xấu hổ','00:14:21.040','00:14:22.540','english-fairy-tales-19'),
 	('And now presenting the real Prince Mandarin','Và bây giờ xin giới thiệu Hoàng tử Mandarin thực sự','00:14:23.200','00:14:26.500','english-fairy-tales-19'),
-	('Like the fairies had promised, the princess lived happily ever after, most of her life by the side of the wonderful, wise Prince Mandarin','Như các nàng tiên đã hứa, công chúa sống hạnh phúc mãi mãi, phần lớn cuộc đời bên cạnh Hoàng tử Mandarin tuyệt vời và khôn ngoan','00:14:27.840','00:14:38.020','english-fairy-tales-19'),
+	('Like the fairies had promised, the princess lived happily ever after, most of her life by the side of the wonderful, wise Prince Mandarin','Như các nàng tiên đã hứa, công chúa sống hạnh phúc mãi mãi, phần lớn cuộc đời bên cạnh Hoàng tử Mandarin tuyệt vời và khôn ngoan','00:14:27.840','00:14:38.020','english-fairy-tales-19');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-20','Hansel and Gretel','Hansel và Gretel','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_020.mp3',NULL,'00:00:04.970','00:14:38.020','english-fairy-tales',0,0,20) */
 	('Hansel and Gretel','Hansel và Gretel','00:00:04.160','00:00:10.380','english-fairy-tales-20'),
 	('Once upon a time, nestled at the edge of a dense forest, there was a humble woodcutter\'s home','Ngày xửa ngày xưa, ở rìa một khu rừng rậm, có một ngôi nhà khiêm tốn của một người chặt cây','00:00:04.160','00:00:12.960','english-fairy-tales-20'),
@@ -25417,11 +25350,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Only if you teach me how to whistle','Chỉ nếu ông dạy tôi cách huýt sáo','00:12:25.650','00:12:27.310','english-fairy-tales-22'),
 	('In a kingdom of twists and turns, our princess, set on happily ever after alone, had quite the plot twist','Trong một vương quốc đầy những khúc quanh, công chúa của chúng ta, quyết tâm sống hạnh phúc mãi mãi một mình, đã gặp một tình huống bất ngờ','00:12:29.310','00:12:37.970','english-fairy-tales-22'),
 	('She found out there\'s more to the story when you let someone read between your lines','Cô nhận ra rằng còn nhiều điều hơn trong câu chuyện khi bạn để ai đó đọc giữa những dòng chữ của bạn','00:12:38.890','00:12:43.550','english-fairy-tales-22'),
-	('Turns out, solo is great, but duets can be dazzling too','Hóa ra, đơn ca thì tuyệt, nhưng song ca cũng có thể rực rỡ không kém','00:12:44.110','00:12:48.810','english-fairy-tales-22');
+	('Turns out, solo is great, but duets can be dazzling too','Hóa ra, đơn ca thì tuyệt, nhưng song ca cũng có thể rực rỡ không kém','00:12:44.110','00:12:48.810','english-fairy-tales-22'),
 
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-23','Manifestopia','Manifestopia','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_023.mp3',NULL,'00:00:05.710','00:14:47.780','english-fairy-tales',0,0,23) */
 	('Manifestopia','Manifestopia','00:00:05.710','00:00:12.170','english-fairy-tales-23'),
 	('Once, in a luscious green valley amidst the sun-bathed hills, there lay a tiny village','Một lần, trong một thung lũng xanh tươi giữa những ngọn đồi ngập tràn ánh nắng, có một ngôi làng nhỏ','00:00:05.710','00:00:14.050','english-fairy-tales-23'),
@@ -25776,7 +25706,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('I bet, all thanks to your diligence, dear','Mẹ chắc chắn là nhờ vào sự siêng năng của con, con yêu','00:05:49.840','00:05:53.340','english-fairy-tales-24'),
 	('I must add, with all the temptation around us, we\'ve managed well','Mẹ phải nói thêm rằng, với tất cả sự cám dỗ xung quanh, chúng ta đã làm rất tốt','00:05:54.000','00:05:59.200','english-fairy-tales-24'),
 	('Another year, and we will be back home','Thêm một năm nữa, và chúng ta sẽ trở về nhà','00:05:59.720','00:06:02.240','english-fairy-tales-24'),
-	('The king sends the captain to bring news of how his daughter, Goldina, is doing','Nhà vua cử thuyền trưởng đến để mang tin về tình hình của con gái ông, Goldina','00:06:02.880','00:06:06.860','english-fairy-tales-24'),
+	('The king sends the captain to bring news of how his daughter, Goldina, is doing','Nhà vua cử thuyền trưởng đến để mang tin về tình hình của con gái ông, Goldina','00:06:02.880','00:06:06.860','english-fairy-tales-24');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-24','Little Goldina','Cô bé Goldina nhỏ bé','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_024.mp3',NULL,'00:00:04.000','00:14:47.780','english-fairy-tales',0,0,24) */
 	('My, my, how you\'ve all changed','Ôi chao, các người thay đổi nhiều thật','00:06:11.020','00:06:13.640','english-fairy-tales-24'),
 	('Changed?','Thay đổi sao?','00:06:14.340','00:06:14.960','english-fairy-tales-24'),
 	('What do you mean?','Ý ngài là gì?','00:06:15.580','00:06:16.820','english-fairy-tales-24'),
@@ -26430,12 +26365,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Uh... How embarrassing','À... Thật ngượng quá','00:06:05.930','00:06:07.730','english-fairy-tales-27'),
 	('I\'d love to take a garden stroll with you','Tôi rất muốn đi dạo trong vườn cùng cậu','00:06:09.050','00:06:12.010','english-fairy-tales-27'),
 	('Alex could have jumped for joy','Alex có thể đã nhảy cẫng lên vì vui sướng','00:06:12.610','00:06:14.070','english-fairy-tales-27'),
-	('He and Ella wandered beneath the sun, admiring the blossoming flowers','Anh và Ella đi dạo dưới ánh nắng, ngắm nhìn những bông hoa đang nở rộ','00:06:14.630','00:06:18.810','english-fairy-tales-27');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-27','Whispers of Courage','Lời thì thầm của lòng dũng cảm','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_027.mp3',NULL,'00:00:04.000','00:14:22.460','english-fairy-tales',0,0,27) */
+	('He and Ella wandered beneath the sun, admiring the blossoming flowers','Anh và Ella đi dạo dưới ánh nắng, ngắm nhìn những bông hoa đang nở rộ','00:06:14.630','00:06:18.810','english-fairy-tales-27'),
 	('Ah, young love','À, tình yêu tuổi trẻ','00:06:18.810','00:06:21.950','english-fairy-tales-27'),
 	('Hmm?','Hmm?','00:06:22.570','00:06:23.310','english-fairy-tales-27'),
 	('D-dove?','B-bồ câu?','00:06:24.270','00:06:25.290','english-fairy-tales-27'),
@@ -26789,7 +26719,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('True','Đúng vậy','00:11:56.980','00:11:57.580','english-fairy-tales-28'),
 	('Arabelle now realized how crucial a ruler was, and felt terrible about having wasted her time','Arabelle giờ nhận ra sự quan trọng của một người cai trị, và cảm thấy tồi tệ vì đã lãng phí thời gian của mình','00:12:01.960','00:12:08.620','english-fairy-tales-28'),
 	('There is so much love here','Có rất nhiều tình yêu ở đây','00:12:09.580','00:12:11.660','english-fairy-tales-28'),
-	('It needs to spread','Nó cần được lan tỏa','00:12:12.040','00:12:13.080','english-fairy-tales-28'),
+	('It needs to spread','Nó cần được lan tỏa','00:12:12.040','00:12:13.080','english-fairy-tales-28');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-28','Rich Princess and Broke Princess','Công Chúa Giàu và Công Chúa Nghèo','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_028.mp3',NULL,'00:00:03.500','00:15:14.260','english-fairy-tales',0,0,28) */
 	('There are ways for glow to prosper, and I need to see it immediately','Có những cách để ánh sáng phát triển, và tôi cần phải thấy điều đó ngay lập tức','00:12:14.000','00:12:17.840','english-fairy-tales-28'),
 	('Please, please','Xin hãy, xin hãy','00:12:17.840','00:12:20.320','english-fairy-tales-28'),
 	('We wish to return to our own bodies','Chúng tôi mong muốn trở về cơ thể của mình','00:12:21.120','00:12:24.380','english-fairy-tales-28'),
@@ -27443,12 +27378,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Huh, Shazam\'s guitar','Huh, cây đàn guitar của Shazam','00:09:57.600','00:10:00.260','english-fairy-tales-31'),
 	('What?','Gì cơ?','00:10:01.160','00:10:01.700','english-fairy-tales-31'),
 	('Odalin recalled Shazam\'s guitar having the same print as Thom\'s clothes','Odalin nhớ ra cây đàn guitar của Shazam có cùng họa tiết với quần áo của Thom','00:10:02.660','00:10:07.780','english-fairy-tales-31'),
-	('She turned Thom into a guitar?','Cô ta biến Thom thành một cây đàn guitar?','00:10:08.300','00:10:10.940','english-fairy-tales-31');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-31','The royal rock star','Ngôi sao nhạc rock hoàng gia','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_031.mp3',NULL,'00:00:04.990','00:15:05.720','english-fairy-tales',0,0,31) */
+	('She turned Thom into a guitar?','Cô ta biến Thom thành một cây đàn guitar?','00:10:08.300','00:10:10.940','english-fairy-tales-31'),
 	('I..','Tôi..','00:10:11.340','00:10:12.240','english-fairy-tales-31'),
 	('I think so','Tôi nghĩ vậy','00:10:13.100','00:10:14.340','english-fairy-tales-31'),
 	('Let\'s go to Muzak','Hãy đến Muzak nào','00:10:14.760','00:10:15.960','english-fairy-tales-31'),
@@ -27743,8 +27673,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Ha ha ha','Ha ha ha','00:11:11.360','00:11:12.020','english-fairy-tales-32'),
 	('All was well, other than for Alonso and Taffy, who, well, had earned their place in the kingdom','Mọi thứ đều tốt đẹp, ngoại trừ Alonso và Taffy, những kẻ, ừ thì, đã nhận được chỗ đứng xứng đáng trong vương quốc','00:11:13.180','00:11:20.200','english-fairy-tales-32'),
 	('Ah','Á','00:11:20.600','00:11:21.000','english-fairy-tales-32'),
-	('Sorry','Xin lỗi','00:11:22.760','00:11:23.360','english-fairy-tales-32'),
+	('Sorry','Xin lỗi','00:11:22.760','00:11:23.360','english-fairy-tales-32');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-33','A little princess','Cô công chúa nhỏ','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_033.mp3',NULL,'00:00:05.640','00:13:21.000','english-fairy-tales',0,0,33) */
 	('A Little Princess','Công Chúa Nhỏ','00:00:05.640','00:00:15.560','english-fairy-tales-33'),
 	('But Papa, we just got back to London','Nhưng Papa, chúng ta vừa trở về London mà','00:00:05.640','00:00:16.560','english-fairy-tales-33'),
@@ -28456,12 +28389,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Immediately, Raze felt the power surge through him','Ngay lập tức, Raze cảm nhận được sức mạnh trào qua người mình','00:13:31.820','00:13:34.860','english-fairy-tales-35'),
 	('It wasn\'t like before','Nó không giống như trước đây','00:13:35.260','00:13:36.360','english-fairy-tales-35'),
 	('Now, the power was his','Bây giờ, sức mạnh là của anh ấy','00:13:36.880','00:13:38.740','english-fairy-tales-35'),
-	('This jewel will become your power source, Raze','Viên ngọc này sẽ trở thành nguồn sức mạnh của con, Raze','00:13:39.520','00:13:41.920','english-fairy-tales-35');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-35','I believe in myself','Tôi tin vào bản thân','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_035.mp3',NULL,'00:00:05.240','00:14:34.300','english-fairy-tales',0,0,35) */
+	('This jewel will become your power source, Raze','Viên ngọc này sẽ trở thành nguồn sức mạnh của con, Raze','00:13:39.520','00:13:41.920','english-fairy-tales-35'),
 	('But remember, true strength comes from understanding and love','Nhưng hãy nhớ, sức mạnh thực sự đến từ sự thấu hiểu và tình yêu','00:13:42.180','00:13:46.600','english-fairy-tales-35'),
 	('Thank you, Celeste','Cảm ơn bạn, Celeste','00:13:46.880','00:13:48.060','english-fairy-tales-35'),
 	('I promise to use it wisely','Tôi hứa sẽ sử dụng nó một cách khôn ngoan','00:13:48.340','00:13:49.540','english-fairy-tales-35'),
@@ -28756,7 +28684,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('I can\'t believe you did this, Mel','Tôi không thể tin là bạn đã làm được, Mel','00:14:52.920','00:14:55.020','english-fairy-tales-36'),
 	('You defeated the invincible Sorcerer','Bạn đã đánh bại Pháp Sư bất khả chiến bại','00:14:55.200','00:14:57.780','english-fairy-tales-36'),
 	('Well, two was better than a crew, thanks to Timmy','À, hai người tốt hơn cả một nhóm, nhờ có Timmy','00:14:58.120','00:15:00.860','english-fairy-tales-36'),
-	('Haha, always','Haha, lúc nào cũng vậy','00:15:01.220','00:15:02.260','english-fairy-tales-36'),
+	('Haha, always','Haha, lúc nào cũng vậy','00:15:01.220','00:15:02.260','english-fairy-tales-36');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-36','Finding Ethan','Tìm Ethan','00:00:04.810',NULL,'null','00:15:49.700','english-fairy-tales',0,0,36) */
 	('The crowd cheered and the rewards were hefty','Đám đông reo hò và phần thưởng rất lớn','00:15:02.540','00:15:06.040','english-fairy-tales-36'),
 	('But most importantly, this helped them get back to the real world','Nhưng quan trọng nhất, điều này đã giúp họ trở lại thế giới thực','00:15:06.040','00:15:11.100','english-fairy-tales-36'),
 	('Bye, Timmy','Tạm biệt, Timmy','00:15:11.320','00:15:11.900','english-fairy-tales-36'),
@@ -29469,12 +29402,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('My food will burn','Món ăn của tôi sẽ cháy','00:11:46.230','00:11:47.350','english-fairy-tales-39'),
 	('Oh, Prince Darwin and the commander will punish me','Ôi, Hoàng tử Darwin và chỉ huy sẽ trừng phạt tôi','00:11:48.230','00:11:52.490','english-fairy-tales-39'),
 	('You see those purple flowers?','Bạn thấy những bông hoa màu tím kia không?','00:11:54.510','00:11:55.850','english-fairy-tales-39'),
-	('Put those in your broth','Cho chúng vào nước dùng của bạn','00:11:59.150','00:12:00.650','english-fairy-tales-39');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-39','The Swapped Princes','Những Hoàng Tử Hoán Đổi','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_039.mp3',NULL,'00:00:04.490','00:14:17.580','english-fairy-tales',0,0,39) */
+	('Put those in your broth','Cho chúng vào nước dùng của bạn','00:11:59.150','00:12:00.650','english-fairy-tales-39'),
 	('It will take away the taste of the burn','Nó sẽ loại bỏ vị cháy','00:12:00.930','00:12:02.710','english-fairy-tales-39'),
 	('Trust me','Tin tôi đi','00:12:03.230','00:12:03.890','english-fairy-tales-39'),
 	('The cook didn\'t know that Fiona had deliberately asked him to use the wood that would give a much bigger fire so that his food would burn','Người đầu bếp không biết rằng Fiona đã cố ý yêu cầu anh ta dùng gỗ sẽ tạo ra ngọn lửa lớn hơn nhiều để món ăn của anh ta bị cháy','00:12:04.550','00:12:13.570','english-fairy-tales-39'),
@@ -29690,8 +29618,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Hmm','Hmm','00:12:18.060','00:12:18.320','english-fairy-tales-40'),
 	('Maybe it\'s time to tell you about the origin story of your powers','Có lẽ đã đến lúc tôi kể cho các bạn về nguồn gốc sức mạnh của các bạn','00:12:18.940','00:12:22.960','english-fairy-tales-40'),
 	('The trio listened in shock and yearnings about their past','Ba người họ lắng nghe trong sự shock và khát khao về quá khứ của mình','00:12:23.580','00:12:27.340','english-fairy-tales-40'),
-	('But that story is for another time','Nhưng câu chuyện đó sẽ dành cho một lần khác','00:12:27.740','00:12:30.920','english-fairy-tales-40'),
+	('But that story is for another time','Nhưng câu chuyện đó sẽ dành cho một lần khác','00:12:27.740','00:12:30.920','english-fairy-tales-40');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-41','Coppelia','Coppelia','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_041.mp3',NULL,'00:00:06.460','00:15:07.690','english-fairy-tales',0,0,41) */
 	('Coppelia','Coppelia','00:00:06.460','00:00:13.900','english-fairy-tales-41'),
 	('Once upon a time, in a beautiful town of Balletville, there lived a handsome young boy named Franz','Ngày xưa, tại một thị trấn đẹp tên Balletville, có một chàng trai trẻ đẹp tên Franz','00:00:06.460','00:00:15.580','english-fairy-tales-41'),
@@ -30482,12 +30413,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('No, you can\'t come back and pretend to be nice to me after what you did','Không, bạn không thể quay lại và giả vờ tốt với tôi sau những gì bạn đã làm','00:14:32.520','00:14:36.760','english-fairy-tales-43'),
 	('Birds of a feather flock together, Opal, and you\'re the biggest bird of them all','Chim cùng loài thì bay cùng đàn, Opal, và bạn là con chim lớn nhất trong số đó','00:14:38.280','00:14:42.940','english-fairy-tales-43'),
 	('What an amazing turn of events','Thật là một sự thay đổi ngoạn mục','00:14:46.660','00:14:49.580','english-fairy-tales-43'),
-	('Did you have anything to do with this?','Bạn có dính líu gì đến chuyện này không?','00:14:50.260','00:14:52.280','english-fairy-tales-43');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-43','The Courtyard Princess','Công chúa trong sân','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_043.mp3',NULL,'00:00:05.140','00:15:17.460','english-fairy-tales',0,0,43) */
+	('Did you have anything to do with this?','Bạn có dính líu gì đến chuyện này không?','00:14:50.260','00:14:52.280','english-fairy-tales-43'),
 	('No, this was all you','Không, tất cả là do bạn','00:14:52.760','00:14:54.520','english-fairy-tales-43'),
 	('You treated people with kindness and love','Bạn đã đối xử với mọi người bằng lòng tốt và tình yêu','00:14:54.960','00:14:57.340','english-fairy-tales-43'),
 	('That\'s something Princess Sia didn\'t understand','Đó là điều mà Công chúa Sia không hiểu','00:14:57.720','00:15:00.300','english-fairy-tales-43'),
@@ -30703,7 +30629,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Uncle','Chú','00:09:11.710','00:09:12.110','english-fairy-tales-44'),
 	('Hamlet hadn\'t heard Claudius coming','Hamlet không nghe thấy Claudius đến gần','00:09:12.530','00:09:14.130','english-fairy-tales-44'),
 	('How could you?','Làm sao ngài có thể?','00:09:14.390','00:09:15.170','english-fairy-tales-44'),
-	('My father built this kingdom with sheer love and hard work','Cha tôi đã xây dựng vương quốc này bằng tình yêu và công sức hết mình','00:09:15.530','00:09:18.450','english-fairy-tales-44'),
+	('My father built this kingdom with sheer love and hard work','Cha tôi đã xây dựng vương quốc này bằng tình yêu và công sức hết mình','00:09:15.530','00:09:18.450','english-fairy-tales-44');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-44','Hamlet','Hamlet','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_044.mp3',NULL,'00:00:05.400','00:12:57.090','english-fairy-tales',0,0,44) */
 	('I\'m grateful he built it, because I\'m going to rule it','Tôi biết ơn vì ông ấy đã xây dựng nó, vì tôi sẽ cai trị nó','00:09:18.850','00:09:22.710','english-fairy-tales-44'),
 	('Take him away','Đưa anh ta đi','00:09:23.670','00:09:24.450','english-fairy-tales-44'),
 	('In a few days, I\'ll require him for a very special appointment','Trong vài ngày tới, tôi sẽ cần anh ta cho một cuộc hẹn rất đặc biệt','00:09:24.710','00:09:28.770','english-fairy-tales-44'),
@@ -31460,11 +31391,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('This super bird just built his own wings','Con chim siêu đẳng này vừa tự tạo ra đôi cánh của mình','00:15:17.900','00:15:20.380','english-fairy-tales-47'),
 	('Not bad, eh, Big Ears?','Không tệ đâu nhỉ, Big Ears?','00:15:30.890','00:15:33.150','english-fairy-tales-47'),
 	('Not bad at all','Không tệ chút nào','00:15:33.890','00:15:35.490','english-fairy-tales-47'),
-	('What we do have is much, much bigger than what we don\'t','Những gì chúng ta có luôn lớn lao hơn rất nhiều so với những gì chúng ta không có','00:15:38.560','00:15:42.840','english-fairy-tales-47');
+	('What we do have is much, much bigger than what we don\'t','Những gì chúng ta có luôn lớn lao hơn rất nhiều so với những gì chúng ta không có','00:15:38.560','00:15:42.840','english-fairy-tales-47'),
 
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-48','Princess Kainiska','Công chúa Kainiska','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_048.mp3',NULL,'00:00:05.260','00:13:07.420','english-fairy-tales',0,0,48) */
 	('Princess Kainiska','Công chúa Kainiska','00:00:05.260','00:00:12.620','english-fairy-tales-48'),
 	('A long time ago in Greece, lived an extraordinary and audacious young woman named Kainiska','Ngày xưa ở Hy Lạp, có một cô gái trẻ xuất sắc và táo bạo tên là Kainiska','00:00:05.260','00:00:15.520','english-fairy-tales-48'),
@@ -31666,8 +31594,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('She was celebrated as a hero and an icon of courage and determination','Cô được tôn vinh như một anh hùng và là biểu tượng của sự dũng cảm và quyết tâm','00:12:47.520','00:12:52.060','english-fairy-tales-48'),
 	('Kainiska walked so that women could run, and that was how it all began','Kainiska đã đi trước để phụ nữ có thể chạy, và đó là cách mọi thứ bắt đầu','00:12:52.540','00:12:56.660','english-fairy-tales-48'),
 	('One Spartan woman\'s indomitable spirit was the torchbearer for women at the Olympic Games','Tinh thần bất khuất của một người phụ nữ Sparta đã là ngọn đuốc cho phụ nữ tại Thế vận hội Olympic','00:12:58.040','00:13:03.480','english-fairy-tales-48'),
-	('As they say, well-behaved women rarely make history','Như người ta thường nói, những phụ nữ ngoan ngoãn hiếm khi làm nên lịch sử','00:13:04.040','00:13:07.420','english-fairy-tales-48'),
+	('As they say, well-behaved women rarely make history','Như người ta thường nói, những phụ nữ ngoan ngoãn hiếm khi làm nên lịch sử','00:13:04.040','00:13:07.420','english-fairy-tales-48');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-49','The flower legend','Huyền thoại về hoa','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_049.mp3',NULL,'00:00:05.900','00:13:18.100','english-fairy-tales',0,0,49) */
 	('The Flower Legend','Huyền thoại về Hoa','00:00:05.900','00:00:13.620','english-fairy-tales-49'),
 	('This is a legend about Biomy, the great spirit of creation that protected those of the Hunter Valley in Australia','Đây là một huyền thoại về Biomy, linh hồn vĩ đại của sự sáng tạo bảo vệ những người ở Thung lũng Hunter tại Úc','00:00:05.900','00:00:17.180','english-fairy-tales-49'),
@@ -32442,11 +32373,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Hachi, I\'ve finally come to take you with me, my loyal Hachi','Hachi, cuối cùng tôi đã đến để đưa con đi cùng tôi, Hachi trung thành của tôi','00:14:13.060','00:14:19.040','english-fairy-tales-52'),
 	('And so, on that day, Hachiko left the world forever, leaving behind an amazing legacy for all of us to learn from','Và như vậy, vào ngày hôm đó, Hachiko đã rời bỏ thế giới mãi mãi, để lại một di sản tuyệt vời cho tất cả chúng ta học hỏi','00:14:21.840','00:14:31.600','english-fairy-tales-52'),
 	('And so, when the winter ended, the tale of his loyalty spread like a flame, tugging at hearts around the world indiscriminately','Và như vậy, khi mùa đông kết thúc, câu chuyện về lòng trung thành của anh lan tỏa như ngọn lửa, kéo dài trái tim mọi người trên khắp thế giới mà không phân biệt','00:14:32.460','00:14:42.400','english-fairy-tales-52'),
-	('In Japan, he is used as a strong example of loyalty and love to each one\'s family, but throughout the world, till today, his story lives in our hearts, teaching us that being faithful to our loved ones is always the right path in life','Tại Nhật Bản, anh được dùng như một ví dụ mạnh mẽ về lòng trung thành và tình yêu dành cho gia đình mỗi người, nhưng trên khắp thế giới, cho đến hôm nay, câu chuyện của anh sống trong trái tim chúng ta, dạy chúng ta rằng trung thành với những người yêu thương luôn là con đường đúng đắn trong cuộc sống','00:14:43.400','00:15:01.680','english-fairy-tales-52');
+	('In Japan, he is used as a strong example of loyalty and love to each one\'s family, but throughout the world, till today, his story lives in our hearts, teaching us that being faithful to our loved ones is always the right path in life','Tại Nhật Bản, anh được dùng như một ví dụ mạnh mẽ về lòng trung thành và tình yêu dành cho gia đình mỗi người, nhưng trên khắp thế giới, cho đến hôm nay, câu chuyện của anh sống trong trái tim chúng ta, dạy chúng ta rằng trung thành với những người yêu thương luôn là con đường đúng đắn trong cuộc sống','00:14:43.400','00:15:01.680','english-fairy-tales-52'),
 
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-53','Wishing Upon a star','Ước nguyện dưới các vì sao','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_053',NULL,'null','null','english-fairy-tales',0,0,53) */
 	('Wishing upon a star','Ước nguyện dưới các vì sao','00:00:05.060','00:00:07.060','english-fairy-tales-53'),
 	('Wishing upon a star','Ước nguyện dưới các vì sao','00:00:05.060','00:00:07.060','english-fairy-tales-53'),
@@ -32650,8 +32578,11 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('And so, Mr. Wish was back at his cloud office, happy and glad to have averted the crisis','Và thế là, Mr. Wish đã trở lại văn phòng đám mây của mình, vui vẻ và hạnh phúc vì đã tránh được cuộc khủng hoảng','00:12:11.360','00:12:17.540','english-fairy-tales-53'),
 	('The star was put back up in the sky, and Mr. Wish went on to continue his work in a jolly way','Ngôi sao được đặt trở lại trên bầu trời, và Mr. Wish tiếp tục công việc của mình một cách vui vẻ','00:12:18.560','00:12:24.900','english-fairy-tales-53'),
 	('And as for Wayne and Deborah, they found true love in each other, and their star watched over them always, happy, smiling, and twinkling from the sky','Còn về Wayne và Deborah, họ đã tìm thấy tình yêu đích thực nơi nhau, và ngôi sao của họ luôn dõi theo họ, hạnh phúc, cười tươi và lấp lánh từ bầu trời','00:12:25.740','00:12:36.760','english-fairy-tales-53'),
-	('So, the next time you see a star and make a wish upon it, know that Mr. Wish is working to deliver it to you','Vì vậy, lần sau khi bạn thấy một ngôi sao và ước điều gì đó, hãy biết rằng Mr. Wish đang làm việc để thực hiện điều đó cho bạn','00:12:37.680','00:12:46.000','english-fairy-tales-53'),
+	('So, the next time you see a star and make a wish upon it, know that Mr. Wish is working to deliver it to you','Vì vậy, lần sau khi bạn thấy một ngôi sao và ước điều gì đó, hãy biết rằng Mr. Wish đang làm việc để thực hiện điều đó cho bạn','00:12:37.680','00:12:46.000','english-fairy-tales-53');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-54','Full throttle','Chạy hết tốc lực','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_054.mp3',NULL,'00:00:04.680','00:15:19.940','english-fairy-tales',0,0,54) */
 	('Full throttle','Tăng tốc hết cỡ','00:00:04.680','00:00:06.020','english-fairy-tales-54'),
 	('This is the quiet town of Autoville, and it houses a certain car who will test the bonds of friendship','Đây là thị trấn yên bình Autoville, nơi có một chiếc xe sẽ thử thách sự gắn kết của tình bạn','00:00:07.420','00:00:14.040','english-fairy-tales-54'),
@@ -33455,12 +33386,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Your every move','Mọi cử động của bạn','00:03:32.700','00:03:34.080','english-fairy-tales-57'),
 	('You don\'t know when','Bạn không biết khi nào','00:03:34.080','00:03:35.560','english-fairy-tales-57'),
 	('It will just spring out at you from the shadows','Nó sẽ nhảy ra từ trong bóng tối','00:03:35.720','00:03:38.820','english-fairy-tales-57'),
-	('What?','Gì cơ?','00:03:41.500','00:03:42.120','english-fairy-tales-57');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-57','Joy of Little Things','Niềm Vui Những Điều Nhỏ Bé','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_057.mp3',NULL,'00:00:05.260','00:13:07.380','english-fairy-tales',0,0,57) */
+	('What?','Gì cơ?','00:03:41.500','00:03:42.120','english-fairy-tales-57'),
 	('You didn\'t get scared?','Bạn không sợ à?','00:03:42.340','00:03:43.780','english-fairy-tales-57'),
 	('Someone is always watching us','Luôn có ai đó đang theo dõi chúng ta','00:03:44.620','00:03:47.020','english-fairy-tales-57'),
 	('Even when it\'s not dark','Ngay cả khi không phải là bóng tối','00:03:47.100','00:03:48.700','english-fairy-tales-57'),
@@ -33665,7 +33591,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('How dare you?','Sao cậu dám chứ?','00:02:51.380','00:02:52.860','english-fairy-tales-58'),
 	('These are my people','Đây là dân của tôi','00:02:53.300','00:02:54.440','english-fairy-tales-58'),
 	('I can have you arrested right now','Tôi có thể cho bắt cậu ngay bây giờ','00:02:54.440','00:02:57.100','english-fairy-tales-58'),
-	('Oh, go ahead','Ồ, cứ làm đi','00:02:57.260','00:02:58.220','english-fairy-tales-58'),
+	('Oh, go ahead','Ồ, cứ làm đi','00:02:57.260','00:02:58.220','english-fairy-tales-58');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-58','Mr. Villain returns','Ông Vllain trở về','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_058.mp3',NULL,'00:00:03.850','00:12:24.770','english-fairy-tales',0,0,58) */
 	('You think I\'m the only one who knows how you are fooling these people?','Cậu nghĩ chỉ mình tôi biết cậu lừa dối những người này sao?','00:02:58.760','00:03:03.160','english-fairy-tales-58'),
 	('Our entire gang knows this','Cả băng nhóm của chúng ta đều biết điều này','00:03:03.840','00:03:05.940','english-fairy-tales-58'),
 	('And now that you have gained the trust of Cocosa, you will obviously help your pals','Và bây giờ cậu đã giành được lòng tin của Cocosa, cậu sẽ giúp đồng bọn của mình chứ','00:03:06.340','00:03:12.720','english-fairy-tales-58'),
@@ -34468,12 +34399,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('You like it?','Bạn thích nó không?','00:10:25.370','00:10:26.370','english-fairy-tales-61'),
 	('What is this?','Cái này là gì?','00:10:26.910','00:10:28.110','english-fairy-tales-61'),
 	('Turkey cheese and mayonnaise in between two slices of bread','Phô mai gà tây và sốt mayonnaise giữa hai lát bánh mì','00:10:29.010','00:10:32.430','english-fairy-tales-61'),
-	('It\'s incredible','Thật là tuyệt vời','00:10:33.110','00:10:33.870','english-fairy-tales-61');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-61','Starstruck','Ngôi Sao Lấp Lánh','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_061.mp3',NULL,'00:00:07.220','00:18:29.800','english-fairy-tales',0,0,61) */
+	('It\'s incredible','Thật là tuyệt vời','00:10:33.110','00:10:33.870','english-fairy-tales-61'),
 	('I could eat ten of these','Tôi có thể ăn mười cái này','00:10:34.310','00:10:35.910','english-fairy-tales-61'),
 	('I think you might get a stomachache after that','Tôi nghĩ bạn sẽ bị đau bụng sau khi ăn cái đó','00:10:36.870','00:10:39.670','english-fairy-tales-61'),
 	('Another','Một cái nữa','00:10:40.170','00:10:40.530','english-fairy-tales-61'),
@@ -34678,7 +34604,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Oh, I need to order another robe and..','Ôi, con cần phải đặt một chiếc áo choàng khác và..','00:01:01.140','00:01:03.879','english-fairy-tales-62'),
 	('Enough','Đủ rồi','00:01:03.879','00:01:04.239','english-fairy-tales-62'),
 	('Hiroshi, we\'ve raised you too comfortably','Hiroshi, chúng ta đã nuôi con quá thoải mái rồi','00:01:04.780','00:01:07.320','english-fairy-tales-62'),
-	('You will not attend the king\'s dinner with us','Con sẽ không tham dự bữa tiệc của nhà vua với chúng ta đâu','00:01:07.900','00:01:10.340','english-fairy-tales-62'),
+	('You will not attend the king\'s dinner with us','Con sẽ không tham dự bữa tiệc của nhà vua với chúng ta đâu','00:01:07.900','00:01:10.340','english-fairy-tales-62');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'english-fairy-tales-62','Straw Millionaire','Tỷ Phú Rơm','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_062.mp3',NULL,'00:00:04.460','00:12:55.040','english-fairy-tales',0,0,62) */
 	('What?','Cái gì?','00:01:10.740','00:01:11.060','english-fairy-tales-62'),
 	('Why not?','Tại sao không?','00:01:11.280','00:01:12.060','english-fairy-tales-62'),
 	('Hiroshi, we\'ve been thinking for some time','Hiroshi, chúng ta đã suy nghĩ một thời gian rồi','00:01:13.860','00:01:16.860','english-fairy-tales-62'),
@@ -35481,12 +35412,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Matilda glided across the ice effortlessly','Matilda lướt trên băng một cách dễ dàng','00:09:44.260','00:09:47.260','english-fairy-tales-65'),
 	('Which was no wonder','Điều đó không có gì lạ','00:09:47.260','00:09:49.360','english-fairy-tales-65'),
 	('She was the most popular figure skater there','Cô ấy là vận động viên trượt băng nghệ thuật nổi tiếng nhất ở đó','00:09:50.260','00:09:53.200','english-fairy-tales-65'),
-	('Try beating that','Cố thử đánh bại điều đó đi','00:09:57.000','00:09:58.500','english-fairy-tales-65');
-
-/*=====================================================================================================================================================================================================================================================*/
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'english-fairy-tales-65','A Magical Winter','Một Mùa Đông Kỳ Diệu','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_065.mp3',NULL,'00:00:05.360','00:15:43.730','english-fairy-tales',0,0,65) */
+	('Try beating that','Cố thử đánh bại điều đó đi','00:09:57.000','00:09:58.500','english-fairy-tales-65'),
 	('My turn','Lượt tôi','00:09:59.360','00:09:59.980','english-fairy-tales-65'),
 	('As Gwen skated along the ice, the crowd of children gasped','Khi Gwen trượt trên băng, đám trẻ con xung quanh đều thốt lên kinh ngạc','00:10:01.220','00:10:05.700','english-fairy-tales-65'),
 	('For while Matilda was amazing, Gwen was equally talented','Vì trong khi Matilda rất tuyệt vời, Gwen cũng tài năng không kém','00:10:05.860','00:10:10.420','english-fairy-tales-65'),
@@ -35601,7 +35527,79 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Not without our hot chocolate','Không thể thiếu sô cô la nóng của chúng tôi','00:15:27.570','00:15:29.050','english-fairy-tales-65'),
 	('Gwen was now happy','Gwen giờ đây đã hạnh phúc','00:15:30.730','00:15:32.010','english-fairy-tales-65'),
 	('She had made good friends and was living a good life, which goes to show that when you\'re true to yourself, the magic of the world will always reward you','Cô đã kết bạn tốt và sống một cuộc sống tốt đẹp, điều này chứng tỏ rằng khi bạn trung thực với chính mình, phép màu của thế giới sẽ luôn thưởng cho bạn','00:15:32.450','00:15:41.610','english-fairy-tales-65'),
-	('Oh','Ồ','00:15:43.130','00:15:43.730','english-fairy-tales-65');
+	('Oh','Ồ','00:15:43.130','00:15:43.730','english-fairy-tales-65'),
+
+	/* (UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,1) */
+	('Once, a girl lived with her mother near the woods','Ngày xửa ngày xưa, có một cô bé sống cùng mẹ gần khu rừng','00:00:00.000','00:00:03.900','short-story-1'),
+	('She often wore a red cape with a hood, so people called her Little Red Riding Hood','Cô bé thường mặc chiếc áo choàng đỏ có mũ trùm đầu, nên mọi người gọi cô là Cô Bé Quàng Khăn Đỏ','00:00:04.040','00:00:10.820','short-story-1'),
+	('One day, Little Red Riding Hood\'s mother asked her to bring some soup to her grandma','Một hôm, mẹ của Cô Bé Quàng Khăn Đỏ nhờ cô mang một ít súp đến cho bà ngoại','00:00:11.080','00:00:17.640','short-story-1'),
+	('Mother said, "Go straight to your grandma\'s house and don\'t talk to strangers"','Mẹ dặn: "Con cứ đi thẳng đến nhà bà ngoại và đừng nói chuyện với người lạ nhé!"','00:00:17.670','00:00:23.540','short-story-1'),
+	('Little Red Riding Hood promised and left home','Cô Bé Quàng Khăn Đỏ hứa với mẹ rồi lên đường','00:00:23.820','00:00:27.720','short-story-1'),
+	('On the path, Little Red Riding Hood met a wolf','Trên đường đi, Cô Bé Quàng Khăn Đỏ gặp một con sói','00:00:34.400','00:00:38.010','short-story-1'),
+	('"Where are you going?",the wolf asked','"Cháu đang đi đâu vậy?", con sói hỏi','00:00:37.990','00:00:40.600','short-story-1'),
+	('I am going to my grandma\'s house at the end of this path','Cháu đang đến nhà bà ngoại ở cuối con đường này ạ','00:00:41.470','00:00:45.850','short-story-1'),
+	('The wolf pointed at some flowers and said, Why don\'t you pick some flowers for your grandma?','Con sói chỉ vào mấy bông hoa rồi nói: "Sao cháu không hái một ít hoa tặng bà ngoại nhỉ?"','00:00:46.310','00:00:53.170','short-story-1'),
+	('That\'s a good idea','Ý hay đấy ạ!','00:00:53.670','00:00:55.630','short-story-1'),
+	('She will love it','Bà chắc chắn sẽ thích lắm','00:00:55.490','00:00:57.310','short-story-1'),
+	('As Little Red Riding Hood picked flowers, the wolf ran to grandma\'s house','Trong lúc Cô Bé Quàng Khăn Đỏ mải mê hái hoa, con sói chạy thật nhanh đến nhà bà ngoại','00:00:58.070','00:01:07.150','short-story-1'),
+	('I will eat grandma first, then I will wait and eat the girl','Ta sẽ ăn thịt bà ngoại trước, sau đó đợi cô bé đến rồi ăn thịt luôn','00:01:07.410','00:01:12.590','short-story-1'),
+	('The wolf went into the house and swallowed grandma at once','Con sói vào nhà và nuốt chửng bà ngoại ngay lập tức','00:01:13.530','00:01:18.290','short-story-1'),
+	('Then, it decided to put on grandma\'s clothes and wait for Little Red Riding Hood','Sau đó, nó quyết định mặc quần áo của bà ngoại rồi chờ Cô Bé Quàng Khăn Đỏ đến','00:01:18.330','00:01:24.450','short-story-1'),
+	('Soon, Little Red Riding Hood came in the house','Chẳng bao lâu sau, Cô Bé Quàng Khăn Đỏ bước vào nhà','00:01:25.130','00:01:29.230','short-story-1'),
+	('Seeing grandma in bed, she thought, Grandma looks very strange today','Thấy bà đang nằm trên giường, cô bé thầm nghĩ: "Hôm nay bà trông lạ quá!"','00:01:30.360','00:01:36.780','short-story-1'),
+	('Grandma, your ears are very big today','Bà ơi, hôm nay tai bà to quá!','00:01:37.220','00:01:40.960','short-story-1'),
+	('My big ears can hear you better, sweetie','Tai to thì bà có thể nghe cháu rõ hơn đấy, cháu yêu','00:01:41.180','00:01:45.220','short-story-1'),
+	('Grandma, your hands are very big today','Bà ơi, hôm nay tay bà to quá!','00:01:45.660','00:01:49.480','short-story-1'),
+	('My big hands can hug you better, sweetie','Tay to thì bà có thể ôm cháu thật chặt đấy, cháu yêu','00:01:51.480','00:01:55.960','short-story-1'),
+	('Grandma, your mouth is very big today','Bà ơi, hôm nay miệng bà to quá!','00:01:58.240','00:02:02.340','short-story-1'),
+	('My big mouth can eat you better','Miệng to thì ta mới ăn thịt cháu dễ dàng hơn chứ!','00:02:02.920','00:02:07.120','short-story-1'),
+	('Right away, the wolf jumped up and swallowed the girl whole','Ngay lập tức, con sói bật dậy và nuốt chửng cô bé','00:02:07.580','00:02:12.200','short-story-1'),
+	('After the big meal, it fell asleep on grandma\'s bed','Sau bữa ăn no nê, nó nằm ngủ thiếp đi trên giường của bà ngoại','00:02:12.500','00:02:16.840','short-story-1'),
+	('Just then, a huntsman passed by the house and heard the wolf snoring','Đúng lúc đó, một người thợ săn đi ngang qua nhà và nghe thấy tiếng ngáy của con sói','00:02:18.020','00:02:23.680','short-story-1'),
+	('He went inside and used his knife to cut open the wolf\'s big belly','Ông bước vào nhà và dùng dao rạch bụng con sói','00:02:23.720','00:02:28.940','short-story-1'),
+	('Little Red Riding Hood and Grandma were saved by the huntsman','Cô Bé Quàng Khăn Đỏ và bà ngoại đã được người thợ săn cứu thoát','00:02:29.720','00:02:35.040','short-story-1'),
+	('From then on, Little Red Riding Hood never spoke to strangers','Kể từ đó, Cô Bé Quàng Khăn Đỏ không bao giờ nói chuyện với người lạ nữa','00:02:35.680','00:02:41.040','short-story-1');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,1) */
+	('Once upon a time, on a cold New Year\'s Eve, a little girl walked alone in the snow','Ngày xửa ngày xưa, vào một đêm giao thừa giá rét, có một cô bé lầm lũi bước đi một mình giữa trời tuyết','00:00:00.160','00:00:07.660','short-story-2'),
+	('She wore a thin dress and carried a small bundle of matches in her hand','Cô bé mặc một chiếc váy mỏng manh và cầm trên tay một bó diêm nhỏ','00:00:07.640','00:00:14.040','short-story-2'),
+	('So cold!','Lạnh quá!','00:00:13.940','00:00:15.960','short-story-2'),
+	('Please buy my matches!','Xin hãy mua diêm giúp cháu!','00:00:16.040','00:00:18.520','short-story-2'),
+	('People passed by quickly','Mọi người vội vã đi ngang qua','00:00:18.920','00:00:21.700','short-story-2'),
+	('Some didn\'t even look at her','Có người thậm chí còn chẳng buồn nhìn cô bé','00:00:22.120','00:00:24.600','short-story-2'),
+	('Others shook their heads','Những người khác thì chỉ lắc đầu','00:00:24.980','00:00:27.300','short-story-2'),
+	('I can\'t go home','Mình không thể về nhà được','00:00:26.800','00:00:30.260','short-story-2'),
+	('Father will be angry if I don\'t sell anything','Nếu không bán được que diêm nào, cha sẽ nổi giận mất','00:00:30.400','00:00:34.040','short-story-2'),
+	('She sat quietly, watching the lights in the windows','Cô bé lặng lẽ ngồi xuống, ngắm nhìn ánh đèn le lói qua những ô cửa sổ','00:00:34.420','00:00:38.860','short-story-2'),
+	('Families were warm inside','Bên trong những ngôi nhà, các gia đình đang quây quần ấm áp bên nhau','00:00:39.380','00:00:42.100','short-story-2'),
+	('Just one match to warm my fingers','Chỉ cần đốt một que diêm thôi, để sưởi ấm những ngón tay của mình','00:00:42.140','00:00:47.480','short-story-2'),
+	('In the flame, she saw a bright iron stove','Trong ánh lửa, cô bé nhìn thấy một chiếc lò sưởi bằng sắt sáng rực','00:00:50.170','00:00:54.950','short-story-2'),
+	('The fire danced, warming her hands','Ngọn lửa bập bùng, sưởi ấm đôi bàn tay cô bé','00:00:55.030','00:00:58.670','short-story-2'),
+	('The flame went out','Ngọn lửa vụt tắt','00:00:58.170','00:01:00.650','short-story-2'),
+	('The stove disappeared','Chiếc lò sưởi cũng biến mất','00:01:00.630','00:01:02.710','short-story-2'),
+	('It was cold again','Trời lại trở nên lạnh buốt','00:01:02.810','00:01:04.690','short-story-2'),
+	('She lit a second match','Cô bé quẹt que diêm thứ hai','00:01:04.790','00:01:07.310','short-story-2'),
+	('This time, she saw a big table full of food','Lần này, cô bé nhìn thấy một chiếc bàn lớn đầy ắp thức ăn','00:01:07.510','00:01:12.610','short-story-2'),
+	('So delicious!','Trông ngon quá!','00:01:12.870','00:01:15.470','short-story-2'),
+	('The match burned out','Que diêm cháy hết','00:01:16.590','00:01:18.790','short-story-2'),
+	('The food was gone','Thức ăn cũng biến mất','00:01:18.590','00:01:20.830','short-story-2'),
+	('Her stomach rumbled','Bụng cô bé réo lên vì đói','00:01:21.150','00:01:23.110','short-story-2'),
+	('She lit a third match','Cô bé quẹt que diêm thứ ba','00:01:23.750','00:01:27.110','short-story-2'),
+	('A tall Christmas tree appeared, shining with candles','Một cây thông Noel cao lớn hiện ra, lung linh ánh nến','00:01:29.490','00:01:34.210','short-story-2'),
+	('So beautiful!','Đẹp quá!','00:01:34.570','00:01:36.750','short-story-2'),
+	('She lit another match','Cô bé lại quẹt thêm một que diêm nữa','00:01:37.370','00:01:40.430','short-story-2'),
+	('This time, she saw her kind grandmother smiling at her','Lần này, cô bé nhìn thấy người bà hiền hậu đang mỉm cười với mình','00:01:40.830','00:01:46.230','short-story-2'),
+	('Her grandmother looked warm and gentle','Bà trông thật ấm áp và dịu dàng','00:01:46.270','00:01:49.550','short-story-2'),
+	('Grandma, please take me with you','Bà ơi, xin hãy đưa cháu đi cùng với bà','00:01:49.810','00:01:53.550','short-story-2'),
+	('Come, my dear','Lại đây nào, cháu yêu của bà','00:01:53.050','00:01:56.190','short-story-2'),
+	('I\'ll take you to a better place','Bà sẽ đưa cháu đến một nơi tốt đẹp hơn','00:01:56.170','00:01:59.610','short-story-2'),
+	('The next morning, people found the little girl in the snow','Sáng hôm sau, mọi người tìm thấy cô bé nằm giữa trời tuyết','00:02:00.610','00:02:06.050','short-story-2'),
+	('She fell into a deep, cold sleep','Cô bé đã chìm vào một giấc ngủ sâu giữa giá lạnh','00:02:06.010','00:02:09.749','short-story-2'),
+	('In the sky, the little girl flew with her grandmother','Trên bầu trời, cô bé bay đi cùng bà ngoại','00:02:09.910','00:02:14.850','short-story-2'),
+	('And in that place of light, she was never cold, never hungry, and never alone again','Và ở nơi tràn ngập ánh sáng ấy, cô bé sẽ không bao giờ còn phải chịu lạnh, chịu đói hay cô đơn thêm một lần nào nữa','00:02:15.110','00:02:25.070','short-story-2');
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'animatters-1','I fell in love with the man who robbed me','Tôi đã yêu người đàn ông cướp của mình','STORIES_ADULT_STORY_01_ANIMATERS_001.mp3',NULL,'00:00:00.120','00:10:10.000','animatters',0,0,1) */
 	('A thief broke into the gas station, where I worked, in the middle of the night','Một tên trộm đã đột nhập vào trạm xăng nơi tôi làm việc giữa đêm khuya','00:00:00.120','00:00:05.359','animatters-1'),
