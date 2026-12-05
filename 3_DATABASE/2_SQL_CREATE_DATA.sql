@@ -2081,8 +2081,9 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'nightmare-tales-6','The dinner','Quán ăn','STORIES_HORROR_STORY_01_NIGHTMARE_TALE_006.mp3',NULL,'00:00:06.020','00:04:57.620','nightmare-tales',0,0,0,6);
 
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
-	(UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,0,1),
-	(UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,0,1);
+	(UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1),
+	(UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1),
+	(UUID(),'short-story-3','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_003.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1);
 
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'tedtalks-1','What do all languages have in common?','Tất cả các ngôn ngữ có điểm chung gì?','CONVERSATIONS_ACADEMIC_CONVERSATION_01_TEDTALKS_001.mp3',NULL,'00:00:06.000','00:05:01.121','tedtalks',0,0,0,1),
