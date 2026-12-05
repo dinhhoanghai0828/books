@@ -1,40 +1,4 @@
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	('One day, an old fisherman cast his net into the sea','Một hôm, một lão ngư dân quăng lưới xuống biển','00:00:00.040','00:00:04.760','short-story-3'),
-	('He pulled up the net','Ông kéo lưới lên','00:00:05.100','00:00:07.020','short-story-3'),
-	('Inside the net, there was one tiny golden fish','Trong lưới có một chú cá vàng nhỏ xíu','00:00:08.120','00:00:13.300','short-story-3'),
-	('Please, let me go','Xin hãy thả tôi ra','00:00:13.280','00:00:15.420','short-story-3'),
-	('I\'m not a big catch','Tôi chẳng phải là con cá đáng giá gì đâu','00:00:15.200','00:00:17.240','short-story-3'),
-	('I will give you three wishes','Tôi sẽ ban cho ông ba điều ước','00:00:17.160','00:00:19.700','short-story-3'),
-	('All right, little fish, off you go','Được rồi, cá nhỏ, ngươi đi đi','00:00:19.700','00:00:23.180','short-story-3'),
-	('Then he ran home and told his greedy wife','Sau đó, ông vội chạy về nhà và kể cho người vợ tham lam nghe','00:00:23.380','00:00:27.160','short-story-3'),
-	('Go back','Quay lại đó đi','00:00:26.660','00:00:28.540','short-story-3'),
-	('Ask the fish for a nice house','Bảo con cá ban cho chúng ta một ngôi nhà đẹp','00:00:28.420','00:00:31.260','short-story-3'),
-	('The fisherman returned and called the fish','Lão ngư dân quay trở lại và gọi cá vàng','00:00:31.180','00:00:35.140','short-story-3'),
-	('Dear fish, my wife wants a nice house','Cá vàng thân mến, vợ ta muốn có một ngôi nhà đẹp','00:00:35.040','00:00:39.400','short-story-3'),
-	('Go home','Về nhà đi','00:00:39.660','00:00:41.020','short-story-3'),
-	('She shall have it','Bà ấy sẽ có được điều đó','00:00:40.920','00:00:42.520','short-story-3'),
-	('At home, the old hut was gone','Khi về đến nhà, túp lều cũ đã biến mất','00:00:43.380','00:00:47.360','short-story-3'),
-	('A cozy house stood there','Thay vào đó là một ngôi nhà khang trang, ấm cúng','00:00:47.540','00:00:50.100','short-story-3'),
-	('But soon, the wife wanted more','Nhưng chẳng bao lâu sau, người vợ lại muốn nhiều hơn nữa','00:00:50.100','00:00:53.520','short-story-3'),
-	('I want a palace','Tôi muốn có một cung điện','00:00:54.000','00:00:56.200','short-story-3'),
-	('The fisherman went back, nervous','Lão ngư dân lo lắng quay trở lại bờ biển','00:00:56.980','00:01:00.620','short-story-3'),
-	('Now she wants a palace','Giờ đây, vợ tôi muốn có một cung điện','00:01:00.860','00:01:03.420','short-story-3'),
-	('Go home','Về nhà đi','00:01:04.060','00:01:05.520','short-story-3'),
-	('She has it','Bà ấy đã có được điều mình muốn','00:01:05.360','00:01:06.720','short-story-3'),
-	('A huge palace stood where the house was','Một cung điện nguy nga, đồ sộ đã mọc lên thay cho ngôi nhà cũ','00:01:07.360','00:01:11.700','short-story-3'),
-	('Now I want to be queen of the sea','Bây giờ, tôi muốn trở thành nữ hoàng biển cả','00:01:11.940','00:01:16.660','short-story-3'),
-	('The fisherman called the fish again','Lão ngư dân lại gọi cá vàng một lần nữa','00:01:19.460','00:01:23.140','short-story-3'),
-	('The sea was dark and stormy','Biển cả lúc này tối đen và nổi sóng dữ dội','00:01:23.560','00:01:27.200','short-story-3'),
-	('Now she wants to rule the sea','Giờ đây, bà ấy muốn cai trị cả biển cả','00:01:27.160','00:01:30.060','short-story-3'),
-	('She asked for too much','Bà ấy đòi hỏi quá nhiều rồi','00:01:30.420','00:01:32.800','short-story-3'),
-	('When the fisherman came home, the palace was gone','Khi lão ngư dân trở về nhà, cung điện đã biến mất','00:01:35.060','00:01:39.540','short-story-3'),
-	('The cozy house was gone','Ngôi nhà ấm cúng cũng chẳng còn nữa','00:01:39.460','00:01:42.000','short-story-3'),
-	('Only the old hut was there','Chỉ còn lại túp lều cũ kỹ ngày nào','00:01:41.820','00:01:44.700','short-story-3'),
-	('I was too greedy','Tôi đã quá tham lam','00:01:44.660','00:01:47.020','short-story-3'),
-	('Now they knew that too much greed brings nothing','Giờ đây, họ đã hiểu rằng lòng tham quá lớn cuối cùng chẳng mang lại điều gì cả','00:01:46.520','00:01:52.680','short-story-3');
-
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'english-fairy-tales-1','An Eternal Winter','Mùa đông vĩnh cửu','STORIES_FAIRY_TALE_STORY_01_ENGLISH_FAIRY_TALE_001.mp3',NULL,'00:00:05.300','00:15:11.000','english-fairy-tales',1,0,1) */
 	('Once upon a time, far away at the foot of a hill, in a humble farming village, there lived a jovial young girl by the name of Elsa','Ngày xửa ngày xưa, xa xa dưới chân núi nọ, ở một ngôi làng thuần nông bình thường, có một cô gái trẻ vui tính tên là Elsa','00:00:10.000','00:00:20.560','english-fairy-tales-1'),
 	('She lived with her foster family, but Elsa didn\'t know that','Cô sống cùng cha mẹ nuôi, nhưng Elsa không hề hay biết','00:00:20.560','00:00:24.971','english-fairy-tales-1'),
@@ -14163,7 +14127,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('She had made good friends and was living a good life, which goes to show that when you\'re true to yourself, the magic of the world will always reward you','Cô đã kết bạn tốt và sống một cuộc sống tốt đẹp, điều này chứng tỏ rằng khi bạn trung thực với chính mình, phép màu của thế giới sẽ luôn thưởng cho bạn','00:15:32.450','00:15:41.610','english-fairy-tales-65'),
 	('Oh','Ồ','00:15:43.130','00:15:43.730','english-fairy-tales-65'),
 
-	/* (UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,1) */
+	/* (UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,1) */
 	('Once, a girl lived with her mother near the woods','Ngày xửa ngày xưa, có một cô bé sống cùng mẹ gần khu rừng','00:00:00.000','00:00:03.900','short-story-1'),
 	('She often wore a red cape with a hood, so people called her Little Red Riding Hood','Cô bé thường mặc chiếc áo choàng đỏ có mũ trùm đầu, nên mọi người gọi cô là Cô Bé Quàng Khăn Đỏ','00:00:04.040','00:00:10.820','short-story-1'),
 	('One day, Little Red Riding Hood\'s mother asked her to bring some soup to her grandma','Một hôm, mẹ của Cô Bé Quàng Khăn Đỏ nhờ cô mang một ít súp đến cho bà ngoại','00:00:11.080','00:00:17.640','short-story-1'),
@@ -14197,7 +14161,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 /*=====================================================================================================================================================================================================================================================*/
 
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
-	/* (UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,0,1) */
+	/* (UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,1) */
 	('Once upon a time, on a cold New Year\'s Eve, a little girl walked alone in the snow','Ngày xửa ngày xưa, vào một đêm giao thừa giá rét, có một cô bé lầm lũi bước đi một mình giữa trời tuyết','00:00:00.160','00:00:07.660','short-story-2'),
 	('She wore a thin dress and carried a small bundle of matches in her hand','Cô bé mặc một chiếc váy mỏng manh và cầm trên tay một bó diêm nhỏ','00:00:07.640','00:00:14.040','short-story-2'),
 	('So cold!','Lạnh quá!','00:00:13.940','00:00:15.960','short-story-2'),
@@ -14233,4 +14197,39 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('The next morning, people found the little girl in the snow','Sáng hôm sau, mọi người tìm thấy cô bé nằm giữa trời tuyết','00:02:00.610','00:02:06.050','short-story-2'),
 	('She fell into a deep, cold sleep','Cô bé đã chìm vào một giấc ngủ sâu giữa giá lạnh','00:02:06.010','00:02:09.749','short-story-2'),
 	('In the sky, the little girl flew with her grandmother','Trên bầu trời, cô bé bay đi cùng bà ngoại','00:02:09.910','00:02:14.850','short-story-2'),
-	('And in that place of light, she was never cold, never hungry, and never alone again','Và ở nơi tràn ngập ánh sáng ấy, cô bé sẽ không bao giờ còn phải chịu lạnh, chịu đói hay cô đơn thêm một lần nào nữa','00:02:15.110','00:02:25.070','short-story-2');
+	('And in that place of light, she was never cold, never hungry, and never alone again','Và ở nơi tràn ngập ánh sáng ấy, cô bé sẽ không bao giờ còn phải chịu lạnh, chịu đói hay cô đơn thêm một lần nào nữa','00:02:15.110','00:02:25.070','short-story-2'),
+
+	/* (UUID(),'short-story-3','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_003.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,1) */
+	('One day, an old fisherman cast his net into the sea','Một hôm, một lão ngư dân quăng lưới xuống biển','00:00:00.040','00:00:04.760','short-story-3'),
+	('He pulled up the net','Ông kéo lưới lên','00:00:05.100','00:00:07.020','short-story-3'),
+	('Inside the net, there was one tiny golden fish','Trong lưới có một chú cá vàng nhỏ xíu','00:00:08.120','00:00:13.300','short-story-3'),
+	('Please, let me go','Xin hãy thả tôi ra','00:00:13.280','00:00:15.200','short-story-3'),
+	('I\'m not a big catch','Tôi chẳng phải là con cá đáng giá gì đâu','00:00:15.300','00:00:17.240','short-story-3'),
+	('I will give you three wishes','Tôi sẽ ban cho ông ba điều ước','00:00:17.160','00:00:19.700','short-story-3'),
+	('All right, little fish, off you go','Được rồi, cá nhỏ, ngươi đi đi','00:00:19.700','00:00:23.180','short-story-3'),
+	('Then he ran home and told his greedy wife','Sau đó, ông vội chạy về nhà và kể cho người vợ tham lam nghe','00:00:23.380','00:00:27.160','short-story-3'),
+	('Go back','Quay lại đó đi','00:00:27.160','00:00:28.300','short-story-3'),
+	('Ask the fish for a nice house','Bảo con cá ban cho chúng ta một ngôi nhà đẹp','00:00:28.420','00:00:31.260','short-story-3'),
+	('The fisherman returned and called the fish','Lão ngư dân quay trở lại và gọi cá vàng','00:00:31.180','00:00:35.000','short-story-3'),
+	('Dear fish, my wife wants a nice house','Cá vàng thân mến, vợ ta muốn có một ngôi nhà đẹp','00:00:35.040','00:00:39.400','short-story-3'),
+	('Go home','Về nhà đi','00:00:39.660','00:00:40.900','short-story-3'),
+	('She shall have it','Bà ấy sẽ có được điều đó','00:00:40.920','00:00:42.400','short-story-3'),
+	('At home, the old hut was gone','Khi về đến nhà, túp lều cũ đã biến mất','00:00:43.380','00:00:47.360','short-story-3'),
+	('A cozy house stood there','Thay vào đó là một ngôi nhà khang trang, ấm cúng','00:00:47.540','00:00:50.100','short-story-3'),
+	('But soon, the wife wanted more','Nhưng chẳng bao lâu sau, người vợ lại muốn nhiều hơn nữa','00:00:50.100','00:00:53.520','short-story-3'),
+	('I want a palace','Tôi muốn có một cung điện','00:00:54.000','00:00:56.200','short-story-3'),
+	('The fisherman went back, nervous','Lão ngư dân lo lắng quay trở lại bờ biển','00:00:56.980','00:01:00.620','short-story-3'),
+	('Now she wants a palace','Giờ đây, vợ tôi muốn có một cung điện','00:01:00.860','00:01:03.420','short-story-3'),
+	('Go home','Về nhà đi','00:01:04.060','00:01:05.520','short-story-3'),
+	('She has it','Bà ấy đã có được điều mình muốn','00:01:05.360','00:01:06.720','short-story-3'),
+	('A huge palace stood where the house was','Một cung điện nguy nga, đồ sộ đã mọc lên thay cho ngôi nhà cũ','00:01:07.360','00:01:11.700','short-story-3'),
+	('Now I want to be queen of the sea','Bây giờ, tôi muốn trở thành nữ hoàng biển cả','00:01:11.940','00:01:16.660','short-story-3'),
+	('The fisherman called the fish again','Lão ngư dân lại gọi cá vàng một lần nữa','00:01:19.460','00:01:23.140','short-story-3'),
+	('The sea was dark and stormy','Biển cả lúc này tối đen và nổi sóng dữ dội','00:01:23.560','00:01:27.200','short-story-3'),
+	('Now she wants to rule the sea','Giờ đây, bà ấy muốn cai trị cả biển cả','00:01:27.160','00:01:30.060','short-story-3'),
+	('She asked for too much','Bà ấy đòi hỏi quá nhiều rồi','00:01:30.420','00:01:32.800','short-story-3'),
+	('When the fisherman came home, the palace was gone','Khi lão ngư dân trở về nhà, cung điện đã biến mất','00:01:35.060','00:01:39.540','short-story-3'),
+	('The cozy house was gone','Ngôi nhà ấm cúng cũng chẳng còn nữa','00:01:39.460','00:01:42.000','short-story-3'),
+	('Only the old hut was there','Chỉ còn lại túp lều cũ kỹ ngày nào','00:01:41.820','00:01:44.700','short-story-3'),
+	('I was too greedy','Tôi đã quá tham lam','00:01:44.660','00:01:47.020','short-story-3'),
+	('Now they knew that too much greed brings nothing','Giờ đây, họ đã hiểu rằng lòng tham quá lớn cuối cùng chẳng mang lại điều gì cả','00:01:46.520','00:01:52.680','short-story-3');

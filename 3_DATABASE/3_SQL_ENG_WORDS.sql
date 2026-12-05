@@ -2987,6 +2987,8 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('covers','đậy'),
 	('cow','bò'),
 	('cows','bò'),
+	('cozy','ấm cúng'),
+	('cozy','khang trang'),
 	('crackers','bánh quy'),
 	('cracking','nứt'),
 	('cracking','nứt ra'),
