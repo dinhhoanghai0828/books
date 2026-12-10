@@ -14199,7 +14199,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('In the sky, the little girl flew with her grandmother','Trên bầu trời, cô bé bay đi cùng bà ngoại','00:02:09.910','00:02:14.850','short-story-2'),
 	('And in that place of light, she was never cold, never hungry, and never alone again','Và ở nơi tràn ngập ánh sáng ấy, cô bé sẽ không bao giờ còn phải chịu lạnh, chịu đói hay cô đơn thêm một lần nào nữa','00:02:15.110','00:02:25.070','short-story-2'),
 
-	/* (UUID(),'short-story-3','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_003.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,1) */
+	/* (UUID(),'short-story-3','The Fisherman and the Fish','Ông lão đánh cá và con cá vàng','STORIES_SHORT_STORY_003.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,1) */
 	('One day, an old fisherman cast his net into the sea','Một hôm, một lão ngư dân quăng lưới xuống biển','00:00:00.040','00:00:04.760','short-story-3'),
 	('He pulled up the net','Ông kéo lưới lên','00:00:05.100','00:00:07.020','short-story-3'),
 	('Inside the net, there was one tiny golden fish','Trong lưới có một chú cá vàng nhỏ xíu','00:00:08.120','00:00:13.300','short-story-3'),
@@ -14210,12 +14210,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Then he ran home and told his greedy wife','Sau đó, ông vội chạy về nhà và kể cho người vợ tham lam nghe','00:00:23.380','00:00:27.160','short-story-3'),
 	('Go back','Quay lại đó đi','00:00:27.160','00:00:28.300','short-story-3'),
 	('Ask the fish for a nice house','Bảo con cá ban cho chúng ta một ngôi nhà đẹp','00:00:28.420','00:00:31.260','short-story-3'),
-	('The fisherman returned and called the fish','Ông lão đánh cá quay trở lại và gọi cá vàng','00:00:31.180','00:00:35.000','short-story-3'),
+	('The fisherman returned and called the fish','Ông lão đánh cá quay trở lại và gọi cá vàng','00:00:31.180','00:00:34.800','short-story-3'),
 	('Dear fish, my wife wants a nice house','Cá vàng thân mến, vợ ta muốn có một ngôi nhà đẹp','00:00:35.040','00:00:39.400','short-story-3'),
-	('Go home','Về nhà đi','00:00:39.660','00:00:40.900','short-story-3'),
-	('She shall have it','Bà ấy sẽ có được điều đó','00:00:40.920','00:00:42.400','short-story-3'),
+	('Go home','Về nhà đi','00:00:39.660','00:00:40.500','short-story-3'),
+	('She shall have it','Bà ấy sẽ có được điều đó','00:00:40.700','00:00:42.400','short-story-3'),
 	('At home, the old hut was gone','Khi về đến nhà, túp lều cũ đã biến mất','00:00:43.380','00:00:47.360','short-story-3'),
-	('A cozy house stood there','Thay vào đó là một ngôi nhà khang trang, ấm cúng','00:00:47.540','00:00:50.100','short-story-3'),
+	('A cozy house stood there','Thay vào đó là một ngôi nhà khang trang, ấm cúng','00:00:47.540','00:00:50.000','short-story-3'),
 	('But soon, the wife wanted more','Nhưng chẳng bao lâu sau, người vợ lại muốn nhiều hơn nữa','00:00:50.100','00:00:53.520','short-story-3'),
 	('I want a palace','Tôi muốn có một cung điện','00:00:54.000','00:00:56.200','short-story-3'),
 	('The fisherman went back, nervous','Ông lão đánh cá lo lắng quay trở lại bờ biển','00:00:56.980','00:01:00.620','short-story-3'),

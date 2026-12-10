@@ -18,6 +18,9 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
   const params = useParams();
   const pathname = usePathname();
   const { categorySlug, subcategorySlug, bookSlug } = params;
+  // URL 2 cap (/cat/subcat) khong co bookSlug — khi do subcategorySlug chinh la book slug
+  const resolvedBookSlug = (Array.isArray(bookSlug) ? bookSlug[0] : bookSlug)
+    ?? (Array.isArray(subcategorySlug) ? subcategorySlug[0] : subcategorySlug);
   // basePath = pathname hiện tại, dùng để build link tới volume (tránh undefined khi URL ít segment)
   const basePath = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 
@@ -229,7 +232,7 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
     try {
       setDownloadLoading(true);
       // Download all volumes for this book as a single Word file
-      const slug = Array.isArray(bookSlug) ? bookSlug[0] : bookSlug;
+      const slug = resolvedBookSlug;
       await downloadVolumeWord(slug || '');
       notifApi.success({
         message: 'Download thanh cong',
@@ -255,7 +258,7 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
     try {
       setPdfLoading(true);
       // Download all volumes for this book as a single PDF file
-      const slug = Array.isArray(bookSlug) ? bookSlug[0] : bookSlug;
+      const slug = resolvedBookSlug;
       await downloadVolumePdf(slug || '');
       notifApi.success({
         message: 'Download thanh cong',
@@ -290,7 +293,7 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
     }
 
     try {
-      const slug = Array.isArray(bookSlug) ? bookSlug[0] : bookSlug;
+      const slug = resolvedBookSlug;
 
       if (exportMode === 'full') {
         setDownloadSelectedLoading(true);

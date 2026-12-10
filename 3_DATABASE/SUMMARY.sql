@@ -132,7 +132,7 @@ VALUES
 (514400000, 128600000, 4, 'Miếng', '2025-08-24', 'Giá vàng lúc đó là 126.6 nhưng ngoài tiệm là 128.6 triệu'),
 (132500000, 132500000, 1, 'Miếng', '2025-09-14', 'Giá vàng lúc đó là 131.1 nhưng ngoài tiệm là 132.5 triệu'),
 (170000000, 85000000, 2, 'Nhẫn', '2024-11-04', 'Giá nhẫn lúc đó là 87 triệu cao hơn mua ở quán là 85 triệu'),
-(102200000, 102200000, 1, 'Nhẫn', '2025-04-03','Giá vàng lúc đó là 102.2 triệu cao hơn mua ở quán thực ra là 99.2 triệu'),
+(99200000, 99200000, 1, 'Nhẫn', '2025-04-03','Giá vàng lúc đó là 102.2 triệu cao hơn mua ở quán thực ra là 99.2 triệu'),
 (58200000, 116400000, 0.5, 'Nhẫn', '2025-05-16','Giá vàng lúc đó là 116.4 triệu'),
 (10000000, 10000000, 0.1, 'Nhẫn', '2025-06-02', 'Giá vàng lúc đó là 113.7 triệu'),
 (30900000, 154500000, 0.2, 'Nhẫn', '2026-05-03', 'Giá vàng lúc đó là 165.5 nhưng ngoài tiệm là 154 triệu'),
@@ -2314,7 +2314,7 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'short-story-1','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_001.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1),
 	(UUID(),'short-story-2','The Little Match Girl','Cô bé bán diêm','STORIES_SHORT_STORY_002.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1),
-	(UUID(),'short-story-3','Little Red Riding Hood','Cô bé quàng khăn đỏ','STORIES_SHORT_STORY_003.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1);
+	(UUID(),'short-story-3','The Fisherman and the Fish','Ông lão đánh cá và con cá vàng','STORIES_SHORT_STORY_003.mp3',NULL,'00:00:00.000','00:00:00.000','short-story',1,1,0,1);
 
 INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_LANGUAGE_APPROVED,IS_REVIEW_COMPLETED,IS_READ,NUMBER) VALUES
 	(UUID(),'tedtalks-1','What do all languages have in common?','Tất cả các ngôn ngữ có điểm chung gì?','CONVERSATIONS_ACADEMIC_CONVERSATION_01_TEDTALKS_001.mp3',NULL,'00:00:06.000','00:05:01.121','tedtalks',0,0,0,1),
@@ -3492,6 +3492,7 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('asked','nhờ'),
 	('asked','rủ'),
 	('asked','yêu cầu'),
+	('asked','đòi hỏi'),
 	('asked for','yêu cầu'),
 	('asked for marriage','cầu hôn'),
 	('asked me for','nhờ tôi'),
@@ -15522,6 +15523,9 @@ INSERT INTO `WORDS` (`ENG`,`VI`) VALUES
 	('storm','cơn bão'),
 	('storm of','cơn bão của'),
 	('stormed into','xông vào'),
+	('stormy','bão tố'),
+	('stormy','giông bão'),
+	('stormy','nổi sóng'),
 	('story','câu chuyện'),
 	('story','chuyện'),
 	('storytime','giờ kể chuyện'),
@@ -35637,19 +35641,19 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('I want a palace','Tôi muốn có một cung điện','00:00:54.000','00:00:56.200','short-story-3'),
 	('The fisherman went back, nervous','Ông lão đánh cá lo lắng quay trở lại bờ biển','00:00:56.980','00:01:00.620','short-story-3'),
 	('Now she wants a palace','Giờ đây, vợ tôi muốn có một cung điện','00:01:00.860','00:01:03.420','short-story-3'),
-	('Go home','Về nhà đi','00:01:04.060','00:01:05.520','short-story-3'),
+	('Go home','Về nhà đi','00:01:04.060','00:01:05.300','short-story-3'),
 	('She has it','Bà ấy đã có được điều mình muốn','00:01:05.360','00:01:06.720','short-story-3'),
 	('A huge palace stood where the house was','Một cung điện nguy nga, đồ sộ đã mọc lên thay cho ngôi nhà cũ','00:01:07.360','00:01:11.700','short-story-3'),
 	('Now I want to be queen of the sea','Bây giờ, tôi muốn trở thành nữ hoàng biển cả','00:01:11.940','00:01:16.660','short-story-3'),
-	('The fisherman called the fish again','Ông lão đánh cá lại gọi cá vàng một lần nữa','00:01:19.460','00:01:23.140','short-story-3'),
+	('The fisherman called the fish again','Ông lão đánh cá lại gọi cá vàng một lần nữa','00:01:20.100','00:01:23.140','short-story-3'),
 	('The sea was dark and stormy','Biển cả lúc này tối đen và nổi sóng dữ dội','00:01:23.560','00:01:27.200','short-story-3'),
 	('Now she wants to rule the sea','Giờ đây, bà ấy muốn cai trị cả biển cả','00:01:27.160','00:01:30.060','short-story-3'),
 	('She asked for too much','Bà ấy đòi hỏi quá nhiều rồi','00:01:30.420','00:01:32.800','short-story-3'),
-	('When the fisherman came home, the palace was gone','Khi lão ngư dân trở về nhà, cung điện đã biến mất','00:01:35.060','00:01:39.540','short-story-3'),
-	('The cozy house was gone','Ngôi nhà ấm cúng cũng chẳng còn nữa','00:01:39.460','00:01:42.000','short-story-3'),
-	('Only the old hut was there','Chỉ còn lại túp lều cũ kỹ ngày nào','00:01:41.820','00:01:44.700','short-story-3'),
-	('I was too greedy','Tôi đã quá tham lam','00:01:44.660','00:01:47.020','short-story-3'),
-	('Now they knew that too much greed brings nothing','Giờ đây, họ đã hiểu rằng lòng tham quá lớn cuối cùng chẳng mang lại điều gì cả','00:01:46.520','00:01:52.680','short-story-3');
+	('When the fisherman came home, the palace was gone','Khi lão ngư dân trở về nhà, cung điện đã biến mất','00:01:35.060','00:01:39.300','short-story-3'),
+	('The cozy house was gone','Ngôi nhà ấm cúng cũng chẳng còn nữa','00:01:39.460','00:01:41.600','short-story-3'),
+	('Only the old hut was there','Chỉ còn lại túp lều cũ kỹ ngày nào','00:01:41.820','00:01:44.500','short-story-3'),
+	('I was too greedy','Tôi đã quá tham lam','00:01:44.660','00:01:47.300','short-story-3'),
+	('Now they knew that too much greed brings nothing','Giờ đây, họ đã hiểu rằng lòng tham quá lớn cuối cùng chẳng mang lại điều gì cả','00:01:47.400','00:01:52.800','short-story-3');
 INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	/* (UUID(),'animatters-1','I fell in love with the man who robbed me','Tôi đã yêu người đàn ông cướp của mình','STORIES_ADULT_STORY_01_ANIMATERS_001.mp3',NULL,'00:00:00.120','00:10:10.000','animatters',0,0,1) */
 	('A thief broke into the gas station, where I worked, in the middle of the night','Một tên trộm đã đột nhập vào trạm xăng nơi tôi làm việc giữa đêm khuya','00:00:00.120','00:00:05.359','animatters-1'),
