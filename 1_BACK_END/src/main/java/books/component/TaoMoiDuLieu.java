@@ -57,7 +57,7 @@ public class TaoMoiDuLieu {
 
     public static void main(String args[]) {
         try {
-            String databasePath = "D:\\20_PROJECT\\books\\3_DATABASE";
+            String databasePath = "E:\\books\\3_DATABASE";
             File databaseDir = new File(databasePath);
 
             if (!databaseDir.exists() || !databaseDir.isDirectory()) {
