@@ -28,6 +28,34 @@ interface Review {
 
 const isChanged = (a: ContentType, b: ContentType) => a.startTime !== b.startTime || a.endTime !== b.endTime;
 
+// Thanh phat audio kem thoi gian dang chay, cung dinh dang voi startTime/endTime.
+// Tach rieng de thoi gian nhay lien tuc khong lam ve lai ca danh sach cau.
+const AudioClock = ({ src, audioRef, onPause }: {
+  src: string;
+  audioRef: React.MutableRefObject<HTMLAudioElement | null>;
+  onPause: () => void;
+}) => {
+  const [time, setTime] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const tick = () => {
+      setTime(audioRef.current?.currentTime ?? 0);
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, [audioRef]);
+
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+      <audio ref={audioRef} src={src} controls preload="auto" style={{ flex: 1 }}
+        onPause={(e) => { if (e.currentTarget.paused) onPause(); }} />
+      <span style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatTime(time)}</span>
+    </div>
+  );
+};
+
 // Chon 1 tap chua duyet -> doc file audio trong public/media -> kiem tra startTime/endTime tung cau
 const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: ReviewVolumeModalProps) => {
   const pending = volumes.filter((v) => v.isReviewCompleted !== 1);
@@ -41,12 +69,20 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
   const [modalApi, modalContextHolder] = Modal.useModal();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const timerRef = useRef<number | null>(null);
+  const replayRef = useRef<number | null>(null);   // lich phat lai sau khi sua thoi gian
 
-  const stopAudio = () => {
-    audioRef.current?.pause();
+  // Audio da dung: bo moc dung doan va bieu tuong dang phat
+  const clearPlaying = () => {
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = null;
     setPlaying(null);
+  };
+
+  const stopAudio = () => {
+    audioRef.current?.pause();
+    if (replayRef.current !== null) window.clearTimeout(replayRef.current);
+    replayRef.current = null;
+    clearPlaying();
   };
 
   useEffect(() => stopAudio, []);
@@ -79,7 +115,6 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
       ]);
       const contents: ContentType[] = (response as any).data ?? [];
       if (contents.length === 0) throw new Error('Tập này chưa có câu nào.');
-      audioRef.current = new Audio(getMediaPath(volume.audio));
       setReview({ volume, original: contents, rows: contents, ...voice });
     } catch (error) {
       notifyError('Không kiểm tra được bài', error);
@@ -88,16 +123,18 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
     }
   };
 
-  const playRow = (row: ContentType) => {
+  // Phat tu startTime den endTime cua cau; thoi gian chua hop le thi khong phat
+  const playSegment = (row: ContentType) => {
     const audio = audioRef.current;
-    if (!audio) return;
-    const wasPlaying = playing === row.id;
     stopAudio();
     const start = parseTime(row.startTime);
     const end = parseTime(row.endTime);
-    if (wasPlaying || isNaN(start) || isNaN(end)) return;
+    if (!audio || isNaN(start) || isNaN(end) || end <= start) return;
     audio.currentTime = start;
-    audio.play().catch((error) => notifyError('Không phát được audio', error));
+    audio.play().catch((error) => {
+      // AbortError: bi dung giua chung de phat doan khac, khong phai loi
+      if (error.name !== 'AbortError') notifyError('Không phát được audio', error);
+    });
     setPlaying(row.id);
     // timeupdate qua thua (~250ms) nen dung interval de dung dung moc
     timerRef.current = window.setInterval(() => {
@@ -105,11 +142,20 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
     }, 20);
   };
 
+  const playRow = (row: ContentType) => (playing === row.id ? stopAudio() : playSegment(row));
+
   const editRow = (id: string, patch: Partial<ContentType>) =>
     setReview((current) => current && {
       ...current,
       rows: current.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)),
     });
+
+  // Sua thoi gian xong thi tu phat lai cau do. Cho nguoi dung go xong roi moi phat
+  const changeTime = (row: ContentType, patch: Partial<ContentType>, delay = 800) => {
+    editRow(row.id, patch);
+    stopAudio();
+    replayRef.current = window.setTimeout(() => playSegment({ ...row, ...patch }), delay);
+  };
 
   const results: TimingResult[] = review ? checkTimings(review.rows, review.levels, review.duration) : [];
   const issueCount = results.filter((r) => r.issues.length > 0).length;
@@ -263,6 +309,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
             description="Kiểm tra dựa trên độ to / nhỏ của audio, không nhận dạng lời đọc. Hãy bấm nghe trước khi áp dụng gợi ý hoặc xác nhận."
             style={{ marginBottom: 12 }}
           />
+          <AudioClock src={getMediaPath(review.volume.audio!)} audioRef={audioRef} onPause={clearPlaying} />
           <Space style={{ marginBottom: 8 }} wrap>
             <Checkbox checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)}>
               Chỉ hiện câu cần xem lại
@@ -271,7 +318,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
               Áp dụng tất cả gợi ý
             </Button>
           </Space>
-          <div style={{ maxHeight: '50vh', overflowY: 'auto' }}>
+          <div style={{ maxHeight: '45vh', overflowY: 'auto' }}>
             {review.rows.map((row, i) => {
               const result = results[i];
               if (onlyIssues && result.issues.length === 0 && !isChanged(row, review.original[i])) return null;
@@ -296,15 +343,17 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
                       title="Nghe đoạn này"
                     />
                     <Input size="small" style={{ width: 120 }} value={row.startTime ?? ''}
-                      onChange={(e) => editRow(row.id, { startTime: e.target.value })} />
+                      onChange={(e) => changeTime(row, { startTime: e.target.value })}
+                      onPressEnter={() => playSegment(row)} />
                     <Input size="small" style={{ width: 120 }} value={row.endTime ?? ''}
-                      onChange={(e) => editRow(row.id, { endTime: e.target.value })} />
+                      onChange={(e) => changeTime(row, { endTime: e.target.value })}
+                      onPressEnter={() => playSegment(row)} />
                     {result.issues.length === 0 && <Tag color="success">Ổn</Tag>}
                     {result.issues.map((issue) => <Tag color="warning" key={issue}>{issue}</Tag>)}
                   </Space>
                   {suggested && (
                     <div style={{ marginTop: 4 }}>
-                      <Button type="link" size="small" style={{ padding: 0 }} onClick={() => editRow(row.id, suggested)}>
+                      <Button type="link" size="small" style={{ padding: 0 }} onClick={() => changeTime(row, suggested, 0)}>
                         Áp dụng gợi ý: {suggested.startTime} → {suggested.endTime}
                       </Button>
                     </div>
