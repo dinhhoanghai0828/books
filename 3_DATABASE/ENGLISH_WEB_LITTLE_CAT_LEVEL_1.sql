@@ -1086,7 +1086,6 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('You\'ll make the team, Eddie sighed','Cậu sẽ được vào đội thôi, Eddie thở dài.','00:02:43.280','00:02:48.060','little-cat-tire-town-school-37'),
 	('I hope you\'re right','Mình mong là cậu nói đúng.','00:02:48.940','00:02:50.980','little-cat-tire-town-school-37'),
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
 	('Higher Town School, Episode 38, Tryouts','Trường học Thị trấn Lốp Xe, Tập 38: Cuộc thi tuyển chọn','00:00:01.330','00:00:06.450','little-cat-tire-town-school-38'),
 	('It was the day of tryouts','Hôm nay là ngày diễn ra cuộc thi tuyển chọn.','00:00:10.270','00:00:13.470','little-cat-tire-town-school-38'),
 	('Eddie saw Zippy','Eddie nhìn thấy Zippy.','00:00:17.030','00:00:18.850','little-cat-tire-town-school-38'),
@@ -1111,9 +1110,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Ready, set, go','Sẵn sàng, chuẩn bị, xuất phát!','00:01:47.010','00:01:50.590','little-cat-tire-town-school-38'),
 	('Eddie took off','Eddie phóng vút đi.','00:01:51.010','00:01:52.990','little-cat-tire-town-school-38'),
 	('I can do this, he thought','Mình làm được mà, cậu tự nhủ.','00:01:54.950','00:01:58.150','little-cat-tire-town-school-38'),
-	('I can make the team','Mình có thể được chọn vào đội!','00:01:57.650','00:02:00.670','little-cat-tire-town-school-38');
+	('I can make the team','Mình có thể được chọn vào đội!','00:01:57.650','00:02:00.670','little-cat-tire-town-school-38'),
 	
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
 	('Tire Town School, Episode 39, Stickers Eddie raced','Trường học Thị trấn Lốp Xe, Tập 39: Những chiếc nhãn dán. Eddie tham gia cuộc đua.','00:00:01.470','00:00:18.930','little-cat-tire-town-school-39'),
 	('Most cars flew ahead of Eddie','Hầu hết các xe đều phóng vút lên phía trước Eddie.','00:00:21.610','00:00:24.610','little-cat-tire-town-school-39'),
 	('But some cars were behind him','Nhưng vẫn có vài chiếc xe ở phía sau cậu.','00:00:25.810','00:00:28.830','little-cat-tire-town-school-39'),
@@ -1200,7 +1198,6 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('She didn\'t move','Nhưng cô bạn vẫn không nhúc nhích.','00:02:08.740','00:02:10.480','little-cat-tire-town-school-42'),
 	('Uh-oh, said Poppy','Poppy lo lắng nói: “Ôi, không ổn rồi!”','00:02:11.080','00:02:13.760','little-cat-tire-town-school-42'),
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
 	('Tire Town School, Episode 43, Deep Snow This snow is deep, said Poppy','Trường học Thị trấn Lốp Xe, Tập 43: Tuyết dày. Poppy nói: “Tuyết dày quá!”','00:00:01.330','00:00:25.110','little-cat-tire-town-school-43'),
 	('I can\'t drive in it','Tớ không thể lái xe qua lớp tuyết này được.','00:00:25.610','00:00:28.010','little-cat-tire-town-school-43'),
 	('I can\'t drive either, said Dipper','Dipper nói: “Tớ cũng không lái xe được.”','00:00:28.650','00:00:32.130','little-cat-tire-town-school-43'),
@@ -1305,8 +1302,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('We\'ll practice during recess, said Eddie','Chúng ta sẽ luyện tập vào giờ ra chơi nhé, Eddie nói.','00:01:51.280','00:01:54.520','little-cat-tire-town-school-46'),
 	('Thanks, Eddie, said Poppy','Cảm ơn cậu, Eddie, Poppy nói.','00:01:55.020','00:01:57.840','little-cat-tire-town-school-46'),
 	('You\'re a great friend','Cậu đúng là một người bạn tuyệt vời.','00:01:57.340','00:02:00.400','little-cat-tire-town-school-46'),
-
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+	
+	
 	('Tire Town School Episode 47 Recess Race It was time for recess','Trường học Thị trấn Lốp Xe, Tập 47: Cuộc đua giờ ra chơi. Đã đến giờ ra chơi.','00:00:01.430','00:00:23.490','little-cat-tire-town-school-47'),
 	('Eddie drove on to the parking lot','Eddie lái xe đến bãi đỗ.','00:00:26.210','00:00:29.330','little-cat-tire-town-school-47'),
 	('Hey, slowpoke!','Này, đồ chậm chạp!','00:00:33.670','00:00:36.110','little-cat-tire-town-school-47'),
@@ -1335,7 +1332,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Poppy glared at Eddie','Poppy giận dữ nhìn Eddie.','00:01:54.360','00:01:56.620','little-cat-tire-town-school-47'),
 	('Don\'t say hi to me!','Đừng có chào tớ!','00:01:57.720','00:01:59.680','little-cat-tire-town-school-47'),
 	('she snapped','Cô bé cáu kỉnh đáp lại.','00:01:59.500','00:02:00.820','little-cat-tire-town-school-47'),
-	('You forgot to help me!','Cậu đã quên giúp tớ rồi!','00:02:01.180','00:02:03.860','little-cat-tire-town-school-47');
+	('You forgot to help me!','Cậu đã quên giúp tớ rồi!','00:02:01.180','00:02:03.860','little-cat-tire-town-school-47'),
 
 	('Tire Town School, Episode 48, Poppy is Mad','Trường học Thị trấn Lốp Xe, Tập 48: Poppy nổi giận.','00:00:01.510','00:00:07.850','little-cat-tire-town-school-48'),
 	('Eddie raced after Poppy','Eddie vội đuổi theo Poppy.','00:00:13.750','00:00:16.410','little-cat-tire-town-school-48'),
