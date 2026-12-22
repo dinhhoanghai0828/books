@@ -1,3 +1,4 @@
+import InsertSentenceModal from './InsertSentenceModal';
 import { ContentType } from '@/interfaces/content';
 import { Volume } from '@/interfaces/volume';
 import { getMeaningWords, insertWord, updateContent, downloadSingleVolumeWord, getMissingWordsFromContents } from '@/utils/apiService';
@@ -170,6 +171,9 @@ const ContentComponent = ({
   const [editingItem, setEditingItem] = useState<ContentType | null>(null);
   const [editLoading, setEditLoading] = useState(false);
   const [editForm] = Form.useForm();
+
+  // Cau dang duoc chen them cau moi ngay phia sau
+  const [insertAfterItem, setInsertAfterItem] = useState<ContentType | null>(null);
 
   // Reset toàn bộ trạng thái chạy media khi đổi Tab
   const resetAllPlayStates = useCallback(() => {
@@ -826,6 +830,7 @@ const ContentComponent = ({
     renderTooltip,
     onEdit: handleOpenEdit,
     onInsertWord: handleOpenInsert,
+    onInsertAfter: setInsertAfterItem,
   }), [activeItemId, activeSource, isVideoPlaying, showEnglish, showVietnamese, highlightMissingWords, itemRefsRef, handleGetMeaning, renderTooltip, handleOpenEdit, handleOpenInsert]);
 
   // ============================================================
@@ -953,6 +958,12 @@ const ContentComponent = ({
           </Form.List>
         </Form>
       </Modal>
+      <InsertSentenceModal
+        item={insertAfterItem}
+        onClose={() => setInsertAfterItem(null)}
+        onInserted={() => onContentUpdate?.()}
+        notifApi={notifApi}
+      />
       <Modal
         title="Chinh sua noi dung"
         open={editModalOpen}

@@ -2,6 +2,8 @@ package books.dao.impl;
 
 import books.dao.interfaces.ContentAdapter;
 import books.entity.Content;
+import books.request.InsertContentRequest;
+import books.request.UpdateContentRequest;
 import books.utils.DBUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
@@ -17,11 +19,15 @@ import java.util.*;
 @Repository
 public class ContentAdapterImpl implements ContentAdapter {
     private static final Logger logger = LoggerFactory.getLogger(ContentAdapterImpl.class);
-    private static final String SQL_GET_CONTENTS_BY_VOLUME_SLUG = "SELECT C.*, V.ENG AS VOLUME_ENG, V.VI AS VOLUME_VI, V.AUDIO AS AUDIO, V.VIDEO AS VIDEO FROM CONTENTS C JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG WHERE V.SLUG = ?";
+    private static final String SQL_GET_CONTENTS_BY_VOLUME_SLUG = "SELECT C.*, V.ENG AS VOLUME_ENG, V.VI AS VOLUME_VI, V.AUDIO AS AUDIO, V.VIDEO AS VIDEO FROM CONTENTS C JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG WHERE V.SLUG = ? ORDER BY C.ID";
     private static final String SQL_GET_MISSING_WORDS = "SELECT * FROM MISSING_WORDS";
     private static final String SQL_COUNT_CONTENTS_SEARCH = "SELECT COUNT(*) FROM CONTENTS C INNER JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG WHERE 1 = 1 ";
     private static final String SQL_GET_CONTENTS_SEARCH = "SELECT C.*, V.ENG AS VOLUME_ENG, V.VI AS VOLUME_VI, V.AUDIO AS AUDIO, V.VIDEO AS VIDEO, V.IS_LANGUAGE_APPROVED AS IS_LANGUAGE_APPROVED, V.IS_REVIEW_COMPLETED AS IS_REVIEW_COMPLETED, V.NUMBER AS NUMBER, B.ENG AS BOOK_ENG FROM CONTENTS C INNER JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG  INNER JOIN BOOKS B ON B.SLUG = V.BOOK_SLUG WHERE 1 = 1 ";
     private static final String SQL_UPDATE_CONTENT = "UPDATE CONTENTS SET ENG = ?, VI = ?, START_TIME = ?, END_TIME = ? WHERE ID = ?";
+    private static final String SQL_LOCK_CONTENT = "SELECT VOLUME_SLUG FROM CONTENTS WHERE ID = ? FOR UPDATE";
+    private static final String SQL_LOCK_FOLLOWING_CONTENTS = "SELECT ID, ENG, VI, START_TIME, END_TIME, CREATED_AT, UPDATED_AT, CREATED_BY FROM CONTENTS WHERE VOLUME_SLUG = ? AND ID > ? ORDER BY ID FOR UPDATE";
+    private static final String SQL_INSERT_CONTENT = "INSERT INTO CONTENTS (ENG, VI, START_TIME, END_TIME, CREATED_AT, UPDATED_AT, CREATED_BY, VOLUME_SLUG) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    private static final String SQL_REWRITE_CONTENT = "UPDATE CONTENTS SET ENG = ?, VI = ?, START_TIME = ?, END_TIME = ?, CREATED_AT = ?, UPDATED_AT = ?, CREATED_BY = ? WHERE ID = ?";
 
     @Override
     public List<Content> getContentByVolumeSlug(String volumeSlug) throws Exception {
@@ -259,6 +265,95 @@ public class ContentAdapterImpl implements ContentAdapter {
             throw ex;
         } finally {
             DBUtils.closeAll(thisMethod, con, pstmt, null);
+        }
+    }
+
+    /**
+     * Chen mot cau ngay sau cau afterId. Thu tu cac cau trong tap la theo ID, nen de khong phai
+     * them cot thu tu, noi dung cac cau phia sau duoc don xuong mot cho: cau cuoi chuyen sang
+     * dong moi (ID lon nhat), cau moi nam o ID cua cau lien sau. Chi dong den cac dong cua tap nay.
+     */
+    @Override
+    public boolean insertContentAfter(InsertContentRequest request) throws Exception {
+        String thisMethod = "ContentAdapterImpl.insertContentAfter";
+        Connection con = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        try {
+            con = DBUtils.getConnection(thisMethod, false, Connection.TRANSACTION_REPEATABLE_READ);
+
+            pstmt = DBUtils.prepareStatement(con, SQL_LOCK_CONTENT);
+            pstmt.setLong(1, request.getAfterId());
+            rs = pstmt.executeQuery();
+            if (!rs.next()) {
+                con.rollback();
+                return false;
+            }
+            String volumeSlug = rs.getString("VOLUME_SLUG");
+            DBUtils.closeAll(thisMethod, null, pstmt, rs);
+
+            UpdateContentRequest current = request.getCurrent();
+            if (current != null) {
+                pstmt = DBUtils.prepareStatement(con, SQL_UPDATE_CONTENT);
+                pstmt.setString(1, current.getEng());
+                pstmt.setString(2, current.getVi());
+                pstmt.setString(3, current.getStartTime());
+                pstmt.setString(4, current.getEndTime());
+                pstmt.setLong(5, request.getAfterId());
+                pstmt.executeUpdate();
+                DBUtils.closeAll(thisMethod, null, pstmt, null);
+            }
+
+            // Moi phan tu: ID, sau do 7 cot du lieu theo dung thu tu cua SQL_INSERT_CONTENT
+            List<Object[]> rows = new ArrayList<>();
+            pstmt = DBUtils.prepareStatement(con, SQL_LOCK_FOLLOWING_CONTENTS);
+            pstmt.setString(1, volumeSlug);
+            pstmt.setLong(2, request.getAfterId());
+            rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Object[] row = new Object[8];
+                for (int i = 0; i < row.length; i++) {
+                    row[i] = rs.getObject(i + 1);
+                }
+                rows.add(row);
+            }
+            DBUtils.closeAll(thisMethod, null, pstmt, rs);
+
+            Object[] inserted = {null, request.getEng(), request.getVi(), request.getStartTime(), request.getEndTime(), null, null, null};
+
+            // Them dong moi o cuoi: mang noi dung cau cuoi, hoac chinh cau moi neu chen sau cau cuoi
+            Object[] last = rows.isEmpty() ? inserted : rows.get(rows.size() - 1);
+            pstmt = DBUtils.prepareStatement(con, SQL_INSERT_CONTENT);
+            for (int i = 1; i < last.length; i++) {
+                pstmt.setObject(i, last[i]);
+            }
+            pstmt.setString(last.length, volumeSlug);
+            pstmt.executeUpdate();
+            DBUtils.closeAll(thisMethod, null, pstmt, null);
+
+            if (!rows.isEmpty()) {
+                pstmt = DBUtils.prepareStatement(con, SQL_REWRITE_CONTENT);
+                for (int r = rows.size() - 1; r >= 0; r--) {
+                    Object[] source = r == 0 ? inserted : rows.get(r - 1);
+                    for (int i = 1; i < source.length; i++) {
+                        pstmt.setObject(i, source[i]);
+                    }
+                    pstmt.setObject(source.length, rows.get(r)[0]);
+                    pstmt.addBatch();
+                }
+                pstmt.executeBatch();
+            }
+
+            con.commit();
+            return true;
+        } catch (Exception ex) {
+            if (con != null) {
+                try { con.rollback(); } catch (SQLException ignored) {}
+            }
+            logger.error(thisMethod, ex);
+            throw ex;
+        } finally {
+            DBUtils.closeAll(thisMethod, con, pstmt, rs);
         }
     }
 

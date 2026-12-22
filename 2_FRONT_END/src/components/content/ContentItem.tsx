@@ -1,6 +1,7 @@
 import { ContentType } from '@/interfaces/content';
 import {
   EditOutlined,
+  InsertRowBelowOutlined,
   PauseOutlined,
   PlayCircleOutlined,
   PlusOutlined,
@@ -33,6 +34,7 @@ export interface ContentItemProps {
   onGetMeaning: () => void;
   onEdit: (item: ContentType) => void;
   onInsertWord: () => void;
+  onInsertAfter: (item: ContentType) => void;
   itemRef: (el: HTMLDivElement | null) => void;
 }
 
@@ -66,6 +68,7 @@ const ContentItem = React.memo(({
   onGetMeaning,
   onEdit,
   onInsertWord,
+  onInsertAfter,
   itemRef,
 }: ContentItemProps) => {
   // Nut loop duoc phep nhan khi:
@@ -156,6 +159,17 @@ const ContentItem = React.memo(({
             onClick={(e) => {
               e.stopPropagation();
               onEdit(item);
+            }}
+          />
+
+          {/* Nut them cau moi ngay sau cau nay */}
+          <Button
+            type="link"
+            title="Thêm câu sau câu này"
+            icon={<InsertRowBelowOutlined />}
+            onClick={(e) => {
+              e.stopPropagation();
+              onInsertAfter(item);
             }}
           />
 

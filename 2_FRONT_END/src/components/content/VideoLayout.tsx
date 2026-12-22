@@ -37,6 +37,7 @@ export interface VideoLayoutProps {
   pauseCommand?: number | null;
   onEdit: (item: ContentType) => void;
   onInsertWord: () => void;
+  onInsertAfter: (item: ContentType) => void;
 }
 
 // ============================================================
@@ -70,6 +71,7 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
   pauseCommand,
   onEdit,
   onInsertWord,
+  onInsertAfter,
 }) => {
   const segmentRef = useRef({ start: 0, end: 0 });
   const isLoopRef = useRef(false);
@@ -253,6 +255,7 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
                 onGetMeaning={onGetMeaning}
                 onEdit={onEdit}
                 onInsertWord={onInsertWord}
+                onInsertAfter={onInsertAfter}
                 itemRef={(el) => handleItemRef(itemIdStr, el)}
               />
             );

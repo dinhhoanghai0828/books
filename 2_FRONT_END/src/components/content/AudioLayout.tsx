@@ -39,6 +39,7 @@ export interface AudioLayoutProps {
   pauseCommand: number | null;
   onEdit: (item: ContentType) => void;
   onInsertWord: () => void;
+  onInsertAfter: (item: ContentType) => void;
   onAudioPlayStateChange?: (isPlayingAudio: boolean, currentActiveId: string | null) => void;
   selectedVoice: string;
   onVoiceChange: (voice: string) => void;
@@ -88,6 +89,7 @@ const AudioLayout: React.FC<AudioLayoutProps> = ({
   pauseCommand,
   onEdit,
   onInsertWord,
+  onInsertAfter,
   onAudioPlayStateChange,
   selectedVoice,
   onVoiceChange,
@@ -332,6 +334,7 @@ const AudioLayout: React.FC<AudioLayoutProps> = ({
             onGetMeaning={onGetMeaning}
             onEdit={onEdit}
             onInsertWord={onInsertWord}
+            onInsertAfter={onInsertAfter}
             itemRef={(el) => handleItemRef(String(item.id), el)}
           />
         ))

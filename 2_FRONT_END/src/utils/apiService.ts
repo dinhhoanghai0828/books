@@ -351,6 +351,21 @@ export const updateContent = async (
   }
 };
 
+// Chen mot cau moi ngay sau cau afterId; current la noi dung da sua cua cau hien tai (khi tach cau)
+export const insertContentAfter = async (
+    afterId: string,
+    content: { eng: string; vi: string; startTime: string; endTime: string },
+    current: { eng: string; vi: string; startTime: string; endTime: string },
+): Promise<void> => {
+  try {
+    const response = await apiClient.post('/content/insert-after', { afterId, ...content, current });
+    // API tra ve 200 ca khi luu that bai nen phai kiem tra code
+    if (response.data?.code !== '00') throw new Error('Chưa chèn được câu mới.');
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
 // ============================================================
 // WORDS
 // ============================================================

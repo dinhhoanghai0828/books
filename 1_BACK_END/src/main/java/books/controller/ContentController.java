@@ -1,11 +1,13 @@
 package books.controller;
 
 import books.dto.ContentDTO;
+import books.request.InsertContentRequest;
 import books.request.UpdateContentRequest;
 import books.response.BaseResponse;
 import books.response.ContentResponse;
 import books.response.PaginationResponse;
 import books.service.interfaces.ContentService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
@@ -74,6 +76,19 @@ public class ContentController {
             } else {
                 return new ResponseEntity<>(new BaseResponse("99", "failed"), HttpStatus.OK);
             }
+        } catch (Exception e) {
+            return new ResponseEntity<>(new BaseResponse("99", "failed"), HttpStatus.OK);
+        }
+    }
+
+    @PostMapping("/insert-after")
+    public ResponseEntity<?> insertContentAfter(@RequestBody InsertContentRequest request) {
+        try {
+            if (request.getAfterId() == null || StringUtils.isBlank(request.getEng()) || StringUtils.isBlank(request.getVi())) {
+                return new ResponseEntity<>(new BaseResponse("99", "failed"), HttpStatus.OK);
+            }
+            boolean success = contentService.insertContentAfter(request);
+            return new ResponseEntity<>(success ? new BaseResponse("00", "success") : new BaseResponse("99", "failed"), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new BaseResponse("99", "failed"), HttpStatus.OK);
         }

@@ -4,6 +4,7 @@ import books.dao.interfaces.ContentAdapter;
 import books.dao.interfaces.WordAdapter;
 import books.dto.ContentDTO;
 import books.entity.Content;
+import books.request.InsertContentRequest;
 import books.service.interfaces.ContentService;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,6 +61,11 @@ public class ContentServiceImpl implements ContentService {
     @Override
     public boolean updateContent(Long id, String eng, String vi, String startTime, String endTime) throws Exception {
         return contentAdapter.updateContent(id, eng, vi, startTime, endTime);
+    }
+
+    @Override
+    public boolean insertContentAfter(InsertContentRequest request) throws Exception {
+        return contentAdapter.insertContentAfter(request);
     }
 
     @Override

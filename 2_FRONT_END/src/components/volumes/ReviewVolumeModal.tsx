@@ -1,0 +1,322 @@
+'use client';
+
+import { ContentType } from '@/interfaces/content';
+import { Volume } from '@/interfaces/volume';
+import { getContents, getVolumeDetail, runContentsExport, updateContent, updateVolume } from '@/utils/apiService';
+import { checkTimings, formatTime, loadVoiceLevels, parseTime, TimingResult } from '@/utils/audioTimingCheck';
+import { getMediaPath } from '@/utils/mediaPathHelper';
+import { PauseOutlined, CaretRightOutlined } from '@ant-design/icons';
+import { Alert, Button, Checkbox, Empty, Input, Modal, Radio, Space, Spin, Tag } from 'antd';
+import type { NotificationInstance } from 'antd/es/notification/interface';
+import { useEffect, useRef, useState } from 'react';
+
+interface ReviewVolumeModalProps {
+  open: boolean;
+  volumes: Volume[];
+  onClose: () => void;
+  onUpdated?: () => void;
+  notifApi: NotificationInstance;
+}
+
+interface Review {
+  volume: Volume;
+  original: ContentType[];
+  rows: ContentType[];       // ban dang sua tren man hinh
+  levels: number[];
+  duration: number;
+}
+
+const isChanged = (a: ContentType, b: ContentType) => a.startTime !== b.startTime || a.endTime !== b.endTime;
+
+// Chon 1 tap chua duyet -> doc file audio trong public/media -> kiem tra startTime/endTime tung cau
+const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: ReviewVolumeModalProps) => {
+  const pending = volumes.filter((v) => v.isReviewCompleted !== 1);
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [review, setReview] = useState<Review | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [onlyIssues, setOnlyIssues] = useState(false);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const [modalApi, modalContextHolder] = Modal.useModal();
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const timerRef = useRef<number | null>(null);
+
+  const stopAudio = () => {
+    audioRef.current?.pause();
+    if (timerRef.current !== null) window.clearInterval(timerRef.current);
+    timerRef.current = null;
+    setPlaying(null);
+  };
+
+  useEffect(() => stopAudio, []);
+
+  const reset = () => {
+    stopAudio();
+    setReview(null);
+    setSelectedSlug(null);
+    setOnlyIssues(false);
+  };
+
+  const handleClose = () => {
+    if (saving) return;
+    reset();
+    onClose();
+  };
+
+  const notifyError = (message: string, error: any) =>
+    notifApi.error({ message, description: error?.message || 'Đã xảy ra lỗi, vui lòng thử lại.', placement: 'topRight' });
+
+  const handleCheck = async () => {
+    const volume = pending.find((v) => v.slug === selectedSlug);
+    if (!volume) return;
+    try {
+      setChecking(true);
+      if (!volume.audio) throw new Error('Tập này chưa có file audio.');
+      const [response, voice] = await Promise.all([
+        getContents(volume.slug),
+        loadVoiceLevels(getMediaPath(volume.audio)),
+      ]);
+      const contents: ContentType[] = (response as any).data ?? [];
+      if (contents.length === 0) throw new Error('Tập này chưa có câu nào.');
+      audioRef.current = new Audio(getMediaPath(volume.audio));
+      setReview({ volume, original: contents, rows: contents, ...voice });
+    } catch (error) {
+      notifyError('Không kiểm tra được bài', error);
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  const playRow = (row: ContentType) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const wasPlaying = playing === row.id;
+    stopAudio();
+    const start = parseTime(row.startTime);
+    const end = parseTime(row.endTime);
+    if (wasPlaying || isNaN(start) || isNaN(end)) return;
+    audio.currentTime = start;
+    audio.play().catch((error) => notifyError('Không phát được audio', error));
+    setPlaying(row.id);
+    // timeupdate qua thua (~250ms) nen dung interval de dung dung moc
+    timerRef.current = window.setInterval(() => {
+      if (audio.currentTime >= end || audio.ended) stopAudio();
+    }, 20);
+  };
+
+  const editRow = (id: string, patch: Partial<ContentType>) =>
+    setReview((current) => current && {
+      ...current,
+      rows: current.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)),
+    });
+
+  const results: TimingResult[] = review ? checkTimings(review.rows, review.levels, review.duration) : [];
+  const issueCount = results.filter((r) => r.issues.length > 0).length;
+  const changedRows = review ? review.rows.filter((r, i) => isChanged(r, review.original[i])) : [];
+
+  const suggestion = (row: ContentType, result: TimingResult) => {
+    const startTime = isNaN(result.suggestStart) ? row.startTime : formatTime(result.suggestStart);
+    const endTime = isNaN(result.suggestEnd) ? row.endTime : formatTime(result.suggestEnd);
+    return startTime === row.startTime && endTime === row.endTime ? null : { startTime, endTime };
+  };
+
+  const applyAll = () =>
+    setReview((current) => current && {
+      ...current,
+      rows: current.rows.map((r, i) => ({ ...r, ...suggestion(r, results[i]) })),
+    });
+
+  // Luu cac cau da sua; approve = true thi danh dau tap la da duyet
+  const save = async (approve: boolean) => {
+    if (!review) return false;
+    if (review.rows.some((r) => isNaN(parseTime(r.startTime)) || isNaN(parseTime(r.endTime)))) {
+      notifApi.warning({ message: 'Thời gian phải đúng dạng 00:00:00.000', placement: 'topRight' });
+      return false;
+    }
+    try {
+      setSaving(true);
+      stopAudio();
+      for (const row of changedRows) {
+        await updateContent(row.id, row.eng, row.vi, row.startTime, row.endTime);
+      }
+      if (changedRows.length > 0) {
+        // API tra ve 200 ca khi luu that bai nen doc lai de xac nhan
+        const saved: ContentType[] = (await getContents(review.volume.slug) as any).data ?? [];
+        const failed = changedRows.filter((row) => {
+          const found = saved.find((s) => s.id === row.id);
+          return !found || isChanged(found, row);
+        });
+        if (failed.length > 0) throw new Error(`${failed.length} câu chưa được lưu vào database.`);
+        setReview({ ...review, original: review.rows });
+      }
+      if (approve) {
+        const v = review.volume;
+        await updateVolume(v.id, v.eng, v.vi, v.startTime, v.endTime, v.isLanguageApproved, 1);
+        const after = await getVolumeDetail(v.slug);
+        if (after.isReviewCompleted !== 1) throw new Error('Chưa đánh dấu được tập là đã duyệt.');
+      }
+      notifApi.success({
+        message: approve ? 'Đã duyệt bài' : 'Đã lưu thời gian',
+        description: `Tập ${review.volume.number}: ${review.volume.eng} — đã sửa ${changedRows.length} câu.`,
+        placement: 'topRight',
+      });
+      onUpdated?.();
+      if (approve) {
+        reset();
+        onClose();
+      }
+      return true;
+    } catch (error) {
+      notifyError('Lưu thất bại', error);
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Luu cac cau da sua roi ghi CONTENTS ra cac file APP_*.sql (nhu nut "Tong hop Cau")
+  const saveAndExportSql = async () => {
+    try {
+      setExporting(true);
+      // Luu that bai thi dung lai, khong ghi file SQL bang du lieu cu
+      if (changedRows.length > 0 && !(await save(false))) return;
+      const message = await runContentsExport();
+      notifApi.success({ message, description: 'Nội dung đã được ghi ra file SQL.', placement: 'topRight' });
+    } catch (error) {
+      notifyError('Tổng hợp SQL thất bại', error);
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const confirmApprove = () => {
+    if (issueCount === 0) return save(true);
+    modalApi.confirm({
+      title: `Còn ${issueCount} câu bị cảnh báo`,
+      content: 'Bạn đã nghe lại các câu này và vẫn muốn đánh dấu tập là đã duyệt?',
+      okText: 'Vẫn duyệt',
+      cancelText: 'Xem lại',
+      onOk: () => save(true),
+    });
+  };
+
+  const footer = review ? (
+    <Space wrap>
+      <Button onClick={reset} disabled={saving}>Chọn tập khác</Button>
+      <Button onClick={saveAndExportSql} loading={exporting} disabled={saving}>
+        Tổng hợp SQL ({changedRows.length} câu)
+      </Button>
+      <Button type="primary" onClick={confirmApprove} loading={saving} disabled={exporting}>Xác nhận đã duyệt</Button>
+    </Space>
+  ) : (
+    <Space>
+      <Button onClick={handleClose}>Hủy</Button>
+      <Button type="primary" onClick={handleCheck} loading={checking} disabled={!selectedSlug}>
+        Duyệt bài
+      </Button>
+    </Space>
+  );
+
+  return (
+    <Modal
+      title={review ? `Duyệt Tập ${review.volume.number}: ${review.volume.eng}` : 'Chọn tập chưa duyệt'}
+      open={open}
+      onCancel={handleClose}
+      footer={footer}
+      width={review ? 820 : 600}
+      maskClosable={false}
+    >
+      {modalContextHolder}
+      {!review ? (
+        <Spin spinning={checking} tip="Đang đọc audio và kiểm tra...">
+          <div style={{ maxHeight: 400, overflowY: 'auto', padding: '8px 0' }}>
+            {pending.length === 0 && <Empty description="Không còn tập nào chưa duyệt" />}
+            <Radio.Group
+              value={selectedSlug}
+              onChange={(e) => setSelectedSlug(e.target.value)}
+              style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+            >
+              {pending.map((volume) => (
+                <Radio
+                  key={volume.slug}
+                  value={volume.slug}
+                  style={{
+                    padding: '12px 16px',
+                    border: selectedSlug === volume.slug ? '2px solid #52c41a' : '1px solid #d9d9d9',
+                    borderRadius: 8,
+                  }}
+                >
+                  <b>Tập {volume.number}: {volume.eng}</b>
+                  <div style={{ fontSize: 13, color: '#666' }}>{volume.vi}</div>
+                </Radio>
+              ))}
+            </Radio.Group>
+          </div>
+        </Spin>
+      ) : (
+        <>
+          <Alert
+            type={issueCount ? 'warning' : 'success'}
+            showIcon
+            message={`${review.rows.length} câu, ${issueCount} câu cần xem lại`}
+            description="Kiểm tra dựa trên độ to / nhỏ của audio, không nhận dạng lời đọc. Hãy bấm nghe trước khi áp dụng gợi ý hoặc xác nhận."
+            style={{ marginBottom: 12 }}
+          />
+          <Space style={{ marginBottom: 8 }} wrap>
+            <Checkbox checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)}>
+              Chỉ hiện câu cần xem lại
+            </Checkbox>
+            <Button size="small" onClick={applyAll} disabled={saving || !review.rows.some((r, i) => suggestion(r, results[i]))}>
+              Áp dụng tất cả gợi ý
+            </Button>
+          </Space>
+          <div style={{ maxHeight: '50vh', overflowY: 'auto' }}>
+            {review.rows.map((row, i) => {
+              const result = results[i];
+              if (onlyIssues && result.issues.length === 0 && !isChanged(row, review.original[i])) return null;
+              const suggested = suggestion(row, result);
+              return (
+                <div
+                  key={row.id}
+                  style={{
+                    padding: '8px 12px',
+                    marginBottom: 8,
+                    borderRadius: 8,
+                    border: result.issues.length ? '1px solid #faad14' : '1px solid #d9d9d9',
+                  }}
+                >
+                  <div style={{ marginBottom: 4 }}><b>{i + 1}.</b> {row.eng}</div>
+                  <Space wrap>
+                    <Button
+                      shape="circle"
+                      size="small"
+                      icon={playing === row.id ? <PauseOutlined /> : <CaretRightOutlined />}
+                      onClick={() => playRow(row)}
+                      title="Nghe đoạn này"
+                    />
+                    <Input size="small" style={{ width: 120 }} value={row.startTime ?? ''}
+                      onChange={(e) => editRow(row.id, { startTime: e.target.value })} />
+                    <Input size="small" style={{ width: 120 }} value={row.endTime ?? ''}
+                      onChange={(e) => editRow(row.id, { endTime: e.target.value })} />
+                    {result.issues.length === 0 && <Tag color="success">Ổn</Tag>}
+                    {result.issues.map((issue) => <Tag color="warning" key={issue}>{issue}</Tag>)}
+                  </Space>
+                  {suggested && (
+                    <div style={{ marginTop: 4 }}>
+                      <Button type="link" size="small" style={{ padding: 0 }} onClick={() => editRow(row.id, suggested)}>
+                        Áp dụng gợi ý: {suggested.startTime} → {suggested.endTime}
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </Modal>
+  );
+};
+
+export default ReviewVolumeModal;
