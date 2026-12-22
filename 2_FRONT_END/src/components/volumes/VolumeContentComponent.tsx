@@ -1,11 +1,13 @@
 import { Volume } from '@/interfaces/volume';
-import { CheckOutlined, EditOutlined, DownloadOutlined, BookOutlined, FilePdfOutlined, FileWordOutlined, DownOutlined, CloseOutlined } from '@ant-design/icons';
+import { CheckOutlined, EditOutlined, DownloadOutlined, BookOutlined, FilePdfOutlined, FileWordOutlined, DownOutlined, CloseOutlined, AuditOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Col, Empty, Form, Input, Modal, Row, Select, Typography, notification, Dropdown } from 'antd';
 import { Content } from 'antd/es/layout/layout';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { updateVolume, runVolumesExport, markAsRead, markAsUnread, downloadVolumeWord, downloadVolumePdf, downloadSelectedVolumesWord, downloadSelectedVolumesWordEnglish } from '@/utils/apiService';
+
+import ReviewVolumeModal from './ReviewVolumeModal';
 
 interface VolumeContentComponentProps {
   volumes: Volume[];
@@ -41,6 +43,7 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
   const [selectedVolumes, setSelectedVolumes] = useState<string[]>([]);
   const [downloadSelectedLoading, setDownloadSelectedLoading] = useState(false);
   const [downloadEnglishOnlyLoading, setDownloadEnglishOnlyLoading] = useState(false);
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [exportMode, setExportMode] = useState<'full' | 'english'>('full');
 
   const handleOpenEdit = (volume: Volume, e: React.MouseEvent) => {
@@ -401,6 +404,13 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
             Tác vụ <DownOutlined />
           </Button>
         </Dropdown>
+        <Button
+          icon={<AuditOutlined />}
+          onClick={() => setReviewModalOpen(true)}
+          style={{ backgroundColor: '#fa8c16', borderColor: '#fa8c16', color: '#fff' }}
+        >
+          Duyệt Bài
+        </Button>
       </div>
       {volumes && volumes.length > 0 ? (
         <Row gutter={[16, 16]}>
@@ -499,6 +509,14 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
       ) : (
         <Empty description="Khong co du lieu" className="emptyClass" />
       )}
+
+      <ReviewVolumeModal
+        open={reviewModalOpen}
+        volumes={volumes ?? []}
+        onClose={() => setReviewModalOpen(false)}
+        onUpdated={onVolumeUpdate}
+        notifApi={notifApi}
+      />
 
       <Modal
         title="Chinh sua thong tin tap"
