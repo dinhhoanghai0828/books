@@ -2238,7 +2238,7 @@ INSERT INTO VOLUMES(UUID,SLUG,ENG,VI,AUDIO,IMG,START_TIME,END_TIME,BOOK_SLUG,IS_
 	(UUID(),'little-cat-tire-town-school-6','The Car Wash','Tiệm rửa xe','LITTLE_CAT_TIRE_TOWN_SCHOOL_6.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,6),
 	(UUID(),'little-cat-tire-town-school-7','Eddy in the Car Wash','Eddy ở tiệm rửa xe','LITTLE_CAT_TIRE_TOWN_SCHOOL_7.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,7),
 	(UUID(),'little-cat-tire-town-school-8','Poppy Is Scared','Poppy sợ hãi','LITTLE_CAT_TIRE_TOWN_SCHOOL_8.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,8),
-	(UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,9),
+	(UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,0,9),
 	(UUID(),'little-cat-tire-town-school-10','Safety Class','Lớp học an toàn','LITTLE_CAT_TIRE_TOWN_SCHOOL_10.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,10),
 	(UUID(),'little-cat-tire-town-school-11','Not Too Fast','Đừng chạy quá nhanh','LITTLE_CAT_TIRE_TOWN_SCHOOL_11.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,11),
 	(UUID(),'little-cat-tire-town-school-12','Eddy Is Not Safe','Eddy không an toàn','LITTLE_CAT_TIRE_TOWN_SCHOOL_12.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,0,12),
@@ -53249,9 +53249,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('"I love the car wash," said Poppy','"Tớ thích tiệm rửa xe này quá!" Poppy nói','00:02:19.690','00:02:22.930','little-cat-tire-town-school-8'),
 	('That was the best field trip','Đó là chuyến tham quan tuyệt vời nhất!','00:02:23.650','00:02:26.810','little-cat-tire-town-school-8'),
 
-	/* (UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,9) */
+	/* (UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,9) */
 	('Tire Town School - Episode 9: Fast Eddie','Trường học Tire Town - Tập 9: Eddie thần tốc','00:00:01.560','00:00:06.800','little-cat-tire-town-school-9'),
-	('Eddie zoomed around','Eddie phóng vun vút khắp nơi','00:00:15.730','00:00:18.190','little-cat-tire-town-school-9'),
+	('Eddie zoomed around','Eddie phóng vun vút khắp nơi','00:00:15.730','00:00:18.300','little-cat-tire-town-school-9'),
 	('"Way to go, Eddie!" said Jeb','"Giỏi lắm, Eddie!" Jeb reo lên','00:00:22.830','00:00:25.810','little-cat-tire-town-school-9'),
 	('"You\'re fast," said Dipper','"Cậu nhanh thật đấy!" Dipper nói','00:00:26.270','00:00:29.050','little-cat-tire-town-school-9'),
 	('Honk! Honk! Poppy tooted her horn','Bíp! Bíp! Poppy bấm còi xe inh ỏi','00:00:29.770','00:00:32.810','little-cat-tire-town-school-9'),
@@ -53266,20 +53266,20 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('"Safety class?" said Zippy','"Học về an toàn giao thông ạ?" Zippy hỏi','00:01:20.190','00:01:23.410','little-cat-tire-town-school-9'),
 	('That\'s boring','Chán quá đi mất!','00:01:24.010','00:01:25.590','little-cat-tire-town-school-9'),
 	('"Safety is important," said Miss Fender','"An toàn là điều rất quan trọng," cô Fender nói','00:01:28.060','00:01:31.600','little-cat-tire-town-school-9'),
-	('She led everyone to a track','Cô dẫn mọi người đến một đường tập lái xe','00:01:32.960','00:01:35.840','little-cat-tire-town-school-9'),
+	('She led everyone to a track','Cô dẫn mọi người đến một đường tập lái xe','00:01:33.800','00:01:35.840','little-cat-tire-town-school-9'),
 	('Eddie saw cones','Eddie nhìn thấy những chiếc cọc tiêu giao thông','00:01:38.100','00:01:40.540','little-cat-tire-town-school-9'),
 	('He saw stop signs','Cậu nhìn thấy những biển báo dừng lại','00:01:42.170','00:01:44.790','little-cat-tire-town-school-9'),
 	('He saw traffic lights','Cậu nhìn thấy những chiếc đèn tín hiệu giao thông','00:01:45.250','00:01:47.810','little-cat-tire-town-school-9'),
-	('"We\'ll practice here."','"Chúng ta sẽ thực hành ở đây nhé."','00:01:48.990','00:01:51.170','little-cat-tire-town-school-9'),
-	('Everyone will drive on the track','Tất cả mọi người sẽ lái xe trên đường tập này','00:01:50.670','00:01:55.810','little-cat-tire-town-school-9'),
+	('"We\'ll practice here" said Miss Fender','"Chúng ta sẽ thực hành ở đây nhé" cô Fender nói','00:01:48.990','00:01:53.000','little-cat-tire-town-school-9'),
+	('Everyone will drive on the track','Tất cả mọi người sẽ lái xe trên đường tập này','00:01:53.500','00:01:55.810','little-cat-tire-town-school-9'),
 	('"Don\'t go too fast," Zippy laughed','"Đừng chạy nhanh quá đấy nhé!" Zippy cười nói','00:01:56.610','00:02:00.990','little-cat-tire-town-school-9'),
-	('This will be easy for Eddie','Chuyện này sẽ dễ dàng với Eddie thôi','00:02:01.230','00:02:04.670','little-cat-tire-town-school-9'),
-	('He\'s slow','Cậu ấy chậm chạp mà!','00:02:06.070','00:02:08.110','little-cat-tire-town-school-9'),
+	('This will be easy for Eddie','Chuyện này sẽ dễ dàng với Eddie thôi','00:02:02.100','00:02:04.670','little-cat-tire-town-school-9'),
+	('He\'s slow','Cậu ấy chậm chạp mà!','00:02:06.200','00:02:08.110','little-cat-tire-town-school-9'),
 
 	/* (UUID(),'little-cat-tire-town-school-10','Safety Class','Lớp học an toàn','LITTLE_CAT_TIRE_TOWN_SCHOOL_10.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,10) */
-	('Tire Town School - Episode 10: Safety Class','Trường học Tire Town – Tập 10: Buổi học an toàn','00:00:01.350','00:00:21.140','little-cat-tire-town-school-10'),
-	('Jeb drove between the cones','Jeb lái xe đi qua các cọc tiêu','00:00:01.350','00:00:21.140','little-cat-tire-town-school-10'),
-	('Very safe driving, said Ms. Fender','Lái xe rất an toàn đấy, cô Fender nói','00:00:22.580','00:00:26.660','little-cat-tire-town-school-10'),
+	('Tire Town School - Episode 10: Safety Class','Trường học Tire Town – Tập 10: Buổi học an toàn','00:00:01.350','00:00:06.700','little-cat-tire-town-school-10'),
+	('Jeb drove between the cones','Jeb lái xe đi qua các cọc tiêu','00:00:18.600','00:00:21.500','little-cat-tire-town-school-10'),
+	('Very safe driving, said Ms. Fender','Lái xe rất an toàn đấy, cô Fender nói','00:00:22.700','00:00:26.660','little-cat-tire-town-school-10'),
 	('Jeb drove toward a stop sign','Jeb lái xe tiến đến biển báo dừng','00:00:33.410','00:00:36.350','little-cat-tire-town-school-10'),
 	('Obey the sign, said Ms. Fender','Hãy tuân thủ biển báo nhé, cô Fender nói','00:00:37.950','00:00:41.230','little-cat-tire-town-school-10'),
 	('Jeb stopped at the sign','Jeb dừng xe trước biển báo','00:00:41.930','00:00:44.330','little-cat-tire-town-school-10'),
@@ -53364,7 +53364,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Everyone honked','Mọi người cùng bấm còi reo vui','00:02:19.330','00:02:21.590','little-cat-tire-town-school-12'),
 
 	/* (UUID(),'little-cat-tire-town-school-13','Something New','Điều mới mẻ','LITTLE_CAT_TIRE_TOWN_SCHOOL_13.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,13) */
-	('Tire Town School - Episode 13: Something New','Trường học Tire Town – Tập 13: Một điều mới mẻ','00:00:01.450','00:00:32.970','little-cat-tire-town-school-13'),
+	('Tire Town School - Episode 13: Something New','Trường học Tire Town – Tập 13: Một điều mới mẻ','00:00:01.450','00:00:09.230','little-cat-tire-town-school-13'),
 	('"Good morning," said Mr.Grill','"Chào buổi sáng," thầy Grill nói','00:00:01.450','00:00:32.970','little-cat-tire-town-school-13'),
 	('We will do something new today','Hôm nay chúng ta sẽ làm một điều mới mẻ','00:00:35.630','00:00:38.730','little-cat-tire-town-school-13'),
 	('Will we go fast, asked Zippy','Hôm nay chúng ta có được chạy thật nhanh không ạ?, Zippy hỏi','00:00:39.910','00:00:43.230','little-cat-tire-town-school-13'),
@@ -53384,7 +53384,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('We\'re going off-road','Chúng ta sẽ lái xe địa hình','00:01:43.920','00:01:46.300','little-cat-tire-town-school-13'),
 	('Eddie smiled','Eddie mỉm cười','00:01:47.060','00:01:48.820','little-cat-tire-town-school-13'),
 	('Wow, he said','Ồ, tuyệt quá!, cậu nói','00:01:49.140','00:01:51.380','little-cat-tire-town-school-13'),
-	('Cool, said Jeb','Tuyệt thật!, Jeb nói','00:01:50.880','00:01:54.320','little-cat-tire-town-school-13'),
+	('Cool, said Jeb','Tuyệt thật!, Jeb nói','00:01:51.330','00:01:54.320','little-cat-tire-town-school-13'),
 	('Fun, said Dipper','Vui quá!, Dipper nói','00:01:54.380','00:01:56.960','little-cat-tire-town-school-13'),
 	('Yay, said Poppy','Hoan hô!, Poppy reo lên','00:01:57.720','00:02:00.240','little-cat-tire-town-school-13'),
 	('I hope the path is bumpy','Tớ hy vọng con đường sẽ gập ghềnh','00:02:00.540','00:02:03.360','little-cat-tire-town-school-13'),
@@ -53751,120 +53751,126 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('He crossed the finish line first','Eddie cán đích đầu tiên','00:03:00.500','00:03:03.520','little-cat-tire-town-school-24'),
 	('Eddie won the race','Eddie đã chiến thắng cuộc đua','00:03:03.020','00:03:06.080','little-cat-tire-town-school-24'),
 
-    ('Tire Town School, Episode 25, Black Marks Eddie saw long black marks','Trường học Thị trấn Lốp xe, Tập 25: Những vệt đen. Eddie nhìn thấy những vệt đen dài','00:00:01.510','00:00:18.670','little-cat-tire-town-school-25'),
-    ('He smelled burnt rubber','Cậu ngửi thấy mùi cao su cháy','00:00:25.590','00:00:28.330','little-cat-tire-town-school-25'),
-    ('It was a black mark','Đó là một vệt đen','00:00:35.130','00:00:37.510','little-cat-tire-town-school-25'),
-    ('Watch this!','Nhìn này!','00:00:37.210','00:00:38.950','little-cat-tire-town-school-25'),
-    ('Poppy yelled','Poppy hét lên','00:00:38.950','00:00:40.070','little-cat-tire-town-school-25'),
-    ('Vroom!','Vùùù!','00:00:40.970','00:00:41.990','little-cat-tire-town-school-25'),
-    ('Poppy drove fast','Poppy lái xe thật nhanh','00:00:42.510','00:00:44.330','little-cat-tire-town-school-25'),
-    ('She slammed on her brakes','Cô ấy đạp phanh thật mạnh','00:00:45.550','00:00:48.070','little-cat-tire-town-school-25'),
-    ('Her wheels stopped','Bánh xe của cô ấy dừng lại','00:00:49.550','00:00:51.270','little-cat-tire-town-school-25'),
-    ('But Poppy kept going','Nhưng Poppy vẫn tiếp tục lao đi','00:00:52.330','00:00:53.890','little-cat-tire-town-school-25'),
-    ('She skidded across the parking lot','Cô ấy trượt bánh trên khắp bãi đỗ xe','00:00:55.010','00:00:57.770','little-cat-tire-town-school-25'),
-    ('Smoke rose from her tires','Khói bốc lên từ lốp xe của cô ấy','00:00:59.750','00:01:02.090','little-cat-tire-town-school-25'),
-    ('Her tires made more black marks','Lốp xe của cô ấy để lại thêm nhiều vệt đen','00:01:06.690','00:01:09.510','little-cat-tire-town-school-25'),
-    ('That was cool, said Dipper','Hay quá! Dipper nói','00:01:20.890','00:01:24.010','little-cat-tire-town-school-25'),
-    ('Now it\'s my turn','Giờ đến lượt tôi','00:01:24.970','00:01:27.190','little-cat-tire-town-school-25'),
-    ('Vroom!','Vùùù!','00:01:28.330','00:01:29.250','little-cat-tire-town-school-25'),
-    ('Dipper raced across the parking lot','Dipper phóng nhanh qua bãi đỗ xe','00:01:31.070','00:01:33.550','little-cat-tire-town-school-25'),
-    ('She slammed on her brakes','Cô ấy đạp phanh thật mạnh','00:01:33.950','00:01:36.050','little-cat-tire-town-school-25'),
-    ('Dipper skidded','Dipper bị trượt bánh','00:01:37.070','00:01:38.810','little-cat-tire-town-school-25'),
-    ('Good one, said Poppy','Giỏi lắm! Poppy nói','00:01:44.160','00:01:46.940','little-cat-tire-town-school-25'),
-    ('Watch me, Jeb yelled','Nhìn tôi này! Jeb hét lên','00:01:48.000','00:01:50.740','little-cat-tire-town-school-25'),
-    ('He was at the construction site','Cậu ấy đang ở công trường xây dựng','00:01:51.400','00:01:53.380','little-cat-tire-town-school-25'),
-    ('He rolled down a dirt hill','Cậu ấy lăn xuống một con dốc đất','00:01:55.320','00:01:58.080','little-cat-tire-town-school-25'),
-    ('Then he skidded too','Sau đó, cậu ấy cũng trượt bánh','00:01:58.900','00:02:00.960','little-cat-tire-town-school-25'),
-    ('It\'s your turn, Eddie, said Poppy','Đến lượt cậu rồi, Eddie! Poppy nói','00:02:05.730','00:02:08.650','little-cat-tire-town-school-25'),
-    ('You shouldn\'t skid, said Eddie','Các bạn không nên để xe trượt bánh, Eddie nói','00:02:09.370','00:02:11.790','little-cat-tire-town-school-25'),
-    ('It\'s bad for your tires','Điều đó không tốt cho lốp xe đâu','00:02:15.960','00:02:18.060','little-cat-tire-town-school-25');
+	/* (UUID(),'little-cat-tire-town-school-25','Black Marks','Những vết đen','LITTLE_CAT_TIRE_TOWN_SCHOOL_25.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,25) */
+	('Tire Town School, Episode 25, Black Marks Eddie saw long black marks','Trường học Thị trấn Lốp xe, Tập 25: Những vệt đen. Eddie nhìn thấy những vệt đen dài','00:00:01.510','00:00:18.670','little-cat-tire-town-school-25'),
+	('He smelled burnt rubber','Cậu ngửi thấy mùi cao su cháy','00:00:25.590','00:00:28.330','little-cat-tire-town-school-25'),
+	('It was a black mark','Đó là một vệt đen','00:00:35.130','00:00:37.510','little-cat-tire-town-school-25'),
+	('Watch this!','Nhìn này!','00:00:37.210','00:00:38.950','little-cat-tire-town-school-25'),
+	('Poppy yelled','Poppy hét lên','00:00:38.950','00:00:40.070','little-cat-tire-town-school-25'),
+	('Vroom!','Vùùù!','00:00:40.970','00:00:41.990','little-cat-tire-town-school-25'),
+	('Poppy drove fast','Poppy lái xe thật nhanh','00:00:42.510','00:00:44.330','little-cat-tire-town-school-25'),
+	('She slammed on her brakes','Cô ấy đạp phanh thật mạnh','00:00:45.550','00:00:48.070','little-cat-tire-town-school-25'),
+	('Her wheels stopped','Bánh xe của cô ấy dừng lại','00:00:49.550','00:00:51.270','little-cat-tire-town-school-25'),
+	('But Poppy kept going','Nhưng Poppy vẫn tiếp tục lao đi','00:00:52.330','00:00:53.890','little-cat-tire-town-school-25'),
+	('She skidded across the parking lot','Cô ấy trượt bánh trên khắp bãi đỗ xe','00:00:55.010','00:00:57.770','little-cat-tire-town-school-25'),
+	('Smoke rose from her tires','Khói bốc lên từ lốp xe của cô ấy','00:00:59.750','00:01:02.090','little-cat-tire-town-school-25'),
+	('Her tires made more black marks','Lốp xe của cô ấy để lại thêm nhiều vệt đen','00:01:06.690','00:01:09.510','little-cat-tire-town-school-25'),
+	('That was cool, said Dipper','Hay quá! Dipper nói','00:01:20.890','00:01:24.010','little-cat-tire-town-school-25'),
+	('Now it\'s my turn','Giờ đến lượt tôi','00:01:24.970','00:01:27.190','little-cat-tire-town-school-25'),
+	('Vroom!','Vùùù!','00:01:28.330','00:01:29.250','little-cat-tire-town-school-25'),
+	('Dipper raced across the parking lot','Dipper phóng nhanh qua bãi đỗ xe','00:01:31.070','00:01:33.550','little-cat-tire-town-school-25'),
+	('She slammed on her brakes','Cô ấy đạp phanh thật mạnh','00:01:33.950','00:01:36.050','little-cat-tire-town-school-25'),
+	('Dipper skidded','Dipper bị trượt bánh','00:01:37.070','00:01:38.810','little-cat-tire-town-school-25'),
+	('Good one, said Poppy','Giỏi lắm! Poppy nói','00:01:44.160','00:01:46.940','little-cat-tire-town-school-25'),
+	('Watch me, Jeb yelled','Nhìn tôi này! Jeb hét lên','00:01:48.000','00:01:50.740','little-cat-tire-town-school-25'),
+	('He was at the construction site','Cậu ấy đang ở công trường xây dựng','00:01:51.400','00:01:53.380','little-cat-tire-town-school-25'),
+	('He rolled down a dirt hill','Cậu ấy lăn xuống một con dốc đất','00:01:55.320','00:01:58.080','little-cat-tire-town-school-25'),
+	('Then he skidded too','Sau đó, cậu ấy cũng trượt bánh','00:01:58.900','00:02:00.960','little-cat-tire-town-school-25'),
+	('It\'s your turn, Eddie, said Poppy','Đến lượt cậu rồi, Eddie! Poppy nói','00:02:05.730','00:02:08.650','little-cat-tire-town-school-25'),
+	('You shouldn\'t skid, said Eddie','Các bạn không nên để xe trượt bánh, Eddie nói','00:02:09.370','00:02:11.790','little-cat-tire-town-school-25'),
+	('It\'s bad for your tires','Điều đó không tốt cho lốp xe đâu','00:02:15.960','00:02:18.060','little-cat-tire-town-school-25');
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
-    ('Tire Town School Episode 26 Skidding We love skidding, said Poppy','Trường học Thị trấn Lốp xe, Tập 26: Trượt bánh. Chúng tôi thích trượt bánh lắm! Poppy nói','00:00:01.590','00:00:19.570','little-cat-tire-town-school-26'),
-    ('Our tires are fun, said Dipper','Lốp xe của chúng ta thật thú vị! Dipper nói','00:00:20.650','00:00:23.830','little-cat-tire-town-school-26'),
-    ('Eddy\'s friends kept skidding','Các bạn của Eddy cứ liên tục trượt bánh','00:00:25.790','00:00:28.230','little-cat-tire-town-school-26'),
-    ('Skidding That does look like fun, Eddy thought','Trượt bánh ư? Trông có vẻ vui đấy, Eddy nghĩ thầm','00:00:29.750','00:00:51.240','little-cat-tire-town-school-26'),
-    ('But I\'ll just watch','Nhưng mình chỉ đứng xem thôi','00:00:53.510','00:00:55.590','little-cat-tire-town-school-26'),
-    ('More cars and trucks came over','Có thêm nhiều ô tô và xe tải chạy đến','00:00:59.800','00:01:02.560','little-cat-tire-town-school-26'),
-    ('Watch me skid, yelled a van','Nhìn tôi trượt bánh này! Một chiếc xe tải nhỏ hét lên','00:01:05.320','00:01:08.780','little-cat-tire-town-school-26'),
-    ('Vroom!','Vùùù!','00:01:09.620','00:01:10.340','little-cat-tire-town-school-26'),
-    ('The van made a sharp turn','Chiếc xe tải nhỏ ngoặt một cú thật gấp','00:01:10.740','00:01:13.020','little-cat-tire-town-school-26'),
-    ('She slammed on her brakes','Cô ấy đạp phanh thật mạnh','00:01:13.800','00:01:15.600','little-cat-tire-town-school-26'),
-    ('The van skidded sideways','Chiếc xe tải nhỏ trượt ngang sang một bên','00:01:16.740','00:01:19.140','little-cat-tire-town-school-26'),
-    ('Watch this, cried a jeep','Xem tôi này! Một chiếc xe jeep reo lên','00:01:25.240','00:01:28.120','little-cat-tire-town-school-26'),
-    ('He zoomed through the construction site','Cậu ấy phóng vút qua công trường xây dựng','00:01:29.120','00:01:32.120','little-cat-tire-town-school-26'),
-    ('The jeep went up the dirt hill','Chiếc xe jeep lao lên con dốc đất','00:01:34.300','00:01:37.240','little-cat-tire-town-school-26'),
-    ('He flew through the air','Cậu ấy bay vút lên không trung','00:01:39.300','00:01:41.720','little-cat-tire-town-school-26'),
-    ('Then he skidded through the dirt','Sau đó, cậu ấy trượt bánh trên nền đất','00:01:42.800','00:01:45.360','little-cat-tire-town-school-26'),
-    ('Everyone cheered','Mọi người đều reo hò cổ vũ','00:01:47.720','00:01:49.740','little-cat-tire-town-school-26'),
-    ('Eddy sighed','Eddy thở dài','00:01:51.740','00:01:53.760','little-cat-tire-town-school-26'),
-    ('Everyone is having fun, he thought','Ai cũng đang vui vẻ, cậu nghĩ thầm','00:01:54.960','00:01:58.120','little-cat-tire-town-school-26'),
-    ('But skidding is bad for tires','Nhưng trượt bánh thì không tốt cho lốp xe','00:01:58.760','00:02:01.600','little-cat-tire-town-school-26'),
+/*=====================================================================================================================================================================================================================================================*/
 
-    ('Tire Town School, Episode 27, Roar!','Trường học Thị trấn Lốp xe, Tập 27: Tiếng gầm!','00:00:01.530','00:00:06.450','little-cat-tire-town-school-27'),
-    ('Everyone but Eddie was skidding','Tất cả mọi người, ngoại trừ Eddie, đều đang trượt bánh','00:00:16.440','00:00:19.140','little-cat-tire-town-school-27'),
-    ('Suddenly, Zippy flew by','Bỗng nhiên, Zippy lao vút qua','00:00:43.120','00:00:46.060','little-cat-tire-town-school-27'),
-    ('Eddie jumped out of the way','Eddie vội nhảy tránh sang một bên','00:00:46.680','00:00:48.780','little-cat-tire-town-school-27'),
-    ('Zippy skidded fast across the lot','Zippy trượt bánh thật nhanh khắp bãi đất','00:00:51.160','00:00:54.580','little-cat-tire-town-school-27'),
-    ('His tires left long, dark marks','Lốp xe của cậu ấy để lại những vệt đen dài','00:00:55.100','00:00:57.880','little-cat-tire-town-school-27'),
-    ('Smoke filled the air','Khói bay mù mịt khắp không trung','00:00:59.020','00:01:01.180','little-cat-tire-town-school-27'),
-    ('Wow!','Chà!','00:01:03.120','00:01:04.340','little-cat-tire-town-school-27'),
-    ('said Poppy','Poppy thốt lên','00:01:05.600','00:01:06.740','little-cat-tire-town-school-27'),
-    ('That was cool, Zippy!','Màn trình diễn vừa rồi tuyệt quá, Zippy!','00:01:13.070','00:01:15.410','little-cat-tire-town-school-27'),
-    ('said the van','Chiếc xe tải nhỏ nói','00:01:15.390','00:01:16.650','little-cat-tire-town-school-27'),
-    ('I know, said Zippy','Tôi biết mà! Zippy đáp','00:01:17.330','00:01:19.770','little-cat-tire-town-school-27'),
-    ('Zippy took off again','Zippy lại phóng đi','00:01:20.470','00:01:22.490','little-cat-tire-town-school-27'),
-    ('He stopped far away','Cậu ấy dừng lại ở một nơi rất xa','00:01:23.330','00:01:25.490','little-cat-tire-town-school-27'),
-    ('His engine rumbled','Động cơ của cậu ấy gầm lên ầm ầm','00:01:26.770','00:01:28.610','little-cat-tire-town-school-27'),
-    ('Watch this, Zippy yelled','Xem này! Zippy hét lên','00:01:29.450','00:01:32.230','little-cat-tire-town-school-27'),
-    ('Roar!','Gừừừ!','00:01:33.010','00:01:34.110','little-cat-tire-town-school-27'),
-    ('Zippy zoomed back toward everyone','Zippy lao vút trở lại phía mọi người','00:01:35.170','00:01:38.130','little-cat-tire-town-school-27'),
-    ('He made a sharp turn','Cậu ấy ngoặt một cú thật gấp','00:01:38.670','00:01:40.290','little-cat-tire-town-school-27'),
-    ('Then he skidded in circles','Sau đó, cậu ấy trượt bánh thành những vòng tròn','00:01:41.410','00:01:43.770','little-cat-tire-town-school-27'),
-    ('Wow!','Chà!','00:01:46.590','00:01:47.710','little-cat-tire-town-school-27'),
-    ('said the jeep','Chiếc xe jeep thốt lên','00:01:47.930','00:01:49.170','little-cat-tire-town-school-27'),
-    ('Zippy is the best!','Zippy là tuyệt nhất!','00:01:48.870','00:01:51.830','little-cat-tire-town-school-27'),
-    ('said the van','Chiếc xe tải nhỏ nói','00:01:51.770','00:01:52.930','little-cat-tire-town-school-27'),
-    ('Yes, I am, said Zippy','Đúng vậy, tôi là tuyệt nhất! Zippy đáp','00:01:58.050','00:02:01.310','little-cat-tire-town-school-27'),
-    ('Suddenly, Roar!','Bỗng nhiên, một tiếng gầm vang lên!','00:02:01.890','00:02:04.350','little-cat-tire-town-school-27'),
-    ('Eddie shot across the parking lot','Eddie bất ngờ lao vút qua bãi đỗ xe','00:02:06.010','00:02:08.749','little-cat-tire-town-school-27'),
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-26','Skidding','Trượt bánh','LITTLE_CAT_TIRE_TOWN_SCHOOL_26.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,26) */
+	('Tire Town School Episode 26 Skidding We love skidding, said Poppy','Trường học Thị trấn Lốp xe, Tập 26: Trượt bánh. Chúng tôi thích trượt bánh lắm! Poppy nói','00:00:01.590','00:00:19.570','little-cat-tire-town-school-26'),
+	('Our tires are fun, said Dipper','Lốp xe của chúng ta thật thú vị! Dipper nói','00:00:20.650','00:00:23.830','little-cat-tire-town-school-26'),
+	('Eddy\'s friends kept skidding','Các bạn của Eddy cứ liên tục trượt bánh','00:00:25.790','00:00:28.230','little-cat-tire-town-school-26'),
+	('Skidding That does look like fun, Eddy thought','Trượt bánh ư? Trông có vẻ vui đấy, Eddy nghĩ thầm','00:00:29.750','00:00:51.240','little-cat-tire-town-school-26'),
+	('But I\'ll just watch','Nhưng mình chỉ đứng xem thôi','00:00:53.510','00:00:55.590','little-cat-tire-town-school-26'),
+	('More cars and trucks came over','Có thêm nhiều ô tô và xe tải chạy đến','00:00:59.800','00:01:02.560','little-cat-tire-town-school-26'),
+	('Watch me skid, yelled a van','Nhìn tôi trượt bánh này! Một chiếc xe tải nhỏ hét lên','00:01:05.320','00:01:08.780','little-cat-tire-town-school-26'),
+	('Vroom!','Vùùù!','00:01:09.620','00:01:10.340','little-cat-tire-town-school-26'),
+	('The van made a sharp turn','Chiếc xe tải nhỏ ngoặt một cú thật gấp','00:01:10.740','00:01:13.020','little-cat-tire-town-school-26'),
+	('She slammed on her brakes','Cô ấy đạp phanh thật mạnh','00:01:13.800','00:01:15.600','little-cat-tire-town-school-26'),
+	('The van skidded sideways','Chiếc xe tải nhỏ trượt ngang sang một bên','00:01:16.740','00:01:19.140','little-cat-tire-town-school-26'),
+	('Watch this, cried a jeep','Xem tôi này! Một chiếc xe jeep reo lên','00:01:25.240','00:01:28.120','little-cat-tire-town-school-26'),
+	('He zoomed through the construction site','Cậu ấy phóng vút qua công trường xây dựng','00:01:29.120','00:01:32.120','little-cat-tire-town-school-26'),
+	('The jeep went up the dirt hill','Chiếc xe jeep lao lên con dốc đất','00:01:34.300','00:01:37.240','little-cat-tire-town-school-26'),
+	('He flew through the air','Cậu ấy bay vút lên không trung','00:01:39.300','00:01:41.720','little-cat-tire-town-school-26'),
+	('Then he skidded through the dirt','Sau đó, cậu ấy trượt bánh trên nền đất','00:01:42.800','00:01:45.360','little-cat-tire-town-school-26'),
+	('Everyone cheered','Mọi người đều reo hò cổ vũ','00:01:47.720','00:01:49.740','little-cat-tire-town-school-26'),
+	('Eddy sighed','Eddy thở dài','00:01:51.740','00:01:53.760','little-cat-tire-town-school-26'),
+	('Everyone is having fun, he thought','Ai cũng đang vui vẻ, cậu nghĩ thầm','00:01:54.960','00:01:58.120','little-cat-tire-town-school-26'),
+	('But skidding is bad for tires','Nhưng trượt bánh thì không tốt cho lốp xe','00:01:58.760','00:02:01.600','little-cat-tire-town-school-26'),
 
+	/* (UUID(),'little-cat-tire-town-school-27','Roar!','Gầm lên!','LITTLE_CAT_TIRE_TOWN_SCHOOL_27.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,27) */
+	('Tire Town School, Episode 27, Roar!','Trường học Thị trấn Lốp xe, Tập 27: Tiếng gầm!','00:00:01.530','00:00:06.450','little-cat-tire-town-school-27'),
+	('Everyone but Eddie was skidding','Tất cả mọi người, ngoại trừ Eddie, đều đang trượt bánh','00:00:16.440','00:00:19.140','little-cat-tire-town-school-27'),
+	('Suddenly, Zippy flew by','Bỗng nhiên, Zippy lao vút qua','00:00:43.120','00:00:46.060','little-cat-tire-town-school-27'),
+	('Eddie jumped out of the way','Eddie vội nhảy tránh sang một bên','00:00:46.680','00:00:48.780','little-cat-tire-town-school-27'),
+	('Zippy skidded fast across the lot','Zippy trượt bánh thật nhanh khắp bãi đất','00:00:51.160','00:00:54.580','little-cat-tire-town-school-27'),
+	('His tires left long, dark marks','Lốp xe của cậu ấy để lại những vệt đen dài','00:00:55.100','00:00:57.880','little-cat-tire-town-school-27'),
+	('Smoke filled the air','Khói bay mù mịt khắp không trung','00:00:59.020','00:01:01.180','little-cat-tire-town-school-27'),
+	('Wow!','Chà!','00:01:03.120','00:01:04.340','little-cat-tire-town-school-27'),
+	('said Poppy','Poppy thốt lên','00:01:05.600','00:01:06.740','little-cat-tire-town-school-27'),
+	('That was cool, Zippy!','Màn trình diễn vừa rồi tuyệt quá, Zippy!','00:01:13.070','00:01:15.410','little-cat-tire-town-school-27'),
+	('said the van','Chiếc xe tải nhỏ nói','00:01:15.390','00:01:16.650','little-cat-tire-town-school-27'),
+	('I know, said Zippy','Tôi biết mà! Zippy đáp','00:01:17.330','00:01:19.770','little-cat-tire-town-school-27'),
+	('Zippy took off again','Zippy lại phóng đi','00:01:20.470','00:01:22.490','little-cat-tire-town-school-27'),
+	('He stopped far away','Cậu ấy dừng lại ở một nơi rất xa','00:01:23.330','00:01:25.490','little-cat-tire-town-school-27'),
+	('His engine rumbled','Động cơ của cậu ấy gầm lên ầm ầm','00:01:26.770','00:01:28.610','little-cat-tire-town-school-27'),
+	('Watch this, Zippy yelled','Xem này! Zippy hét lên','00:01:29.450','00:01:32.230','little-cat-tire-town-school-27'),
+	('Roar!','Gừừừ!','00:01:33.010','00:01:34.110','little-cat-tire-town-school-27'),
+	('Zippy zoomed back toward everyone','Zippy lao vút trở lại phía mọi người','00:01:35.170','00:01:38.130','little-cat-tire-town-school-27'),
+	('He made a sharp turn','Cậu ấy ngoặt một cú thật gấp','00:01:38.670','00:01:40.290','little-cat-tire-town-school-27'),
+	('Then he skidded in circles','Sau đó, cậu ấy trượt bánh thành những vòng tròn','00:01:41.410','00:01:43.770','little-cat-tire-town-school-27'),
+	('Wow!','Chà!','00:01:46.590','00:01:47.710','little-cat-tire-town-school-27'),
+	('said the jeep','Chiếc xe jeep thốt lên','00:01:47.930','00:01:49.170','little-cat-tire-town-school-27'),
+	('Zippy is the best!','Zippy là tuyệt nhất!','00:01:48.870','00:01:51.830','little-cat-tire-town-school-27'),
+	('said the van','Chiếc xe tải nhỏ nói','00:01:51.770','00:01:52.930','little-cat-tire-town-school-27'),
+	('Yes, I am, said Zippy','Đúng vậy, tôi là tuyệt nhất! Zippy đáp','00:01:58.050','00:02:01.310','little-cat-tire-town-school-27'),
+	('Suddenly, Roar!','Bỗng nhiên, một tiếng gầm vang lên!','00:02:01.890','00:02:04.350','little-cat-tire-town-school-27'),
+	('Eddie shot across the parking lot','Eddie bất ngờ lao vút qua bãi đỗ xe','00:02:06.010','00:02:08.749','little-cat-tire-town-school-27'),
 
-    ('Tire Town School, Episode 28, Pop!','Trường học Thị trấn Lốp xe, Tập 28: Bụp!','00:00:01.610','00:00:05.690','little-cat-tire-town-school-28'),
-    ('Eddie drove fast','Eddie lái xe thật nhanh','00:00:13.410','00:00:15.670','little-cat-tire-town-school-28'),
-    ('Skidding is bad for tires, he thought','Trượt bánh không tốt cho lốp xe, cậu nghĩ thầm','00:00:16.610','00:00:19.490','little-cat-tire-town-school-28'),
-    ('But it\'s fun!','Nhưng mà vui lắm!','00:00:24.630','00:00:26.510','little-cat-tire-town-school-28'),
-    ('Eddie jumped over the dirt hill','Eddie nhảy vọt qua ngọn đồi đất','00:00:37.910','00:00:40.410','little-cat-tire-town-school-28'),
-    ('Then he skidded far','Sau đó, cậu trượt bánh một đoạn thật xa','00:00:41.470','00:00:44.250','little-cat-tire-town-school-28'),
-    ('Yes!','Tuyệt!','00:00:47.370','00:00:48.930','little-cat-tire-town-school-28'),
-    ('Eddie cried','Eddie reo lên','00:00:48.950','00:00:49.970','little-cat-tire-town-school-28'),
-    ('Everyone cheered','Mọi người đều reo hò cổ vũ','00:00:51.030','00:00:53.210','little-cat-tire-town-school-28'),
-    ('Eddie drove off again','Eddie lại lái xe phóng đi','00:00:54.970','00:01:03.480','little-cat-tire-town-school-28'),
-    ('Zippy followed','Zippy chạy theo sau','00:01:04.200','00:01:05.620','little-cat-tire-town-school-28'),
-    ('They both skidded','Cả hai đều trượt bánh','00:01:11.890','00:01:13.840','little-cat-tire-town-school-28'),
-    ('Suddenly, pop!','Bỗng nhiên, bụp!','00:01:14.760','00:01:16.860','little-cat-tire-town-school-28'),
-    ('Oh no!','Ôi không!','00:01:17.340','00:01:18.620','little-cat-tire-town-school-28'),
-    ('Eddie cried','Eddie kêu lên','00:01:18.780','00:01:19.840','little-cat-tire-town-school-28'),
-    ('My tire popped!','Lốp xe của tôi bị nổ rồi!','00:01:20.260','00:01:21.920','little-cat-tire-town-school-28'),
-    ('Ha ha!','Ha ha!','00:01:24.820','00:01:26.240','little-cat-tire-town-school-28'),
-    ('Zippy laughed','Zippy bật cười','00:01:26.360','00:01:27.560','little-cat-tire-town-school-28'),
-    ('Your tire.','Lốp xe của cậu...','00:01:28.380','00:01:30.120','little-cat-tire-town-school-28'),
-    ('pop!','Bụp!','00:01:29.820','00:01:30.500','little-cat-tire-town-school-28'),
-    ('Ugh!','Ối!','00:01:31.820','00:01:32.620','little-cat-tire-town-school-28'),
-    ('My tire popped too!','Lốp xe của tôi cũng bị nổ rồi!','00:01:32.640','00:01:34.480','little-cat-tire-town-school-28'),
-    ('Mr. Grill rushed outside','Thầy Grill vội chạy ra ngoài','00:01:41.420','00:01:44.240','little-cat-tire-town-school-28'),
-    ('What\'s going on?','Có chuyện gì xảy ra vậy?','00:01:47.620','00:01:49.800','little-cat-tire-town-school-28'),
-    ('he cried','Thầy kêu lên','00:01:49.960','00:01:50.820','little-cat-tire-town-school-28'),
-    ('We were skidding, Eddie mumbled','Chúng con đang trượt bánh ạ, Eddie lí nhí đáp','00:01:51.260','00:01:54.200','little-cat-tire-town-school-28'),
-    ('Our tires popped, said Zippy','Lốp xe của chúng con bị nổ rồi ạ, Zippy nói','00:01:55.120','00:01:58.360','little-cat-tire-town-school-28'),
-    ('Mr. Grill frowned','Thầy Grill cau mày','00:01:59.700','00:02:01.620','little-cat-tire-town-school-28'),
-    ('Come with me, he said','Đi theo thầy nào, thầy nói','00:02:05.640','00:02:08.339','little-cat-tire-town-school-28'),
-    ('Mr. Grill found new tires','Thầy Grill tìm được những chiếc lốp mới','00:02:19.450','00:02:22.190','little-cat-tire-town-school-28'),
-    ('No more skidding, said the teacher','Không được trượt bánh nữa nhé, thầy giáo nói','00:02:29.840','00:02:33.040','little-cat-tire-town-school-28'),
-    ('Do you know why?','Các em có biết tại sao không?','00:02:33.780','00:02:35.380','little-cat-tire-town-school-28'),
-    ('Yes, said everyone','Dạ biết ạ, mọi người đồng thanh đáp','00:02:37.840','00:02:40.220','little-cat-tire-town-school-28'),
-    ('It\'s bad for your tires!','Vì trượt bánh không tốt cho lốp xe!','00:02:40.900','00:02:42.900','little-cat-tire-town-school-28'),
+	/* (UUID(),'little-cat-tire-town-school-28','Pop!','Bốp!','LITTLE_CAT_TIRE_TOWN_SCHOOL_28.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,28) */
+	('Tire Town School, Episode 28, Pop!','Trường học Thị trấn Lốp xe, Tập 28: Bụp!','00:00:01.610','00:00:05.690','little-cat-tire-town-school-28'),
+	('Eddie drove fast','Eddie lái xe thật nhanh','00:00:13.410','00:00:15.670','little-cat-tire-town-school-28'),
+	('Skidding is bad for tires, he thought','Trượt bánh không tốt cho lốp xe, cậu nghĩ thầm','00:00:16.610','00:00:19.490','little-cat-tire-town-school-28'),
+	('But it\'s fun!','Nhưng mà vui lắm!','00:00:24.630','00:00:26.510','little-cat-tire-town-school-28'),
+	('Eddie jumped over the dirt hill','Eddie nhảy vọt qua ngọn đồi đất','00:00:37.910','00:00:40.410','little-cat-tire-town-school-28'),
+	('Then he skidded far','Sau đó, cậu trượt bánh một đoạn thật xa','00:00:41.470','00:00:44.250','little-cat-tire-town-school-28'),
+	('Yes!','Tuyệt!','00:00:47.370','00:00:48.930','little-cat-tire-town-school-28'),
+	('Eddie cried','Eddie reo lên','00:00:48.950','00:00:49.970','little-cat-tire-town-school-28'),
+	('Everyone cheered','Mọi người đều reo hò cổ vũ','00:00:51.030','00:00:53.210','little-cat-tire-town-school-28'),
+	('Eddie drove off again','Eddie lại lái xe phóng đi','00:00:54.970','00:01:03.480','little-cat-tire-town-school-28'),
+	('Zippy followed','Zippy chạy theo sau','00:01:04.200','00:01:05.620','little-cat-tire-town-school-28'),
+	('They both skidded','Cả hai đều trượt bánh','00:01:11.890','00:01:13.840','little-cat-tire-town-school-28'),
+	('Suddenly, pop!','Bỗng nhiên, bụp!','00:01:14.760','00:01:16.860','little-cat-tire-town-school-28'),
+	('Oh no!','Ôi không!','00:01:17.340','00:01:18.620','little-cat-tire-town-school-28'),
+	('Eddie cried','Eddie kêu lên','00:01:18.780','00:01:19.840','little-cat-tire-town-school-28'),
+	('My tire popped!','Lốp xe của tôi bị nổ rồi!','00:01:20.260','00:01:21.920','little-cat-tire-town-school-28'),
+	('Ha ha!','Ha ha!','00:01:24.820','00:01:26.240','little-cat-tire-town-school-28'),
+	('Zippy laughed','Zippy bật cười','00:01:26.360','00:01:27.560','little-cat-tire-town-school-28'),
+	('Your tire.','Lốp xe của cậu...','00:01:28.380','00:01:30.120','little-cat-tire-town-school-28'),
+	('pop!','Bụp!','00:01:29.820','00:01:30.500','little-cat-tire-town-school-28'),
+	('Ugh!','Ối!','00:01:31.820','00:01:32.620','little-cat-tire-town-school-28'),
+	('My tire popped too!','Lốp xe của tôi cũng bị nổ rồi!','00:01:32.640','00:01:34.480','little-cat-tire-town-school-28'),
+	('Mr. Grill rushed outside','Thầy Grill vội chạy ra ngoài','00:01:41.420','00:01:44.240','little-cat-tire-town-school-28'),
+	('What\'s going on?','Có chuyện gì xảy ra vậy?','00:01:47.620','00:01:49.800','little-cat-tire-town-school-28'),
+	('he cried','Thầy kêu lên','00:01:49.960','00:01:50.820','little-cat-tire-town-school-28'),
+	('We were skidding, Eddie mumbled','Chúng con đang trượt bánh ạ, Eddie lí nhí đáp','00:01:51.260','00:01:54.200','little-cat-tire-town-school-28'),
+	('Our tires popped, said Zippy','Lốp xe của chúng con bị nổ rồi ạ, Zippy nói','00:01:55.120','00:01:58.360','little-cat-tire-town-school-28'),
+	('Mr. Grill frowned','Thầy Grill cau mày','00:01:59.700','00:02:01.620','little-cat-tire-town-school-28'),
+	('Come with me, he said','Đi theo thầy nào, thầy nói','00:02:05.640','00:02:08.339','little-cat-tire-town-school-28'),
+	('Mr. Grill found new tires','Thầy Grill tìm được những chiếc lốp mới','00:02:19.450','00:02:22.190','little-cat-tire-town-school-28'),
+	('No more skidding, said the teacher','Không được trượt bánh nữa nhé, thầy giáo nói','00:02:29.840','00:02:33.040','little-cat-tire-town-school-28'),
+	('Do you know why?','Các em có biết tại sao không?','00:02:33.780','00:02:35.380','little-cat-tire-town-school-28'),
+	('Yes, said everyone','Dạ biết ạ, mọi người đồng thanh đáp','00:02:37.840','00:02:40.220','little-cat-tire-town-school-28'),
+	('It\'s bad for your tires!','Vì trượt bánh không tốt cho lốp xe!','00:02:40.900','00:02:42.900','little-cat-tire-town-school-28'),
 
+	/* (UUID(),'little-cat-tire-town-school-29','The Plan','Kế hoạch','LITTLE_CAT_TIRE_TOWN_SCHOOL_29.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,29) */
 	('Tire Town School, Episode 29, The Plan Roar!','Trường học Thị trấn Lốp Xe, Tập 29: Kế hoạch gầm vang!','00:00:01.290','00:00:15.660','little-cat-tire-town-school-29'),
 	('Eddie\'s engine started','Động cơ của Eddie khởi động','00:00:16.440','00:00:19.000','little-cat-tire-town-school-29'),
 	('His tire spun','Bánh xe của cậu ấy quay tít','00:00:22.200','00:00:24.420','little-cat-tire-town-school-29'),
@@ -53893,6 +53899,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('That\'s right, said Mr. Grill','Đúng vậy, thầy Grill đáp','00:01:57.000','00:02:00.140','little-cat-tire-town-school-29'),
 	('Today, we\'ll use our breaks','Hôm nay, chúng ta sẽ học cách sử dụng phanh','00:02:01.540','00:02:04.800','little-cat-tire-town-school-29'),
 
+	/* (UUID(),'little-cat-tire-town-school-30','Brakes Are Boring','Phanh xe thật nhàm chán','LITTLE_CAT_TIRE_TOWN_SCHOOL_30.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,30) */
 	('Tire Town School, Episode 30, Brakes are Boring Brakes?','Trường học Thị trấn Lốp Xe, Tập 30: Phanh xe thật nhàm chán sao?','00:00:01.270','00:00:16.630','little-cat-tire-town-school-30'),
 	('cried Zippy','Zippy hét lên','00:00:16.390','00:00:17.710','little-cat-tire-town-school-30'),
 	('Brakes are boring!','Phanh xe thật nhàm chán!','00:00:19.430','00:00:21.730','little-cat-tire-town-school-30'),
@@ -53921,7 +53928,10 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Yeah, said Eddie','Đúng vậy, Eddie nói','00:02:00.600','00:02:03.040','little-cat-tire-town-school-30'),
 	('I won\'t check my brakes either','Tớ cũng sẽ không kiểm tra phanh đâu','00:02:03.410','00:02:05.700','little-cat-tire-town-school-30');
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-31','No Brakes!','Không có phanh!','LITTLE_CAT_TIRE_TOWN_SCHOOL_31.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,31) */
 	('Tire Town School, Episode 31, No Brakes Eddie was at the racetrack','Trường học Thị trấn Lốp Xe, Tập 31: Không có phanh! Eddie đang ở đường đua','00:00:01.250','00:00:16.810','little-cat-tire-town-school-31'),
 	('Roar!','Gầm lên!','00:00:19.670','00:00:21.210','little-cat-tire-town-school-31'),
 	('Eddie took off','Eddie phóng vút đi','00:00:21.450','00:00:23.710','little-cat-tire-town-school-31'),
@@ -53947,6 +53957,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Eddie stopped','Eddie dừng lại','00:02:02.500','00:02:04.660','little-cat-tire-town-school-31'),
 	('I\'m scared to go fast','Mình sợ phải chạy nhanh','00:02:10.440','00:02:13.100','little-cat-tire-town-school-31'),
 
+	/* (UUID(),'little-cat-tire-town-school-32','Playing in the Dirt','Chơi đùa trong bùn đất','LITTLE_CAT_TIRE_TOWN_SCHOOL_32.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,32) */
 	('Tire Town School, Episode 32 Playing in the Dirt Eddie drove to the construction site','Trường học Thị trấn Lốp Xe, Tập 32: Chơi đùa với đất. Eddie lái xe đến công trường xây dựng','00:00:01.430','00:00:20.090','little-cat-tire-town-school-32'),
 	('He went slowly','Cậu ấy lái xe thật chậm','00:00:20.550','00:00:22.710','little-cat-tire-town-school-32'),
 	('He didn\'t want to crash again','Cậu ấy không muốn gặp tai nạn lần nữa','00:00:23.570','00:00:26.070','little-cat-tire-town-school-32'),
@@ -53976,6 +53987,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('He quickly checked his brakes','Cậu ấy nhanh chóng kiểm tra phanh xe','00:02:07.290','00:02:09.430','little-cat-tire-town-school-32'),
 	('Then he took off','Sau đó, cậu ấy phóng vút đi','00:02:10.970','00:02:13.750','little-cat-tire-town-school-32'),
 
+	/* (UUID(),'little-cat-tire-town-school-33','Up, Up, Up!','Lên cao, lên cao!','LITTLE_CAT_TIRE_TOWN_SCHOOL_33.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,33) */
 	('Tire Town School, Episode 33, Up, Up, Up!','Trường học Thị trấn Lốp Xe, Tập 33: Lên cao, lên cao, lên cao!','00:00:01.450','00:00:07.850','little-cat-tire-town-school-33'),
 	('I love field trips, said Eddie','Tớ thích những chuyến đi tham quan lắm, Eddie nói','00:00:25.310','00:00:28.750','little-cat-tire-town-school-33'),
 	('The new bridge will be cool','Cây cầu mới chắc sẽ tuyệt lắm đây','00:00:29.140','00:00:31.150','little-cat-tire-town-school-33'),
@@ -54000,7 +54012,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Here we are, she said','Chúng ta đến nơi rồi, cô nói','00:02:09.950','00:02:12.830','little-cat-tire-town-school-33'),
 	('Who will go across first?','Ai sẽ là người đi qua cầu đầu tiên?','00:02:17.710','00:02:20.050','little-cat-tire-town-school-33'),
 
-	('Higher Town School, Episode 34, The New Bridge Eddie looked at the new bridge','Trường học Thị trấn Lốp Xe, Tập 34: Cây cầu mới. Eddie ngắm nhìn cây cầu mới','00:00:01.310','00:00:23.270','little-cat-tire-town-school-34'),
+	/* (UUID(),'little-cat-tire-town-school-34','The New Bridge','Cây cầu mới','LITTLE_CAT_TIRE_TOWN_SCHOOL_34.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,34) */
+	('Higher Town School, Episode 34, The New Bridge ','Trường học Thị trấn Lốp Xe, Tập 34: Cây cầu mới','00:00:01.310','00:00:10.270','little-cat-tire-town-school-34'),
+	('Eddie looked at the new bridge',' Eddie ngắm nhìn cây cầu mới','00:00:10.270','00:00:23.270','little-cat-tire-town-school-34'),
 	('Oh boy!','Ôi, tuyệt quá!','00:00:23.610','00:00:27.230','little-cat-tire-town-school-34'),
 	('he said','cậu ấy nói','00:00:27.250','00:00:28.190','little-cat-tire-town-school-34'),
 	('He drove closer','Cậu ấy lái xe đến gần hơn','00:00:28.690','00:00:30.350','little-cat-tire-town-school-34'),
@@ -54026,6 +54040,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Do you want to go first?','Em có muốn đi đầu tiên không?','00:01:47.710','00:01:50.650','little-cat-tire-town-school-34'),
 	('No','Không ạ','00:01:54.930','00:01:55.850','little-cat-tire-town-school-34'),
 
+	/* (UUID(),'little-cat-tire-town-school-35','Eddy Is Brave','Eddy thật dũng cảm','LITTLE_CAT_TIRE_TOWN_SCHOOL_35.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,35) */
 	('Higher Town School, Episode 35 Eddie is brave','Trường học Thị trấn Lốp Xe, Tập 35: Eddie thật dũng cảm','00:00:00.930','00:00:07.570','little-cat-tire-town-school-35'),
 	('Eddie was scared','Eddie cảm thấy sợ hãi','00:00:19.550','00:00:21.830','little-cat-tire-town-school-35'),
 	('The bridge was too high','Cây cầu cao quá','00:00:23.210','00:00:26.790','little-cat-tire-town-school-35'),
@@ -54052,7 +54067,10 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('I can be brave, he thought','Mình có thể dũng cảm mà, cậu ấy nghĩ','00:01:51.830','00:01:54.990','little-cat-tire-town-school-35'),
 	('I just won\'t look down','Chỉ cần mình không nhìn xuống dưới là được','00:01:55.490','00:01:57.770','little-cat-tire-town-school-35');
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-36','Across the Bridge','Qua cây cầu','LITTLE_CAT_TIRE_TOWN_SCHOOL_36.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,36) */
 	('Tire Town School Episode 36 Across the Bridge Eddie was on the bridge','Trường học Thị trấn Lốp Xe, Tập 36: Qua cầu. Eddie đang ở trên cầu.','00:00:01.330','00:00:19.790','little-cat-tire-town-school-36'),
 	('This bridge isn\'t scary, he thought','Cây cầu này chẳng đáng sợ chút nào, cậu nghĩ.','00:00:21.490','00:00:25.110','little-cat-tire-town-school-36'),
 	('Some birds flew by','Một vài chú chim bay ngang qua.','00:00:26.150','00:00:28.930','little-cat-tire-town-school-36'),
@@ -54079,6 +54097,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Well done, Eddie, said Ms. Fender','Giỏi lắm, Eddie, cô Fender nói.','00:01:53.190','00:01:56.690','little-cat-tire-town-school-36'),
 	('Eddie grinned','Eddie nở nụ cười toe toét.','00:01:57.410','00:01:59.050','little-cat-tire-town-school-36'),
 
+	/* (UUID(),'little-cat-tire-town-school-37','The Racing Team','Đội đua','LITTLE_CAT_TIRE_TOWN_SCHOOL_37.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,37) */
 	('Tire Town School Episode 37 The Racing Team I have some news, said Mr. Grill','Trường học Thị trấn Lốp Xe, Tập 37: Đội đua xe. Thầy Grill nói: “Thầy có một tin mới muốn thông báo.”','00:00:01.410','00:00:26.720','little-cat-tire-town-school-37'),
 	('I\'m forming a racing team','Thầy sẽ thành lập một đội đua xe.','00:00:28.900','00:00:31.940','little-cat-tire-town-school-37'),
 	('What?','Cái gì ạ?','00:00:32.260','00:00:33.540','little-cat-tire-town-school-37'),
@@ -54111,6 +54130,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('You\'ll make the team, Eddie sighed','Cậu sẽ được vào đội thôi, Eddie thở dài.','00:02:43.280','00:02:48.060','little-cat-tire-town-school-37'),
 	('I hope you\'re right','Mình mong là cậu nói đúng.','00:02:48.940','00:02:50.980','little-cat-tire-town-school-37'),
 
+	/* (UUID(),'little-cat-tire-town-school-38','Tryouts','Buổi tuyển chọn','LITTLE_CAT_TIRE_TOWN_SCHOOL_38.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,38) */
 	('Higher Town School, Episode 38, Tryouts','Trường học Thị trấn Lốp Xe, Tập 38: Cuộc thi tuyển chọn','00:00:01.330','00:00:06.450','little-cat-tire-town-school-38'),
 	('It was the day of tryouts','Hôm nay là ngày diễn ra cuộc thi tuyển chọn.','00:00:10.270','00:00:13.470','little-cat-tire-town-school-38'),
 	('Eddie saw Zippy','Eddie nhìn thấy Zippy.','00:00:17.030','00:00:18.850','little-cat-tire-town-school-38'),
@@ -54136,7 +54156,8 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Eddie took off','Eddie phóng vút đi.','00:01:51.010','00:01:52.990','little-cat-tire-town-school-38'),
 	('I can do this, he thought','Mình làm được mà, cậu tự nhủ.','00:01:54.950','00:01:58.150','little-cat-tire-town-school-38'),
 	('I can make the team','Mình có thể được chọn vào đội!','00:01:57.650','00:02:00.670','little-cat-tire-town-school-38'),
-	
+
+	/* (UUID(),'little-cat-tire-town-school-39','Stickers','Những miếng nhãn dán','LITTLE_CAT_TIRE_TOWN_SCHOOL_39.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,39) */
 	('Tire Town School, Episode 39, Stickers Eddie raced','Trường học Thị trấn Lốp Xe, Tập 39: Những chiếc nhãn dán. Eddie tham gia cuộc đua.','00:00:01.470','00:00:18.930','little-cat-tire-town-school-39'),
 	('Most cars flew ahead of Eddie','Hầu hết các xe đều phóng vút lên phía trước Eddie.','00:00:21.610','00:00:24.610','little-cat-tire-town-school-39'),
 	('But some cars were behind him','Nhưng vẫn có vài chiếc xe ở phía sau cậu.','00:00:25.810','00:00:28.830','little-cat-tire-town-school-39'),
@@ -54162,6 +54183,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('You were pretty fast','Em đã chạy khá nhanh.','00:02:24.140','00:02:26.260','little-cat-tire-town-school-39'),
 	('But you didn\'t make the team','Nhưng em không được chọn vào đội.','00:02:26.680','00:02:29.480','little-cat-tire-town-school-39'),
 
+	/* (UUID(),'little-cat-tire-town-school-40','The Best Team Ever','Đội tuyệt vời nhất','LITTLE_CAT_TIRE_TOWN_SCHOOL_40.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,40) */
 	('Tire Town School, Episode 40, The Best Team Ever Eddie drove toward his friends','Trường học Thị trấn Lốp Xe, Tập 40: Đội tuyệt vời nhất. Eddie lái xe về phía các bạn.','00:00:01.390','00:00:26.070','little-cat-tire-town-school-40'),
 	('He felt awful','Cậu cảm thấy vô cùng buồn bã.','00:00:26.690','00:00:29.330','little-cat-tire-town-school-40'),
 	('Zippy flew past Eddie','Zippy phóng vụt qua Eddie.','00:00:37.690','00:00:40.450','little-cat-tire-town-school-40'),
@@ -54194,7 +54216,10 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Eddie grinned','Eddie nở nụ cười toe toét.','00:01:59.810','00:02:03.980','little-cat-tire-town-school-40'),
 	('It was the best team ever','Đó chính là đội tuyệt vời nhất từ trước đến nay!','00:02:05.300','00:02:09.480','little-cat-tire-town-school-40');
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-42','Snowflakes','Những bông tuyết','LITTLE_CAT_TIRE_TOWN_SCHOOL_42.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,42) */
 	('Tire Town School, Episode 42, Snowflakes That\'s not true, Jeb, said Poppy','Trường học Thị trấn Lốp Xe, Tập 42: Những bông tuyết. Poppy nói: “Không phải vậy đâu, Jeb.”','00:00:01.570','00:00:20.530','little-cat-tire-town-school-42'),
 	('You\'re good at things','Cậu cũng có nhiều tài lẻ mà.','00:00:20.710','00:00:22.810','little-cat-tire-town-school-42'),
 	('Not like you, Poppy, said Jeb','Jeb nói: “Tớ đâu có giỏi như cậu, Poppy.”','00:00:23.890','00:00:28.330','little-cat-tire-town-school-42'),
@@ -54223,6 +54248,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('She didn\'t move','Nhưng cô bạn vẫn không nhúc nhích.','00:02:08.740','00:02:10.480','little-cat-tire-town-school-42'),
 	('Uh-oh, said Poppy','Poppy lo lắng nói: “Ôi, không ổn rồi!”','00:02:11.080','00:02:13.760','little-cat-tire-town-school-42'),
 
+	/* (UUID(),'little-cat-tire-town-school-43','Deep Snow','Tuyết dày','LITTLE_CAT_TIRE_TOWN_SCHOOL_43.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,43) */
 	('Tire Town School, Episode 43, Deep Snow This snow is deep, said Poppy','Trường học Thị trấn Lốp Xe, Tập 43: Tuyết dày. Poppy nói: “Tuyết dày quá!”','00:00:01.330','00:00:25.110','little-cat-tire-town-school-43'),
 	('I can\'t drive in it','Tớ không thể lái xe qua lớp tuyết này được.','00:00:25.610','00:00:28.010','little-cat-tire-town-school-43'),
 	('I can\'t drive either, said Dipper','Dipper nói: “Tớ cũng không lái xe được.”','00:00:28.650','00:00:32.130','little-cat-tire-town-school-43'),
@@ -54246,6 +54272,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Ugh, said Mr. Grill','Thầy Grill than thở: “Ôi, trời!”','00:02:19.310','00:02:22.290','little-cat-tire-town-school-43'),
 	('My snow plow broke','Xe ủi tuyết của thầy bị hỏng mất rồi!','00:02:22.810','00:02:25.390','little-cat-tire-town-school-43'),
 
+	/* (UUID(),'little-cat-tire-town-school-44','Jeb Helps','Jeb giúp đỡ mọi người','LITTLE_CAT_TIRE_TOWN_SCHOOL_44.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,44) */
 	('Tire Town School, Episode 44, Jeb Helps Mr. Grill','Trường học Thị trấn Lốp Xe, Tập 44: Jeb giúp thầy Grill','00:00:01.410','00:00:16.390','little-cat-tire-town-school-44'),
 	('Grill\'s plow was broken','Xe ủi tuyết của thầy Grill đã bị hỏng.','00:00:16.030','00:00:18.090','little-cat-tire-town-school-44'),
 	('Oh no, said Eddie','Eddie kêu lên: “Ôi, không!”','00:00:21.330','00:00:23.750','little-cat-tire-town-school-44'),
@@ -54270,6 +54297,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Good job, kid, said the truck','Chiếc xe tải nói: “Làm tốt lắm, nhóc!”','00:01:58.640','00:02:01.420','little-cat-tire-town-school-44'),
 	('Jeb grinned','Jeb cười toe toét.','00:02:00.920','00:02:07.700','little-cat-tire-town-school-44'),
 
+	/* (UUID(),'little-cat-tire-town-school-45','Parking','Đỗ xe','LITTLE_CAT_TIRE_TOWN_SCHOOL_45.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,45) */
 	('Tire Town School, Episode 45, Parking Everyone was learning how to park','Trường học Thị trấn Lốp Xe, Tập 45: Đỗ xe. Mọi người đang học cách đỗ xe.','00:00:01.470','00:00:17.760','little-cat-tire-town-school-45'),
 	('Watch me, said Ms. Fender','Nhìn cô này, cô Fender nói.','00:00:18.600','00:00:21.760','little-cat-tire-town-school-45'),
 	('The teacher drove backward','Cô giáo lái xe lùi lại.','00:00:21.840','00:00:24.140','little-cat-tire-town-school-45'),
@@ -54295,9 +54323,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Zippy laughed','Zippy bật cười.','00:01:33.580','00:01:35.440','little-cat-tire-town-school-45'),
 	('Parking is slow, he said','Đỗ xe thì chậm chạp lắm, cậu nói.','00:01:37.120','00:01:39.960','little-cat-tire-town-school-45'),
 	('That\'s why Eddie can do it','Bởi vậy Eddie mới làm được chứ.','00:01:40.160','00:01:42.860','little-cat-tire-town-school-45'),
-	('Grr, said Eddie','Gừ, Eddie tức giận kêu lên.','00:01:44.060','00:01:46.360','little-cat-tire-town-school-45');
+	('Grr, said Eddie','Gừ, Eddie tức giận kêu lên.','00:01:44.060','00:01:46.360','little-cat-tire-town-school-45'),
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+	/* (UUID(),'little-cat-tire-town-school-46','A Great Friend','Một người bạn tuyệt vời','LITTLE_CAT_TIRE_TOWN_SCHOOL_46.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,46) */
 	('Tire Town School, Episode 46, A Great Friend Tire Town School, Episode 47, A Great Friend Poppy tried to park again','Trường học Thị trấn Lốp Xe, Tập 46: Một người bạn tuyệt vời. Poppy lại thử đỗ xe.','00:00:01.370','00:00:29.760','little-cat-tire-town-school-46'),
 	('She backed up','Cô bé lùi xe.','00:00:30.680','00:00:32.700','little-cat-tire-town-school-46'),
 	('She turned','Cô bé đánh lái.','00:00:33.400','00:00:34.780','little-cat-tire-town-school-46'),
@@ -54326,9 +54354,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Everyone raced over to the teacher','Mọi người nhanh chóng chạy đến chỗ cô giáo.','00:01:47.520','00:01:50.180','little-cat-tire-town-school-46'),
 	('We\'ll practice during recess, said Eddie','Chúng ta sẽ luyện tập vào giờ ra chơi nhé, Eddie nói.','00:01:51.280','00:01:54.520','little-cat-tire-town-school-46'),
 	('Thanks, Eddie, said Poppy','Cảm ơn cậu, Eddie, Poppy nói.','00:01:55.020','00:01:57.840','little-cat-tire-town-school-46'),
-	('You\'re a great friend','Cậu đúng là một người bạn tuyệt vời.','00:01:57.340','00:02:00.400','little-cat-tire-town-school-46'),
-	
-	
+	('You\'re a great friend','Cậu đúng là một người bạn tuyệt vời.','00:01:57.340','00:02:00.400','little-cat-tire-town-school-46');
+
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-47','Recess Race','Cuộc đua trong giờ ra chơi','LITTLE_CAT_TIRE_TOWN_SCHOOL_47.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,47) */
 	('Tire Town School Episode 47 Recess Race It was time for recess','Trường học Thị trấn Lốp Xe, Tập 47: Cuộc đua giờ ra chơi. Đã đến giờ ra chơi.','00:00:01.430','00:00:23.490','little-cat-tire-town-school-47'),
 	('Eddie drove on to the parking lot','Eddie lái xe đến bãi đỗ.','00:00:26.210','00:00:29.330','little-cat-tire-town-school-47'),
 	('Hey, slowpoke!','Này, đồ chậm chạp!','00:00:33.670','00:00:36.110','little-cat-tire-town-school-47'),
@@ -54359,6 +54390,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('she snapped','Cô bé cáu kỉnh đáp lại.','00:01:59.500','00:02:00.820','little-cat-tire-town-school-47'),
 	('You forgot to help me!','Cậu đã quên giúp tớ rồi!','00:02:01.180','00:02:03.860','little-cat-tire-town-school-47'),
 
+	/* (UUID(),'little-cat-tire-town-school-48','Poppy Is Mad','Poppy tức giận','LITTLE_CAT_TIRE_TOWN_SCHOOL_48.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,48) */
 	('Tire Town School, Episode 48, Poppy is Mad','Trường học Thị trấn Lốp Xe, Tập 48: Poppy nổi giận.','00:00:01.510','00:00:07.850','little-cat-tire-town-school-48'),
 	('Eddie raced after Poppy','Eddie vội đuổi theo Poppy.','00:00:13.750','00:00:16.410','little-cat-tire-town-school-48'),
 	('Poppy, wait!','Poppy, đợi đã!','00:00:17.150','00:00:19.050','little-cat-tire-town-school-48'),
@@ -54389,6 +54421,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Ms. Fender smiled','Cô Fender mỉm cười.','00:02:10.020','00:02:12.350','little-cat-tire-town-school-48'),
 	('Keep practicing, Zippy','Hãy tiếp tục luyện tập nhé, Zippy.','00:02:13.590','00:02:15.530','little-cat-tire-town-school-48'),
 
+	/* (UUID(),'little-cat-tire-town-school-49','The Junkyard','Bãi phế liệu','LITTLE_CAT_TIRE_TOWN_SCHOOL_49.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,49) */
 	('Tire Town School, Episode 49, The Junkyard Eddie was with his friends','Trường học Thị trấn Lốp Xe, Tập 49: Bãi phế liệu. Eddie đang ở cùng các bạn.','00:00:01.550','00:00:22.650','little-cat-tire-town-school-49'),
 	('They were driving in the woods','Các bạn đang lái xe trong rừng.','00:00:26.230','00:00:29.070','little-cat-tire-town-school-49'),
 	('This is fun, Poppy said','Thật vui quá, Poppy nói.','00:00:32.990','00:00:36.390','little-cat-tire-town-school-49'),
@@ -54415,6 +54448,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Vroom, vroom!','Vùm, vùm!','00:02:05.580','00:02:07.740','little-cat-tire-town-school-49'),
 	('Suddenly, they heard a loud sound','Đột nhiên, họ nghe thấy một tiếng động lớn.','00:02:08.460','00:02:11.820','little-cat-tire-town-school-49'),
 
+	/* (UUID(),'little-cat-tire-town-school-50','A Monster','Một con quái vật','LITTLE_CAT_TIRE_TOWN_SCHOOL_50.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,50) */
 	('Tire Town School, Episode 50, A Monster?','Trường học Thị trấn Lốp Xe, Tập 50: Quái vật sao?','00:00:01.430','00:00:06.310','little-cat-tire-town-school-50'),
 	('I heard a monster!','Tớ nghe thấy tiếng quái vật!','00:00:12.970','00:00:15.210','little-cat-tire-town-school-50'),
 	('Dipper cried','Dipper hoảng hốt kêu lên.','00:00:15.330','00:00:16.730','little-cat-tire-town-school-50'),
@@ -54452,9 +54486,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Gasser sped toward a junk pile','Gasser phóng nhanh về phía một đống phế liệu.','00:01:53.900','00:01:57.100','little-cat-tire-town-school-50'),
 	('Look out, Gasser!','Cẩn thận đấy, Gasser!','00:01:59.120','00:02:00.700','little-cat-tire-town-school-50'),
 	('Eddie cried','Eddie hét lên.','00:02:00.620','00:02:01.880','little-cat-tire-town-school-50'),
-	('You\'re going to crash!','Cậu sắp đâm vào đó rồi!','00:02:02.940','00:02:05.320','little-cat-tire-town-school-50');
-	
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+	('You\'re going to crash!','Cậu sắp đâm vào đó rồi!','00:02:02.940','00:02:05.320','little-cat-tire-town-school-50'),
+
+	/* (UUID(),'little-cat-tire-town-school-51','Playing Games','Chơi trò chơi','LITTLE_CAT_TIRE_TOWN_SCHOOL_51.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,51) */
 	('Tire Town School, Episode 51 Playing Games Gasser slammed into the junk pile','Trường học Thị trấn Lốp Xe, Tập 51: Chơi trò chơi. Gasser lao mạnh vào đống phế liệu.','00:00:01.150','00:00:16.670','little-cat-tire-town-school-51'),
 	('Smash!','Rầm!','00:00:17.330','00:00:18.990','little-cat-tire-town-school-51'),
 	('Vroom, vroom!','Vùm, vùm!','00:00:20.110','00:00:22.410','little-cat-tire-town-school-51'),
@@ -54486,8 +54520,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('The friends drove home','Các bạn lái xe về nhà.','00:01:58.720','00:02:01.300','little-cat-tire-town-school-51'),
 	('Everyone was sad','Ai cũng buồn.','00:02:04.160','00:02:06.380','little-cat-tire-town-school-51'),
 	('Gasser is cool, Jeb said','Gasser thật tuyệt! Jeb nói.','00:02:07.999','00:02:11.160','little-cat-tire-town-school-51'),
-	('Will we ever see him again?','Liệu chúng ta có còn được gặp cậu ấy nữa không?','00:02:11.560','00:02:13.800','little-cat-tire-town-school-51'),
+	('Will we ever see him again?','Liệu chúng ta có còn được gặp cậu ấy nữa không?','00:02:11.560','00:02:13.800','little-cat-tire-town-school-51');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-52','Really Loud','Thật là ồn ào','LITTLE_CAT_TIRE_TOWN_SCHOOL_52.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,52) */
 	('Tire Town School, Episode 52, Really Loud Yesterday was fun, Poppy said','Trường học Thị trấn Lốp Xe, Tập 52: Thật ồn ào. Hôm qua vui thật đấy! Poppy nói.','00:00:01.530','00:00:15.850','little-cat-tire-town-school-52'),
 	('The friends were at school','Các bạn đang ở trường.','00:00:16.230','00:00:18.110','little-cat-tire-town-school-52'),
 	('Yeah, said Eddy','Đúng vậy! Eddy nói.','00:00:20.450','00:00:22.470','little-cat-tire-town-school-52'),
@@ -54516,6 +54554,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('This is my new school','Đây là ngôi trường mới của tớ.','00:01:48.800','00:01:51.090','little-cat-tire-town-school-52'),
 	('Eddy and his friends cheered','Eddy và các bạn reo hò vui sướng.','00:01:52.310','00:01:54.770','little-cat-tire-town-school-52'),
 
+	/* (UUID(),'little-cat-tire-town-school-53','The Old Cars\' Home','Nhà dưỡng lão dành cho xe cũ','LITTLE_CAT_TIRE_TOWN_SCHOOL_53.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,53) */
 	('Tire Town School Episode 53 The Old Car\'s Home We\'re here, Dipper said','Trường học Thị trấn Lốp Xe, Tập 53: Ngôi nhà của những chiếc xe già. Chúng ta đến nơi rồi! Dipper nói.','00:00:00.890','00:00:27.010','little-cat-tire-town-school-53'),
 	('Tire Town Old Car\'s Home It was Saturday','Ngôi nhà của những chiếc xe già ở Thị trấn Lốp Xe. Hôm đó là thứ Bảy.','00:00:28.330','00:00:36.910','little-cat-tire-town-school-53'),
 	('The friends were meeting Dipper\'s grandma','Các bạn đến thăm bà của Dipper.','00:00:37.950','00:00:40.290','little-cat-tire-town-school-53'),
@@ -54539,6 +54578,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Oh, no, one car said','Ôi không! Một chiếc xe lên tiếng.','00:02:00.650','00:02:04.510','little-cat-tire-town-school-53'),
 	('That truck is scary','Chiếc xe tải đó trông đáng sợ quá!','00:02:06.250','00:02:08.950','little-cat-tire-town-school-53'),
 
+	/* (UUID(),'little-cat-tire-town-school-54','The Dirt Pile','Đống đất','LITTLE_CAT_TIRE_TOWN_SCHOOL_54.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,54) */
 	('Tire Town School Episode 54 The Dirt Pile Gasser is a monster truck, Dipper said','Trường học Thị trấn Lốp Xe, Tập 54: Đống đất. Gasser là một chiếc xe tải quái vật! Dipper nói.','00:00:01.410','00:00:22.060','little-cat-tire-town-school-54'),
 	('But he\'s really nice','Nhưng cậu ấy rất tốt bụng.','00:00:22.540','00:00:24.820','little-cat-tire-town-school-54'),
 	('I\'m Carlin, said an old van','Tôi là Carlin! Một chiếc xe tải nhỏ cũ lên tiếng.','00:00:32.560','00:00:36.340','little-cat-tire-town-school-54'),
@@ -54563,6 +54603,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('The dirt doesn\'t look nice, Carlin said','Đống đất này trông chẳng đẹp chút nào! Carlin nói.','00:02:13.960','00:02:18.580','little-cat-tire-town-school-54'),
 	('Suddenly, crunch!','Bỗng nhiên, rắc!','00:02:18.980','00:02:21.380','little-cat-tire-town-school-54'),
 
+	/* (UUID(),'little-cat-tire-town-school-55','Ruining the Garden','Phá hoại khu vườn','LITTLE_CAT_TIRE_TOWN_SCHOOL_55.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,55) */
 	('Tire Town School, Episode 55, Ruining the Garden Oh, no!','Trường học Tire Town, Tập 55: Phá hoại khu vườn. Ôi không!','00:00:01.330','00:00:15.280','little-cat-tire-town-school-55'),
 	('Gasser said','Gasser nói','00:00:15.280','00:00:16.660','little-cat-tire-town-school-55'),
 	('A broken statue lay under him','Một bức tượng vỡ nằm ngay bên dưới Gasser','00:00:19.730','00:00:22.900','little-cat-tire-town-school-55'),
@@ -54602,9 +54643,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Smash!','Rầm!','00:02:09.770','00:02:10.970','little-cat-tire-town-school-55'),
 	('I\'m too big','Mình to quá','00:02:14.010','00:02:16.470','little-cat-tire-town-school-55'),
 	('Gasser cried','Gasser kêu lên','00:02:16.290','00:02:17.750','little-cat-tire-town-school-55'),
-	('I\'m ruining the garden','Mình đang phá hỏng khu vườn mất rồi','00:02:18.210','00:02:20.590','little-cat-tire-town-school-55');
+	('I\'m ruining the garden','Mình đang phá hỏng khu vườn mất rồi','00:02:18.210','00:02:20.590','little-cat-tire-town-school-55'),
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+	/* (UUID(),'little-cat-tire-town-school-56','Eddy and Jeb\'s Surprise','Bất ngờ của Eddy và Jeb','LITTLE_CAT_TIRE_TOWN_SCHOOL_56.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,56) */
 	('Tire Town School Episode 56 Eddie and Jeb\'s Surprise Gasser was sad','Trường học Tire Town, Tập 56: Bất ngờ của Eddie và Jeb. Gasser đang buồn','00:00:01.330','00:00:22.600','little-cat-tire-town-school-56'),
 	('Don\'t be sad, Poppy said','Đừng buồn nữa, Poppy nói','00:00:24.330','00:00:27.530','little-cat-tire-town-school-56'),
 	('We can fix everything, Dipper said','Chúng ta có thể sửa lại mọi thứ mà, Dipper nói','00:00:27.710','00:00:31.230','little-cat-tire-town-school-56'),
@@ -54629,8 +54670,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('It sure does, Grandma said','Đúng là vui thật, bà nói','00:02:00.730','00:02:04.810','little-cat-tire-town-school-56'),
 	('Everyone drove on the track','Mọi người lái xe trên đường đua','00:02:07.050','00:02:09.710','little-cat-tire-town-school-56'),
 	('Grandma jumped a ramp','Bà phóng xe qua một con dốc nhảy','00:02:27.570','00:02:30.050','little-cat-tire-town-school-56'),
-	('Whee!','Woohoo!','00:02:29.550','00:02:31.930','little-cat-tire-town-school-56'),
+	('Whee!','Woohoo!','00:02:29.550','00:02:31.930','little-cat-tire-town-school-56');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-57','A Mystery','Một điều bí ẩn','LITTLE_CAT_TIRE_TOWN_SCHOOL_57.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,57) */
 	('Tire Town School Episode 57 A Mystery Eddie, Jeb, and Gasser were playing','Trường học Tire Town, Tập 57: Một điều bí ẩn. Eddie, Jeb và Gasser đang chơi đùa','00:00:01.110','00:00:25.550','little-cat-tire-town-school-57'),
 	('I love dirt','Mình thích đất lắm','00:00:26.670','00:00:29.410','little-cat-tire-town-school-57'),
 	('Jeb said, I love jumping','Jeb nói: Mình thích nhảy qua các mô đất lắm','00:00:28.910','00:00:33.610','little-cat-tire-town-school-57'),
@@ -54664,6 +54709,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Where is Mr. Grill?','Thầy Grill đâu rồi?','00:02:08.779','00:02:10.920','little-cat-tire-town-school-57'),
 	('The End','Hết truyện','00:02:13.280','00:02:16.780','little-cat-tire-town-school-57'),
 
+	/* (UUID(),'little-cat-tire-town-school-58','Where Is Mr. Grill','Ông Grill ở đâu?','LITTLE_CAT_TIRE_TOWN_SCHOOL_58.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,58) */
 	('Tire Town School Episode 58 Where is Mr','Trường học Tire Town, Tập 58: Thầy Grill đâu rồi?','00:00:01.170','00:00:06.630','little-cat-tire-town-school-58'),
 	('Grill?','Grill?','00:00:06.250','00:00:07.090','little-cat-tire-town-school-58'),
 	('Where is Mr. Grill?','Thầy Grill đâu rồi?','00:00:18.060','00:00:20.620','little-cat-tire-town-school-58'),
@@ -54699,6 +54745,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Eddie saw a sign','Eddie nhìn thấy một tấm biển','00:01:52.970','00:01:55.170','little-cat-tire-town-school-58'),
 	('It said race','Trên biển ghi chữ "Đua xe"','00:01:57.230','00:01:59.710','little-cat-tire-town-school-58'),
 
+	/* (UUID(),'little-cat-tire-town-school-59','Another Clue','Một manh mối khác','LITTLE_CAT_TIRE_TOWN_SCHOOL_59.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,59) */
 	('Tire Town School, Episode 59, Another Clue Let\'s race!','Trường học Tire Town, Tập 59: Một manh mối khác. Cùng đua nào!','00:00:01.230','00:00:20.470','little-cat-tire-town-school-59'),
 	('Zippy said','Zippy nói','00:00:20.350','00:00:21.610','little-cat-tire-town-school-59'),
 	('He zoomed off','Cậu ấy phóng vút đi','00:00:21.850','00:00:23.510','little-cat-tire-town-school-59'),
@@ -54728,6 +54775,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Eddie sighed','Eddie thở dài','00:02:35.480','00:02:37.420','little-cat-tire-town-school-59'),
 	('Now what do we do?','Giờ chúng ta phải làm gì đây?','00:02:38.360','00:02:40.220','little-cat-tire-town-school-59'),
 
+	/* (UUID(),'little-cat-tire-town-school-60','Honk, Honk!','Bíp, bíp!','LITTLE_CAT_TIRE_TOWN_SCHOOL_60.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,60) */
 	('Tire Town School Episode 60 Honk!','Trường học Tire Town, Tập 60: Bíp!','00:00:01.410','00:00:06.530','little-cat-tire-town-school-60'),
 	('Honk!','Bíp!','00:00:06.090','00:00:07.090','little-cat-tire-town-school-60'),
 	('Look!','Nhìn kìa!','00:00:27.410','00:00:28.350','little-cat-tire-town-school-60'),
@@ -54763,9 +54811,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Dipper cried','Dipper reo lên','00:02:26.260','00:02:27.680','little-cat-tire-town-school-60'),
 	('Good job, everyone, Mr. Grill said','Các em làm tốt lắm, thầy Grill nói','00:02:30.600','00:02:34.680','little-cat-tire-town-school-60'),
 	('You found me','Các em đã tìm thấy thầy rồi','00:02:34.800','00:02:36.940','little-cat-tire-town-school-60'),
-	('Hooray!','Hoan hô!','00:02:37.500','00:02:38.460','little-cat-tire-town-school-60');
+	('Hooray!','Hoan hô!','00:02:37.500','00:02:38.460','little-cat-tire-town-school-60'),
 
-INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES 
+	/* (UUID(),'little-cat-tire-town-school-61','Amazing News','Tin tuyệt vời','LITTLE_CAT_TIRE_TOWN_SCHOOL_61.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,61) */
 	('Tire Town School Episode 61 Amazing News Eddie and his friends were playing','Trường học Thị trấn Xe hơi - Tập 61: Tin tức tuyệt vời. Eddie và các bạn đang chơi đùa','00:00:01.110','00:00:22.430','little-cat-tire-town-school-61'),
 	('Jeb chased Poppy','Jeb đuổi theo Poppy','00:00:29.090','00:00:30.790','little-cat-tire-town-school-61'),
 	('Zippy zoomed by','Zippy lao vút qua','00:00:38.210','00:00:40.710','little-cat-tire-town-school-61'),
@@ -54794,8 +54842,12 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('Eddie asked','Eddie hỏi','00:02:03.860','00:02:05.140','little-cat-tire-town-school-61'),
 	('Tell us, Poppy cried','Nói cho chúng cháu biết đi ạ! Poppy reo lên','00:02:04.640','00:02:08.140','little-cat-tire-town-school-61'),
 	('Ms. Fender grinned','Cô Fender mỉm cười tinh nghịch','00:02:09.380','00:02:11.220','little-cat-tire-town-school-61'),
-	('Someone will say goodbye','Sẽ có người phải nói lời tạm biệt','00:02:12.060','00:02:14.300','little-cat-tire-town-school-61'),
+	('Someone will say goodbye','Sẽ có người phải nói lời tạm biệt','00:02:12.060','00:02:14.300','little-cat-tire-town-school-61');
 
+/*=====================================================================================================================================================================================================================================================*/
+
+INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
+	/* (UUID(),'little-cat-tire-town-school-62','The Spaceport','Trạm không gian','LITTLE_CAT_TIRE_TOWN_SCHOOL_62.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,62) */
 	('Tire Town School, Episode 62, The Spaceport Everyone drove along the road','Trường học Thị trấn Xe hơi, Tập 62: Cảng vũ trụ. Mọi người lái xe dọc theo con đường','00:00:01.410','00:00:17.530','little-cat-tire-town-school-62'),
 	('Hmm, Eddie thought','Hmm, Eddie thầm nghĩ','00:00:19.030','00:00:21.570','little-cat-tire-town-school-62'),
 	('Who\'s going to say goodbye?','Ai sẽ là người phải nói lời tạm biệt nhỉ?','00:00:21.970','00:00:23.690','little-cat-tire-town-school-62'),
@@ -54824,6 +54876,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('You\'re slow, he said','Cậu chậm chạp quá, cậu ấy nói','00:02:24.780','00:02:27.660','little-cat-tire-town-school-62'),
 	('Rocky won\'t want to meet you','Rocky sẽ chẳng muốn gặp cậu đâu','00:02:28.180','00:02:31.020','little-cat-tire-town-school-62'),
 
+	/* (UUID(),'little-cat-tire-town-school-63','Rocky','Rocky','LITTLE_CAT_TIRE_TOWN_SCHOOL_63.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',0,0,63) */
 	('Tire Town School, Episode 63, Rocky Zippy is mean, Eddie thought','Trường học Thị trấn Xe hơi, Tập 63: Rocky. Zippy thật xấu tính, Eddie thầm nghĩ','00:00:01.350','00:00:26.960','little-cat-tire-town-school-63'),
 	('He drove away from Zippy','Cậu lái xe rời xa Zippy','00:00:27.500','00:00:30.300','little-cat-tire-town-school-63'),
 	('Eddie watched the busy spaceport','Eddie quan sát cảng vũ trụ nhộn nhịp','00:00:33.380','00:00:40.340','little-cat-tire-town-school-63'),
