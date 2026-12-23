@@ -5,8 +5,8 @@ import { Volume } from '@/interfaces/volume';
 import { getContents, getVolumeDetail, runContentsExport, runVolumesExport, updateContent, updateVolume } from '@/utils/apiService';
 import { checkTimings, formatTime, loadVoiceLevels, parseTime, TimingResult } from '@/utils/audioTimingCheck';
 import { getMediaPath } from '@/utils/mediaPathHelper';
-import { PauseOutlined, CaretRightOutlined } from '@ant-design/icons';
-import { Alert, Button, Checkbox, Empty, Input, Modal, Radio, Space, Spin, Tag } from 'antd';
+import { AuditOutlined, CaretRightOutlined, CheckCircleOutlined, DatabaseOutlined, PauseOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { Alert, Button, Checkbox, Empty, Grid, Input, Modal, Radio, Spin, Tag } from 'antd';
 import type { NotificationInstance } from 'antd/es/notification/interface';
 import { useEffect, useRef, useState } from 'react';
 
@@ -49,10 +49,10 @@ const AudioClock = ({ src, audioRef, onPause }: {
   }, [audioRef]);
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-      <audio ref={audioRef} src={src} controls preload="auto" style={{ flex: 1 }}
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
+      <audio ref={audioRef} src={src} controls preload="auto" style={{ flex: '1 1 280px', minWidth: 0 }}
         onPause={(e) => { if (e.currentTarget.paused) onPause(); }} />
-      <span style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{formatTime(time)}</span>
+      <span style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>{formatTime(time)}</span>
     </div>
   );
 };
@@ -259,55 +259,100 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
     });
   };
 
+  const mobile = !Grid.useBreakpoint().md;
+  const buttonStyle = mobile ? { flex: '1 1 40%' } : undefined;
+  const approvedCount = volumes.length - pending.length;
+
   const footer = review ? (
-    <Space wrap>
-      <Button onClick={reset} disabled={saving}>Chọn tập khác</Button>
-      <Button onClick={saveAndExportSql} loading={exporting} disabled={saving}>
-        Tổng hợp SQL ({changedRows.length} câu)
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'flex-end' }}>
+      <Button size="large" style={buttonStyle} onClick={reset} disabled={saving}>Chọn tập khác</Button>
+      <Button size="large" style={buttonStyle} icon={<DatabaseOutlined />} onClick={saveAndExportSql} loading={exporting} disabled={saving}>
+        {mobile ? 'SQL' : 'Tổng hợp SQL'} ({changedRows.length} câu)
       </Button>
-      <Button type="primary" onClick={confirmApprove} loading={saving} disabled={exporting}>Xác nhận đã duyệt</Button>
-    </Space>
+      <Button size="large" type="primary" icon={<CheckCircleOutlined />} style={mobile ? { flex: '1 1 100%' } : undefined}
+        onClick={confirmApprove} loading={saving} disabled={exporting}>
+        Xác nhận đã duyệt
+      </Button>
+    </div>
   ) : (
-    <Space>
-      <Button onClick={handleClose}>Hủy</Button>
-      <Button type="primary" onClick={handleCheck} loading={checking} disabled={!selectedSlug}>
+    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+      <Button size="large" style={buttonStyle} onClick={handleClose}>Hủy</Button>
+      <Button size="large" type="primary" icon={<AuditOutlined />} style={buttonStyle} onClick={handleCheck} loading={checking} disabled={!selectedSlug}>
         Duyệt bài
       </Button>
-    </Space>
+    </div>
+  );
+
+  const timeInput = (row: ContentType, key: 'startTime' | 'endTime', label: string) => (
+    <Input
+      addonBefore={label}
+      style={{ width: mobile ? '100%' : 230 }}
+      inputMode="decimal"
+      value={row[key] ?? ''}
+      onChange={(e) => changeTime(row, { [key]: e.target.value })}
+      onPressEnter={() => playSegment(row)}
+    />
   );
 
   return (
     <Modal
-      title={review ? `Duyệt Tập ${review.volume.number}: ${review.volume.eng}` : 'Chọn tập chưa duyệt'}
+      title={
+        <div style={{ paddingRight: 32 }}>
+          <div style={{ fontSize: mobile ? 17 : 21, fontWeight: 700, color: '#1f1f1f' }}>
+            <AuditOutlined style={{ color: '#fa8c16', marginRight: 10 }} />
+            {review ? `Duyệt Tập ${review.volume.number}: ${review.volume.eng}` : 'Chọn tập chưa duyệt'}
+          </div>
+          <div style={{ fontSize: 13, fontWeight: 400, color: '#8c8c8c', marginTop: 2 }}>
+            {review ? review.volume.vi : `Còn ${pending.length} tập chờ duyệt, ${approvedCount} tập đã duyệt`}
+          </div>
+        </div>
+      }
       open={open}
       onCancel={handleClose}
       footer={footer}
-      width={review ? 'min(1200px, 96vw)' : 600}
-      style={review ? { top: 16 } : undefined}
+      width={mobile ? '100vw' : 'min(1400px, 96vw)'}
+      style={mobile ? { top: 0, margin: 0, padding: 0, maxWidth: '100vw' } : { top: '3vh', paddingBottom: 0 }}
+      styles={{
+        content: {
+          display: 'flex',
+          flexDirection: 'column',
+          height: mobile ? '100dvh' : '94vh',
+          padding: 0,
+          overflow: 'hidden',
+          borderRadius: mobile ? 0 : 16,
+        },
+        header: { margin: 0, padding: mobile ? '12px 16px' : '16px 24px', borderBottom: '1px solid #f0f0f0' },
+        body: { flex: 1, minHeight: 0, overflowY: 'auto', padding: mobile ? '0 10px 10px' : '0 24px 16px', background: '#f5f7fa' },
+        footer: { margin: 0, padding: mobile ? '10px 12px' : '12px 24px', borderTop: '1px solid #f0f0f0' },
+      }}
       maskClosable={false}
     >
       {modalContextHolder}
       {!review ? (
         <Spin spinning={checking} tip="Đang đọc audio và kiểm tra...">
-          <div style={{ maxHeight: 400, overflowY: 'auto', padding: '8px 0' }}>
+          <div style={{ paddingTop: 16 }}>
             {pending.length === 0 && <Empty description="Không còn tập nào chưa duyệt" />}
             <Radio.Group
               value={selectedSlug}
               onChange={(e) => setSelectedSlug(e.target.value)}
-              style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 12, width: '100%' }}
             >
               {pending.map((volume) => (
                 <Radio
                   key={volume.slug}
                   value={volume.slug}
                   style={{
-                    padding: '12px 16px',
-                    border: selectedSlug === volume.slug ? '2px solid #52c41a' : '1px solid #d9d9d9',
-                    borderRadius: 8,
+                    margin: 0,
+                    padding: '16px 18px',
+                    alignItems: 'center',
+                    background: selectedSlug === volume.slug ? '#fff7e6' : '#fff',
+                    border: `2px solid ${selectedSlug === volume.slug ? '#fa8c16' : '#f0f0f0'}`,
+                    borderRadius: 12,
+                    boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
                   }}
                 >
-                  <b>Tập {volume.number}: {volume.eng}</b>
-                  <div style={{ fontSize: 13, color: '#666' }}>{volume.vi}</div>
+                  <div style={{ fontSize: 16, fontWeight: 600 }}>Tập {volume.number}: {volume.eng}</div>
+                  <div style={{ fontSize: 14, color: '#8c8c8c' }}>{volume.vi}</div>
                 </Radio>
               ))}
             </Radio.Group>
@@ -315,75 +360,92 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
         </Spin>
       ) : (
         <>
+          {/* Thanh phat audio dinh o dau khi cuon danh sach cau */}
+          <div style={{
+            position: 'sticky',
+            top: 0,
+            zIndex: 2,
+            margin: mobile ? '0 -10px 12px' : '0 -24px 16px',
+            padding: mobile ? '10px 10px 8px' : '14px 24px 10px',
+            background: '#fff',
+            boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+          }}>
+            <AudioClock src={getMediaPath(review.volume.audio!)} audioRef={audioRef} onPause={clearPlaying} />
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 12px' }}>
+              <Tag style={{ margin: 0 }} color="blue">{review.rows.length} câu</Tag>
+              <Tag style={{ margin: 0 }} color={issueCount ? 'warning' : 'success'}>{issueCount} cần xem lại</Tag>
+              <Checkbox checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)}>
+                Chỉ hiện câu cần xem lại
+              </Checkbox>
+              <Button size="small" icon={<ThunderboltOutlined />} style={{ marginLeft: mobile ? 0 : 'auto' }}
+                onClick={applyAll} disabled={saving || !review.rows.some((r, i) => suggestion(r, results[i]))}>
+                Áp dụng tất cả gợi ý
+              </Button>
+            </div>
+          </div>
+
           <Alert
-            type={issueCount ? 'warning' : 'success'}
+            type="info"
             showIcon
-            message={`${review.rows.length} câu, ${issueCount} câu cần xem lại`}
-            description="Kiểm tra dựa trên độ to / nhỏ của audio, không nhận dạng lời đọc. Hãy bấm nghe trước khi áp dụng gợi ý hoặc xác nhận."
+            message="Kiểm tra dựa trên độ to / nhỏ của audio, không nhận dạng lời đọc. Hãy bấm nghe trước khi áp dụng gợi ý hoặc xác nhận."
             style={{ marginBottom: 12 }}
           />
-          <AudioClock src={getMediaPath(review.volume.audio!)} audioRef={audioRef} onPause={clearPlaying} />
-          <Space style={{ marginBottom: 8 }} wrap>
-            <Checkbox checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)}>
-              Chỉ hiện câu cần xem lại
-            </Checkbox>
-            <Button size="small" onClick={applyAll} disabled={saving || !review.rows.some((r, i) => suggestion(r, results[i]))}>
-              Áp dụng tất cả gợi ý
-            </Button>
-          </Space>
-          <div style={{ maxHeight: '60vh', overflowY: 'auto' }}>
-            {review.rows.map((row, i) => {
-              const result = results[i];
-              if (onlyIssues && result.issues.length === 0 && !isChanged(row, review.original[i])) return null;
-              const suggested = suggestion(row, result);
-              return (
-                <div
-                  key={row.id}
-                  style={{
-                    padding: '12px 16px',
-                    marginBottom: 12,
-                    borderRadius: 8,
-                    border: result.issues.length ? '1px solid #faad14' : '1px solid #d9d9d9',
-                  }}
-                >
-                  <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-                    <b style={{ fontSize: 18, lineHeight: '36px', minWidth: 32 }}>{i + 1}.</b>
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                      <Input.TextArea autoSize value={row.eng ?? ''} placeholder="Tiếng Anh" disabled={saving}
-                        style={{ fontSize: 18, fontWeight: 500 }}
-                        onChange={(e) => editRow(row.id, { eng: e.target.value })} />
-                      <Input.TextArea autoSize value={row.vi ?? ''} placeholder="Tiếng Việt" disabled={saving}
-                        style={{ fontSize: 16, color: '#1d39c4' }}
-                        onChange={(e) => editRow(row.id, { vi: e.target.value })} />
-                    </div>
-                  </div>
-                  <Space wrap>
-                    <Button
-                      shape="circle"
-                      icon={playing === row.id ? <PauseOutlined /> : <CaretRightOutlined />}
-                      onClick={() => playRow(row)}
-                      title="Nghe đoạn này"
-                    />
-                    <Input style={{ width: 140, fontSize: 16 }} value={row.startTime ?? ''}
-                      onChange={(e) => changeTime(row, { startTime: e.target.value })}
-                      onPressEnter={() => playSegment(row)} />
-                    <Input style={{ width: 140, fontSize: 16 }} value={row.endTime ?? ''}
-                      onChange={(e) => changeTime(row, { endTime: e.target.value })}
-                      onPressEnter={() => playSegment(row)} />
-                    {result.issues.length === 0 && <Tag color="success">Ổn</Tag>}
-                    {result.issues.map((issue) => <Tag color="warning" key={issue}>{issue}</Tag>)}
-                  </Space>
+
+          {review.rows.map((row, i) => {
+            const result = results[i];
+            if (onlyIssues && result.issues.length === 0 && !isChanged(row, review.original[i])) return null;
+            const suggested = suggestion(row, result);
+            const active = playing === row.id;
+            const accent = active ? '#1677ff' : result.issues.length ? '#faad14' : '#52c41a';
+            return (
+              <div
+                key={row.id}
+                style={{
+                  padding: mobile ? 10 : '14px 18px',
+                  marginBottom: 12,
+                  background: active ? '#f0f7ff' : '#fff',
+                  borderRadius: 12,
+                  borderLeft: `5px solid ${accent}`,
+                  boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
+                }}
+              >
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+                  <Button
+                    type={active ? 'primary' : 'default'}
+                    shape="circle"
+                    size="large"
+                    icon={active ? <PauseOutlined /> : <CaretRightOutlined />}
+                    onClick={() => playRow(row)}
+                    title="Nghe đoạn này"
+                  />
+                  <b style={{ fontSize: 16, marginRight: 4 }}>Câu {i + 1}</b>
+                  {result.issues.length === 0 && <Tag color="success">Ổn</Tag>}
+                  {result.issues.map((issue) => <Tag color="warning" key={issue}>{issue}</Tag>)}
+                  {isChanged(row, review.original[i]) && <Tag color="processing">Đã sửa, chưa lưu</Tag>}
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10 }}>
+                  <Input.TextArea autoSize value={row.eng ?? ''} placeholder="Tiếng Anh" disabled={saving}
+                    style={{ fontSize: mobile ? 17 : 20, fontWeight: 500 }}
+                    onChange={(e) => editRow(row.id, { eng: e.target.value })} />
+                  <Input.TextArea autoSize value={row.vi ?? ''} placeholder="Tiếng Việt" disabled={saving}
+                    style={{ fontSize: mobile ? 16 : 18, color: '#1d39c4', background: '#fafcff' }}
+                    onChange={(e) => editRow(row.id, { vi: e.target.value })} />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: mobile ? 'column' : 'row', flexWrap: 'wrap', alignItems: mobile ? 'stretch' : 'center', gap: 8 }}>
+                  {timeInput(row, 'startTime', 'Từ')}
+                  {timeInput(row, 'endTime', 'Đến')}
                   {suggested && (
-                    <div style={{ marginTop: 4 }}>
-                      <Button type="link" size="small" style={{ padding: 0 }} onClick={() => changeTime(row, suggested, 0)}>
-                        Áp dụng gợi ý: {suggested.startTime} → {suggested.endTime}
-                      </Button>
-                    </div>
+                    <Button type="dashed" icon={<ThunderboltOutlined />} onClick={() => changeTime(row, suggested, 0)}
+                      style={{ height: 'auto', minHeight: 32, whiteSpace: 'normal', color: '#d46b08', borderColor: '#ffc069' }}>
+                      Gợi ý: {suggested.startTime} → {suggested.endTime}
+                    </Button>
                   )}
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </>
       )}
     </Modal>
