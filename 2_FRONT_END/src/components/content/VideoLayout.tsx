@@ -1,6 +1,6 @@
 import { ContentType } from '@/interfaces/content';
 import { Volume } from '@/interfaces/volume';
-import { Empty, Typography } from 'antd';
+import { Empty } from 'antd';
 import React, { useCallback, useEffect, useRef } from 'react';
 import ContentItem from './ContentItem';
 import { findActiveItem, parseTimeToSeconds } from './contentHelpers';
@@ -12,8 +12,6 @@ import { findActiveItem, parseTimeToSeconds } from './contentHelpers';
 export interface VideoLayoutProps {
   contents: ContentType[];
   videoPath: string;
-  volumeEngName: string;
-  volumeViName: string;
   videoRef: React.RefObject<HTMLVideoElement | null>;
   listScrollRef: React.RefObject<HTMLDivElement | null>;
   activeItemId: string | null;
@@ -47,8 +45,6 @@ export interface VideoLayoutProps {
 const VideoLayout: React.FC<VideoLayoutProps> = ({
   contents,
   videoPath,
-  volumeEngName,
-  volumeViName,
   videoRef,
   listScrollRef,
   activeItemId,
@@ -192,23 +188,9 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
   }, [itemRefsRef]);
 
   return (
-    <div style={{ paddingBottom: '220px' }}>
-      {/* Video cố định ở cuối màn hình */}
-      <div
-        style={{
-          position: 'fixed',
-          bottom: 0,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '100%',
-          maxWidth: 600,
-          zIndex: 1000,
-          backgroundColor: '#000',
-          borderRadius: '10px 10px 0 0',
-          overflow: 'hidden',
-          boxShadow: '0 -2px 12px rgba(0,0,0,0.25)',
-        }}
-      >
+    <div className="lesson-video-layout">
+      {/* Video ghim duoi man hinh (man hinh rong: cot ben phai) */}
+      <div className="lesson-video">
         <video
           ref={videoRef}
           src={`/media/${videoPath}`}
@@ -219,17 +201,8 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
 
       {/* Danh sách câu */}
       <div ref={listScrollRef}>
-        <Typography.Title level={3} className="volume-title">
-          {volumeEngName}
-        </Typography.Title>
-        <Typography.Text className="volume-vi-name">{volumeViName}</Typography.Text>
-        <Typography.Text className="volume-total-sentence">
-          Bài có tổng cộng:{' '}
-          <strong style={{ color: 'red' }}>{contents?.length || 0}</strong> câu cần học
-        </Typography.Text>
-
         {contents?.length > 0 ? (
-          contents.map((item) => {
+          contents.map((item, i) => {
             const itemIdStr = String(item.id);
             const isActive = activeItemId === itemIdStr;
             // Xử lý trạng thái isVideoPlaying giống logic isAudioPlaying của AudioLayout
@@ -238,6 +211,7 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
             return (
               <ContentItem
                 key={item.id}
+                index={i + 1}
                 item={item}
                 isActive={isActive}
                 isAudioPlaying={false}

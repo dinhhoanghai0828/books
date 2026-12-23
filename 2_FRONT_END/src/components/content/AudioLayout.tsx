@@ -1,7 +1,7 @@
 import { ContentType } from '@/interfaces/content';
 import { Volume } from '@/interfaces/volume';
 import { Select, Button, Tooltip, Slider } from 'antd';
-import { Empty, Typography } from 'antd';
+import { Empty } from 'antd';
 import {
   PlayCircleFilled,
   PauseCircleFilled,
@@ -16,8 +16,6 @@ import { findActiveItem, parseTimeToSeconds } from './contentHelpers';
 
 export interface AudioLayoutProps {
   contents: ContentType[];
-  volumeEngName: string;
-  volumeViName: string;
   activeItemId: string | null;
   activeSource: 'audio' | 'video' | null;
   isVideoPlaying: boolean;
@@ -50,7 +48,7 @@ const PLAYBACK_SPEED_OPTIONS = [
   { value: 0.7, label: '0.7x' },
   { value: 0.8, label: '0.8x' },
   { value: 0.9, label: '0.9x' },
-  { value: 1.0, label: '1.0x (Mặc định)' },
+  { value: 1.0, label: '1.0x' },
   { value: 1.2, label: '1.2x' },
   { value: 1.5, label: '1.5x' },
   { value: 1.7, label: '1.7x' },
@@ -66,8 +64,6 @@ const formatTime = (seconds: number): string => {
 
 const AudioLayout: React.FC<AudioLayoutProps> = ({
   contents,
-  volumeEngName,
-  volumeViName,
   activeItemId,
   activeSource,
   isVideoPlaying,
@@ -303,20 +299,12 @@ const AudioLayout: React.FC<AudioLayoutProps> = ({
   }, [itemRefsRef]);
 
   return (
-    <div style={{ paddingBottom: '100px' }}>
-      <Typography.Title level={3} className="volume-title">
-        {volumeEngName}
-      </Typography.Title>
-      <Typography.Text className="volume-vi-name">{volumeViName}</Typography.Text>
-      <Typography.Text className="volume-total-sentence">
-        Bài có tổng cộng:{' '}
-        <strong style={{ color: 'red' }}>{contents?.length || 0}</strong> câu cần học
-      </Typography.Text>
-
+    <div>
       {contents?.length > 0 ? (
-        contents.map((item) => (
+        contents.map((item, i) => (
           <ContentItem
             key={item.id}
+            index={i + 1}
             item={item}
             isActive={activeItemId === String(item.id)}
             isAudioPlaying={playStates[String(item.id)] ?? false}
@@ -352,9 +340,9 @@ const AudioLayout: React.FC<AudioLayoutProps> = ({
           <div className="h5-clone-container">
             <div className="h5-play-btn" onClick={togglePlayPause}>
               {isPlaying ? (
-                <PauseCircleFilled style={{ fontSize: 40, color: '#f60' }} />
+                <PauseCircleFilled style={{ fontSize: 40, color: '#2563eb' }} />
               ) : (
-                <PlayCircleFilled style={{ fontSize: 40, color: '#f60' }} />
+                <PlayCircleFilled style={{ fontSize: 40, color: '#2563eb' }} />
               )}
             </div>
 

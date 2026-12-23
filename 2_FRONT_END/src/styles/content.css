@@ -1,109 +1,280 @@
-.volume-title {
-  margin-bottom: 20px;
+/* ============================================================
+   TRANG HOC MOT TAP
+   Chi ContentComponent dung file nay
+   ============================================================ */
+.content-container {
+  min-height: 100vh;
+  padding: 145px 24px 130px;
+  background: #f4f6fb;
 }
 
-.content-item {
-  width: 100%; /* Đảm bảo phần tử con không bị thu hẹp */
-  max-width: 1200px; /* Giới hạn độ rộng cho nội dung */
-  text-align: left; /* Căn trái nội dung */
-  margin-bottom: 16px;
+.lesson-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
 }
 
-.eng-line {
-  display: flex; /* Sử dụng flex để đảm bảo các nút thẳng hàng */
-  align-items: center; /* Đảm bảo các phần tử thẳng hàng theo chiều dọc */
-  justify-content: space-between; /* Giữ khoảng cách giữa nội dung và nút */
+/* Tieu de tap */
+.lesson-hero {
+  padding: 24px 28px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+  box-shadow: 0 10px 30px rgba(67, 56, 202, 0.25);
 }
 
-.engClass {
+.lesson-hero h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lesson-hero p {
+  margin: 4px 0 14px;
   font-size: 18px;
-  color: #000;
-  flex: 1; /* Chiếm toàn bộ không gian còn lại để căn trái */
+  opacity: 0.88;
 }
 
-.button-group {
-  display: flex; /* Nhóm nút theo chiều ngang */
+.lesson-count {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
 }
 
-.viClass {
-  font-size: 16px;
-  color: #444;
-  line-height: 1.8;
-  font-weight: 500;
+/* Thanh cong cu */
+.lesson-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  padding: 10px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+}
+
+.lesson-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The cau */
+.lesson-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.07);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.lesson-card:hover {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.lesson-card.is-active {
+  background: #eef4ff;
+  border-color: #3b82f6;
+}
+
+.lesson-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lesson-play.ant-btn {
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  font-size: 18px;
+}
+
+.lesson-index {
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.lesson-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-eng {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #0f172a;
+}
+
+.lesson-vi {
+  margin-top: 4px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #526077;
+}
+
+.lesson-card.is-active .lesson-eng {
+  color: #1d4ed8;
+}
+
+.lesson-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+}
+
+.lesson-actions .ant-btn {
+  color: #94a3b8;
+}
+
+.lesson-actions .ant-btn:hover:not(:disabled) {
+  color: #1d4ed8;
+  background: #e8efff;
+}
+
+.lesson-actions .ant-btn.is-on {
+  color: #fff;
+  background: #3b82f6;
+}
+
+.lesson-actions .ant-btn:disabled {
+  color: #d7dde6;
+}
+
+.highlight-missing {
+  background-color: #ffe58f;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+/* Video: mac dinh ghim duoi man hinh, man hinh rong thi nam cot ben phai */
+.lesson-video {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  background: #000;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.25);
+}
+
+.lesson-video video {
+  display: block;
+  width: 100%;
+  max-height: 40vh;
+}
+
+.lesson-video-layout {
+  padding-bottom: 220px;
+}
+
+@media (min-width: 1200px) {
+  .lesson-shell.has-video {
+    max-width: none;
+  }
+
+  .lesson-video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    align-items: start;
+    gap: 20px;
+    padding-bottom: 0;
+  }
+
+  .lesson-video {
+    position: sticky;
+    top: 145px;
+    left: auto;
+    transform: none;
+    order: 2;
+    z-index: 1;
+    max-width: none;
+    border-radius: 16px;
+  }
+
+  .lesson-video video {
+    max-height: 70vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-container {
+    padding: 150px 10px 130px;
+  }
+
+  .lesson-hero {
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .lesson-hero h1 {
+    font-size: 21px;
+  }
+
+  .lesson-hero p {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+
+  .lesson-toolbar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .lesson-card {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .lesson-play.ant-btn {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .lesson-text {
+    flex-basis: 0;
+  }
+
+  .lesson-eng {
+    font-size: 17px;
+  }
+
+  .lesson-vi {
+    font-size: 15px;
+  }
+
+  .lesson-actions {
+    width: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 6px;
+  }
 }
 
 @media (max-width: 480px) {
-  .engClass {
-    font-size: 15px;
-    color: #000;
-    flex: 1; /* Chiếm toàn bộ không gian còn lại để căn trái */
-  }
-  .viClass {
-    font-size: 14px;
-    color: #555;
-  }
   .content-container {
-    padding: 20px;
-    padding-top: 180px; /* Đẩy nội dung xuống dưới Breadcrumb */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Căn giữa theo chiều ngang toàn bộ nội dung */
-    padding-bottom: 150px;
-    background-color: #ffffff;
+    padding-top: 180px; /* breadcrumb xuong 2 dong tren man hinh hep */
   }
-}
-
-@media (min-width: 481px) and (max-width: 768px) {
-  .content-container {
-    padding: 20px;
-    padding-top: 150px; /* Đẩy nội dung xuống dưới Breadcrumb cho tablet */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Căn giữa theo chiều ngang toàn bộ nội dung */
-    padding-bottom: 150px;
-    background-color: #ffffff;
-  }
-}
-
-@media (min-width: 768px) {
-  .content-container {
-    padding: 20px;
-    padding-top: 150px; /* Đẩy nội dung xuống dưới Breadcrumb */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Căn giữa theo chiều ngang toàn bộ nội dung */
-    padding-bottom: 150px;
-    background-color: #ffffff;
-  }
-}
-
-.volume-title {
-  margin-top: 20px;
-  text-align: center;
-  margin-bottom: 0;
-}
-
-.volume-vi-name {
-  font-size: 1.2rem;
-  color: #444;
-  display: block;
-  margin-top: 6px;
-  text-align: center;
-  font-weight: 500;
-  border-bottom: 2px solid #ddd; /* Thêm gạch chân nhẹ */
-  padding-bottom: 20px;
-}
-
-.volume-total-sentence {
-  font-size: 1.2rem; /* Kích thước nhỏ hơn cho tiếng Việt */
-  color: gray; /* Tùy chỉnh màu sắc nếu cần */
-  display: block; /* Hiển thị dòng bên dưới */
-  margin-top: 10px;
-  text-align: center;
-}
-.highlight-missing {
-  background-color: #ffe58f;
-  font-weight: bold;
-  border-radius: 4px;
-  padding: 0 2px;
 }

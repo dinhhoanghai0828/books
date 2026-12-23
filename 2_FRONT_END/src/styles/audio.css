@@ -94,11 +94,11 @@
 }
 
 .h5-slider .ant-slider-track {
-  background-color: #f60 !important;
+  background-color: #2563eb !important;
 }
 
 .h5-slider .ant-slider-handle::after {
-  box-shadow: 0 0 0 2px #f60 !important;
+  box-shadow: 0 0 0 2px #2563eb !important;
 }
 
 /* Cụm Nút Điều Khiển Phụ */
@@ -116,8 +116,8 @@
 
 /* Button Loop active state */
 .loop-active {
-  background-color: #f60 !important;
-  border-color: #f60 !important;
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
   color: #fff !important;
 }
 
@@ -136,5 +136,17 @@
 
   .h5-volume-group .ant-slider {
     display: none; /* Ẩn bớt slider volume trên điện thoại nhỏ để tránh tràn */
+  }
+}
+/* Dien thoai: thanh tien trinh nam rieng mot dong cho de keo */
+@media (max-width: 576px) {
+  .h5-clone-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .h5-progress-container {
+    order: -1;
+    flex-basis: 100%;
   }
 }

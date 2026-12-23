@@ -6,7 +6,7 @@ import {
   DownOutlined,
   CheckOutlined,
 } from '@ant-design/icons';
-import { Button, Segmented, Space, notification, Dropdown } from 'antd';
+import { Button, Segmented, notification, Dropdown } from 'antd';
 import { App } from 'antd';
 import React, { useState } from 'react';
 import { runContentsExport, runWordGeneral, downloadSingleVolumeWord } from '@/utils/apiService';
@@ -206,7 +206,7 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
   return (
     <>
       {notifContextHolder}
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+      <div className="lesson-toolbar">
       {/* Chuyen doi che do hoc: chi hien khi tap co video */}
       {hasVideo && (
         <Segmented
@@ -219,7 +219,7 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
         />
       )}
 
-      <Space wrap>
+      <div className="lesson-toolbar-actions">
         {/* Group 1: Hiển thị - Dropdown */}
         <Dropdown
           menu={{
@@ -231,10 +231,7 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
           }}
           trigger={['click']}
         >
-          <Button
-            icon={<EyeOutlined />}
-            className="custom-button"
-          >
+          <Button icon={<EyeOutlined />}>
             Hiển thị
           </Button>
         </Dropdown>
@@ -277,19 +274,17 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
           }}
           trigger={['click']}
         >
-          <Button type="primary" icon={<CheckOutlined />} className="custom-button">
+          <Button type="primary" icon={<CheckOutlined />}>
             Kiểm tra
           </Button>
         </Dropdown>
 
         <Button
-          type="primary"
           icon={<PlusOutlined />}
           onClick={onInsertWord}
-          className="custom-button"
-          style={{ backgroundColor: '#6366f1', borderColor: '#6366f1', color: '#fff' }}
+          style={{ color: '#4f46e5', borderColor: '#c7d2fe', background: '#eef2ff' }}
         >
-          Them tu moi
+          Thêm từ mới
         </Button>
 
         {/* Group 3: Admin functions - Dropdown */}
@@ -305,15 +300,11 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
           }}
           trigger={['click']}
         >
-          <Button
-            style={{ backgroundColor: '#fa8c16', borderColor: '#fa8c16', color: '#fff' }}
-            className="custom-button"
-            icon={<DownOutlined />}
-          >
+          <Button icon={<DownOutlined />}>
             Tác vụ khác
           </Button>
         </Dropdown>
-      </Space>
+      </div>
     </div>
     </>
   );

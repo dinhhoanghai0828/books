@@ -846,8 +846,6 @@ const ContentComponent = ({
             {...commonItemProps}
             contents={contentsWithMissingWords}
             videoPath={sharedVideoPath}
-            volumeEngName={volumeEngName}
-            volumeViName={volumeViName}
             videoRef={videoRef}
             listScrollRef={listScrollRef}
             playStates={playStates}
@@ -871,8 +869,6 @@ const ContentComponent = ({
     <AudioLayout
       {...commonItemProps}
       contents={contentsWithMissingWords}
-      volumeEngName={volumeEngName}
-      volumeViName={volumeViName}
       playStates={playStates}
       loopStates={loopStates}
       onPlayPauseAudio={onPlayPauseAudio}
@@ -897,6 +893,13 @@ const ContentComponent = ({
     <div className="content-container">
       {notifContextHolder}
 
+      <div className={`lesson-shell${viewMode === 'video' ? ' has-video' : ''}`}>
+      <header className="lesson-hero">
+        <h1>{volumeEngName}</h1>
+        <p>{volumeViName}</p>
+        <span className="lesson-count">{contents?.length || 0} câu cần học</span>
+      </header>
+
       <ContentToolbar
         viewMode={viewMode}
         showEnglish={showEnglish}
@@ -918,6 +921,7 @@ const ContentComponent = ({
       />
 
       {renderLayout()}
+      </div>
 
       <Modal
         title="Thêm từ mới" open={insertModalOpen} onCancel={handleCancelInsert}

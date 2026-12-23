@@ -3,13 +3,12 @@ import {
   EditOutlined,
   InsertRowBelowOutlined,
   PauseOutlined,
-  PlayCircleOutlined,
+  CaretRightOutlined,
   PlusOutlined,
   RetweetOutlined,
   RollbackOutlined,
-  VideoCameraOutlined,
 } from '@ant-design/icons';
-import { Button, Space, Typography } from 'antd';
+import { Button } from 'antd';
 import React from 'react';
 
 // ============================================================
@@ -18,6 +17,7 @@ import React from 'react';
 
 export interface ContentItemProps {
   item: ContentType;
+  index: number;
   isActive: boolean;
   isAudioPlaying: boolean;
   isLooping: boolean;
@@ -38,20 +38,13 @@ export interface ContentItemProps {
   itemRef: (el: HTMLDivElement | null) => void;
 }
 
-const ACTIVE_ITEM_STYLE: React.CSSProperties = {
-  borderLeft: '4px solid #1677ff',
-  paddingLeft: 10,
-  backgroundColor: '#e6f4ff',
-  borderRadius: 6,
-  transition: 'background-color 0.3s ease',
-};
-
 // ============================================================
 // COMPONENT
 // ============================================================
 
 const ContentItem = React.memo(({
   item,
+  index,
   isActive,
   isAudioPlaying,
   isLooping,
@@ -78,124 +71,88 @@ const ContentItem = React.memo(({
     ? isAudioPlaying
     : (isActive && isVideoPlaying);
 
+  const isPlayingThis = showAudioButton ? isAudioPlaying : isVideoPlaying;
+  const togglePlay = showAudioButton ? onPlayPauseAudio : onPlayPauseVideo;
+
   return (
-    <div
-      ref={itemRef}
-      className="content-item"
-      style={isActive ? ACTIVE_ITEM_STYLE : {}}
-    >
-      {/* Dong tieng Anh + nhom nut */}
-      <div className="eng-line">
-        <div style={{ visibility: showEnglish ? 'visible' : 'hidden', flex: 1 }}>
-          <Typography.Text
-            strong
-            className="engClass"
-            style={isActive ? { color: '#1677ff' } : {}}
-            onMouseUp={(e) => { e.stopPropagation(); onGetMeaning(); }}
-            onTouchEnd={(e) => { e.stopPropagation(); onGetMeaning(); }}
-          >
-            {item.eng.split(/\s+/).map((word, idx) => {
-              const cleanWord = word.replace(/[.,?!";']/g, '').toLowerCase();
-              const isMissing =
-                highlightMissingWords &&
-                item.missingWords?.map((w) => w.toLowerCase()).includes(cleanWord);
-              return (
-                <span
-                  key={idx}
-                  className={isMissing ? 'highlight-missing' : ''}
-                  style={isMissing ? { backgroundColor: '#ffe58f' } : {}}
-                >
-                  {word + ' '}
-                </span>
-              );
-            })}
-          </Typography.Text>
-        </div>
-
-        <Space className="button-group">
-          {/* Nut video — chi hien o Video Mode */}
-          {showVideoButton && (
-            <Button
-              type="link"
-              icon={
-                isVideoPlaying
-                  ? <PauseOutlined style={{ color: '#1677ff' }} />
-                  : <PlayCircleOutlined />
-              }
-              onClick={(e) => {
-                e.stopPropagation();
-                onPlayPauseVideo(item.id, item.startTime, item.endTime);
-              }}
-            />
-          )}
-
-          {/* Nut audio — an o Video Mode */}
-          {showAudioButton && (
-            <Button
-              type="link"
-              icon={isAudioPlaying ? <PauseOutlined /> : <PlayCircleOutlined />}
-              onClick={(e) => {
-                e.stopPropagation();
-                onPlayPauseAudio(item.id, item.startTime, item.endTime);
-              }}
-            />
-          )}
-
-          {/* Nut loop */}
+    <div ref={itemRef} className={`lesson-card${isActive ? ' is-active' : ''}`}>
+      <div className="lesson-side">
+        {/* Nut phat: audio o Audio Mode, video o Video Mode */}
+        {(showAudioButton || showVideoButton) && (
           <Button
-            type="link"
-            icon={isLooping ? <RetweetOutlined /> : <RollbackOutlined />}
-            disabled={!isLoopEnabled}
+            type={isPlayingThis ? 'primary' : 'default'}
+            shape="circle"
+            className="lesson-play"
+            title={isPlayingThis ? 'Tạm dừng' : 'Nghe câu này'}
+            icon={isPlayingThis ? <PauseOutlined /> : <CaretRightOutlined />}
             onClick={(e) => {
               e.stopPropagation();
-              onToggleLoop(item.id, item.startTime, item.endTime);
+              togglePlay(item.id, item.startTime, item.endTime);
             }}
           />
-
-          {/* Nut chinh sua noi dung */}
-          <Button
-            type="link"
-            icon={<EditOutlined />}
-            onClick={(e) => {
-              e.stopPropagation();
-              onEdit(item);
-            }}
-          />
-
-          {/* Nut them cau moi ngay sau cau nay */}
-          <Button
-            type="link"
-            title="Thêm câu sau câu này"
-            icon={<InsertRowBelowOutlined />}
-            onClick={(e) => {
-              e.stopPropagation();
-              onInsertAfter(item);
-            }}
-          />
-
-          {/* Nut them tu moi */}
-          <Button
-            type="link"
-            icon={<PlusOutlined />}
-            onClick={(e) => {
-              e.stopPropagation();
-              onInsertWord();
-            }}
-          />
-        </Space>
+        )}
+        <span className="lesson-index">{index}</span>
       </div>
 
-      {/* Dong tieng Viet */}
-      <div style={{ visibility: showVietnamese ? 'visible' : 'hidden' }}>
-        <Typography.Text
-          strong
-          className="viClass"
-          style={isActive ? { color: '#1677ff' } : {}}
+      <div className="lesson-text">
+        <div
+          className="lesson-eng"
+          style={{ visibility: showEnglish ? 'visible' : 'hidden' }}
+          onMouseUp={(e) => { e.stopPropagation(); onGetMeaning(); }}
+          onTouchEnd={(e) => { e.stopPropagation(); onGetMeaning(); }}
+        >
+          {item.eng.split(/\s+/).map((word, idx) => {
+            const cleanWord = word.replace(/[.,?!";']/g, '').toLowerCase();
+            const isMissing =
+              highlightMissingWords &&
+              item.missingWords?.map((w) => w.toLowerCase()).includes(cleanWord);
+            return (
+              <span key={idx} className={isMissing ? 'highlight-missing' : ''}>
+                {word + ' '}
+              </span>
+            );
+          })}
+        </div>
+        <div
+          className="lesson-vi"
+          style={{ visibility: showVietnamese ? 'visible' : 'hidden' }}
           onMouseUp={(e) => { e.stopPropagation(); onGetMeaning(); }}
           onTouchEnd={(e) => { e.stopPropagation(); onGetMeaning(); }}
         >
           {item.vi}
-        </Typography.Text>
+        </div>
+      </div>
+
+      <div className="lesson-actions">
+        <Button
+          type="text"
+          className={isLooping ? 'is-on' : ''}
+          title="Lặp lại câu này"
+          icon={isLooping ? <RetweetOutlined /> : <RollbackOutlined />}
+          disabled={!isLoopEnabled}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleLoop(item.id, item.startTime, item.endTime);
+          }}
+        />
+        <Button
+          type="text"
+          title="Sửa câu"
+          icon={<EditOutlined />}
+          onClick={(e) => { e.stopPropagation(); onEdit(item); }}
+        />
+        <Button
+          type="text"
+          title="Thêm câu sau câu này"
+          icon={<InsertRowBelowOutlined />}
+          onClick={(e) => { e.stopPropagation(); onInsertAfter(item); }}
+        />
+        <Button
+          type="text"
+          title="Thêm từ mới"
+          icon={<PlusOutlined />}
+          onClick={(e) => { e.stopPropagation(); onInsertWord(); }}
+        />
       </div>
     </div>
   );
@@ -203,6 +160,7 @@ const ContentItem = React.memo(({
   // Custom comparison to prevent unnecessary re-renders
   return (
     prevProps.item.id === nextProps.item.id &&
+    prevProps.index === nextProps.index &&
     prevProps.item.eng === nextProps.item.eng &&
     prevProps.item.vi === nextProps.item.vi &&
     prevProps.item.startTime === nextProps.item.startTime &&
