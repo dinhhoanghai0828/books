@@ -8,7 +8,7 @@ import debounce from 'lodash.debounce';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
-import { Be_Vietnam_Pro } from 'next/font/google';
+import { lessonFont } from '@/utils/fonts';
 import '../../styles/content.css';
 
 import ContentToolbar, { ViewMode } from './ContentToolbar';
@@ -32,9 +32,6 @@ interface ContentComponentProps {
   volume?: Volume;
   onContentUpdate?: () => void;
 }
-
-// Font ve rieng cho tieng Viet, dau ro va de doc
-const lessonFont = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'] });
 
 const TOOLTIP_STYLE: React.CSSProperties = {
   position: 'fixed',

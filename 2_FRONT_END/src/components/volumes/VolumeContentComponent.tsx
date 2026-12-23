@@ -1,6 +1,6 @@
 import { Volume } from '@/interfaces/volume';
 import { CheckOutlined, EditOutlined, DownloadOutlined, BookOutlined, FilePdfOutlined, FileWordOutlined, DownOutlined, CloseOutlined, AuditOutlined } from '@ant-design/icons';
-import { Button, Checkbox, Col, Empty, Form, Input, Modal, Row, Select, Typography, notification, Dropdown } from 'antd';
+import { Button, Checkbox, Empty, Form, Input, Modal, Select, Spin, notification, Dropdown } from 'antd';
 import { Content } from 'antd/es/layout/layout';
 import Link from 'next/link';
 import { useParams, usePathname } from 'next/navigation';
@@ -8,6 +8,8 @@ import { useState } from 'react';
 import { updateVolume, runVolumesExport, markAsRead, markAsUnread, downloadVolumeWord, downloadVolumePdf, downloadSelectedVolumesWord, downloadSelectedVolumesWordEnglish } from '@/utils/apiService';
 
 import ReviewVolumeModal from './ReviewVolumeModal';
+import { lessonFont } from '@/utils/fonts';
+import '@/styles/volume-list.css';
 
 interface VolumeContentComponentProps {
   volumes: Volume[];
@@ -16,7 +18,7 @@ interface VolumeContentComponentProps {
 }
 
 // Hien thi danh sach cac tap duoi dang luoi 2 cot, moi tap la 1 link den trang noi dung
-const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentComponentProps) => {
+const VolumeContentComponent = ({ volumes, loading, onVolumeUpdate }: VolumeContentComponentProps) => {
   const params = useParams();
   const pathname = usePathname();
   const { categorySlug, subcategorySlug, bookSlug } = params;
@@ -378,137 +380,106 @@ const VolumeContentComponent = ({ volumes, onVolumeUpdate }: VolumeContentCompon
     },
   ];
 
+  const readCount = volumes.filter((v) => v.isRead === 1).length;
+  const reviewedCount = volumes.filter((v) => v.isReviewCompleted === 1).length;
+
   return (
-    <Content className="volumeClass">
+    <Content className={`vl-page ${lessonFont.className}`}>
       {notifContextHolder}
-      <div style={{ marginBottom: 16, display: 'flex', gap: 8 }}>
-        <Button
-          type="primary"
-          icon={<DownloadOutlined />}
-          onClick={handleVolumesExport}
-          loading={exportLoading}
-          style={{ backgroundColor: '#6366f1', borderColor: '#6366f1', color: '#fff' }}
-        >
-          Cập nhật Volume
-        </Button>
-        <Dropdown
-          menu={{
-            items: downloadMenuItems,
-          }}
-          trigger={['click']}
-        >
+      <div className="vl-sticky">
+        <header className="vl-hero">
+          <div>
+            <h1>{(resolvedBookSlug || '').replace(/-/g, ' ')}</h1>
+            <p>{volumes.length} bài đọc · {reviewedCount} bài đã duyệt</p>
+          </div>
+          <div className="vl-progress">
+            Đã đọc {readCount}/{volumes.length} bài
+            <div className="vl-bar">
+              <span style={{ width: `${volumes.length ? (readCount / volumes.length) * 100 : 0}%` }} />
+            </div>
+          </div>
+        </header>
+
+        <div className="vl-toolbar">
           <Button
             icon={<DownloadOutlined />}
-            style={{ backgroundColor: '#52c41a', borderColor: '#52c41a', color: '#fff' }}
+            onClick={handleVolumesExport}
+            loading={exportLoading}
+            style={{ color: '#4f46e5', borderColor: '#c7d2fe', background: '#eef2ff' }}
           >
-            Tác vụ <DownOutlined />
+            Cập nhật Volume
           </Button>
-        </Dropdown>
-        <Button
-          icon={<AuditOutlined />}
-          onClick={() => setReviewModalOpen(true)}
-          style={{ backgroundColor: '#fa8c16', borderColor: '#fa8c16', color: '#fff' }}
-        >
-          Duyệt Bài
-        </Button>
+          <Dropdown menu={{ items: downloadMenuItems }} trigger={['click']}>
+            <Button icon={<DownloadOutlined />}>
+              Tác vụ <DownOutlined />
+            </Button>
+          </Dropdown>
+          <Button type="primary" icon={<AuditOutlined />} onClick={() => setReviewModalOpen(true)}>
+            Duyệt Bài
+          </Button>
+        </div>
       </div>
-      {volumes && volumes.length > 0 ? (
-        <Row gutter={[16, 16]}>
-          {volumes.map((volume) => (
-            <Col span={6} xs={24} sm={24} md={6} lg={6} key={volume.uuid} className="colClass">
-              <div
-                className="frameClass"
-                style={{
-                  backgroundColor: volume.isRead === 1 ? '#e6f7ff' : '#ffffff',
-                  border: volume.isRead === 1 ? '2px solid #1890ff' : '1px solid #d9d9d9',
-                  opacity: volume.isRead === 1 ? 0.9 : 1
-                }}
-              >
-                <Link
-                  href={`${basePath}/${volume.slug}`}
-                  className="volume-link"
-                >
-                  {/* Dong so tap va icon da hoc */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <Typography.Title level={5} style={{ marginBottom: 0 }}>
-                        Tap {volume.number}
-                      </Typography.Title>
-                      <Button
-                        type="link"
-                        onClick={(e) => handleToggleReview(volume, e)}
-                        loading={reviewLoading === volume.slug}
-                        style={{ 
-                          padding: 0, 
-                          fontSize: '12px', 
-                          color: volume.isReviewCompleted === 1 ? '#52c41a' : '#ff4d4f',
-                          fontWeight: 'bold',
-                          height: 'auto'
-                        }}
-                        title={volume.isReviewCompleted === 1 ? 'Đánh dấu chưa duyệt' : 'Đánh dấu đã duyệt'}
-                      >
-                        {volume.isReviewCompleted === 1 ? 'Đã duyệt' : 'Chưa duyệt'}
-                      </Button>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <Button
-                        type="link"
-                        icon={volume.isLanguageApproved === 1 ? <CheckOutlined /> : <CloseOutlined />}
-                        onClick={(e) => handleToggleChecked(volume, e)}
-                        loading={checkedLoading === volume.slug}
-                        style={{ padding: 0, color: volume.isLanguageApproved === 1 ? 'green' : 'red' }}
-                        title={volume.isLanguageApproved === 1 ? 'Đánh dấu chưa dịch' : 'Đánh dấu đã dịch'}
-                      />
-                      <Button
-                        type="link"
-                        icon={<EditOutlined />}
-                        onClick={(e) => handleOpenEdit(volume, e)}
-                        style={{ padding: 0 }}
-                      />
-                      {volume.isRead === 1 ? (
-                        <Button
-                          type="link"
-                          icon={<BookOutlined />}
-                          onClick={(e) => handleMarkAsUnread(volume, e)}
-                          loading={markReadLoading === volume.slug}
-                          style={{ padding: 0, color: '#1890ff' }}
-                          title="Danh dau chua doc"
-                        />
-                      ) : (
-                        <Button
-                          type="link"
-                          icon={<BookOutlined />}
-                          onClick={(e) => handleMarkAsRead(volume, e)}
-                          loading={markReadLoading === volume.slug}
-                          style={{ padding: 0 }}
-                          title="Danh dau da doc xong"
-                        />
-                      )}
-                    </div>
-                  </div>
 
-                  {/* Ten tap tieng Anh va tieng Viet */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                    <Typography.Text strong className="engClass">
-                      {volume.eng}
-                    </Typography.Text>
-                    {volume.contentCount !== undefined && volume.contentCount > 0 && (
-                      <Typography.Text strong style={{ color: 'blueviolet', fontSize:'16px' }}>
-                        {volume.contentCount} câu
-                      </Typography.Text>
-                    )}
+      <Spin spinning={loading}>
+        {volumes && volumes.length > 0 ? (
+          <div className="vl-grid">
+            {volumes.map((volume) => (
+              <article key={volume.uuid} className={`vl-card${volume.isRead === 1 ? ' is-read' : ''}`}>
+                <Link href={`${basePath}/${volume.slug}`} className="vl-body">
+                  <div className="vl-meta">
+                    <span className="vl-number">{volume.number}</span>
+                    {!!volume.contentCount && <span className="vl-count">{volume.contentCount} câu</span>}
+                    {volume.isRead === 1 && <span className="vl-read">Đã đọc</span>}
                   </div>
-                  <div>
-                    <Typography.Text>{volume.vi}</Typography.Text>
-                  </div>
+                  <div className="vl-eng">{volume.eng}</div>
+                  <div className="vl-vi">{volume.vi}</div>
                 </Link>
-              </div>
-            </Col>
-          ))}
-        </Row>
-      ) : (
-        <Empty description="Khong co du lieu" className="emptyClass" />
-      )}
+
+                <div className="vl-footer">
+                  <Button
+                    size="small"
+                    className={`vl-chip${volume.isReviewCompleted === 1 ? ' is-on' : ''}`}
+                    icon={volume.isReviewCompleted === 1 ? <CheckOutlined /> : <CloseOutlined />}
+                    onClick={(e) => handleToggleReview(volume, e)}
+                    loading={reviewLoading === volume.slug}
+                    title={volume.isReviewCompleted === 1 ? 'Đánh dấu chưa duyệt' : 'Đánh dấu đã duyệt'}
+                  >
+                    {volume.isReviewCompleted === 1 ? 'Đã duyệt' : 'Chưa duyệt'}
+                  </Button>
+                  <Button
+                    size="small"
+                    className={`vl-chip${volume.isLanguageApproved === 1 ? ' is-on' : ''}`}
+                    icon={volume.isLanguageApproved === 1 ? <CheckOutlined /> : <CloseOutlined />}
+                    onClick={(e) => handleToggleChecked(volume, e)}
+                    loading={checkedLoading === volume.slug}
+                    title={volume.isLanguageApproved === 1 ? 'Đánh dấu chưa dịch' : 'Đánh dấu đã dịch'}
+                  >
+                    {volume.isLanguageApproved === 1 ? 'Đã dịch' : 'Chưa dịch'}
+                  </Button>
+                  <div className="vl-tools">
+                    <Button
+                      type="text"
+                      icon={<EditOutlined />}
+                      onClick={(e) => handleOpenEdit(volume, e)}
+                      title="Sửa thông tin bài"
+                    />
+                    <Button
+                      type="text"
+                      icon={<BookOutlined />}
+                      onClick={(e) => (volume.isRead === 1 ? handleMarkAsUnread(volume, e) : handleMarkAsRead(volume, e))}
+                      loading={markReadLoading === volume.slug}
+                      style={volume.isRead === 1 ? { color: '#059669' } : undefined}
+                      title={volume.isRead === 1 ? 'Đánh dấu chưa đọc' : 'Đánh dấu đã đọc xong'}
+                    />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <Empty description="Không có dữ liệu" />
+        )}
+      </Spin>
 
       <ReviewVolumeModal
         open={reviewModalOpen}
