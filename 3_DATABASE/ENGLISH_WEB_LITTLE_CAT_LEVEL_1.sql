@@ -246,10 +246,10 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('He saw stop signs','Cậu nhìn thấy những biển báo dừng lại','00:01:42.170','00:01:44.790','little-cat-tire-town-school-9'),
 	('He saw traffic lights','Cậu nhìn thấy những chiếc đèn tín hiệu giao thông','00:01:45.250','00:01:47.810','little-cat-tire-town-school-9'),
 	('"We\'ll practice here" said Miss Fender','"Chúng ta sẽ thực hành ở đây nhé" cô Fender nói','00:01:48.990','00:01:53.000','little-cat-tire-town-school-9'),
-	('Everyone will drive on the track','Tất cả mọi người sẽ lái xe trên đường tập này','00:01:53.000','00:01:55.810','little-cat-tire-town-school-9'),
+	('Everyone will drive on the track','Tất cả mọi người sẽ lái xe trên đường tập này','00:01:53.500','00:01:55.810','little-cat-tire-town-school-9'),
 	('"Don\'t go too fast," Zippy laughed','"Đừng chạy nhanh quá đấy nhé!" Zippy cười nói','00:01:56.610','00:02:00.990','little-cat-tire-town-school-9'),
-	('This will be easy for Eddie','Chuyện này sẽ dễ dàng với Eddie thôi','00:02:01.230','00:02:04.670','little-cat-tire-town-school-9'),
-	('He\'s slow','Cậu ấy chậm chạp mà!','00:02:06.070','00:02:08.110','little-cat-tire-town-school-9'),
+	('This will be easy for Eddie','Chuyện này sẽ dễ dàng với Eddie thôi','00:02:02.100','00:02:04.670','little-cat-tire-town-school-9'),
+	('He\'s slow','Cậu ấy chậm chạp mà!','00:02:06.200','00:02:08.110','little-cat-tire-town-school-9'),
 
 	/* (UUID(),'little-cat-tire-town-school-10','Safety Class','Lớp học an toàn','LITTLE_CAT_TIRE_TOWN_SCHOOL_10.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,10) */
 	('Tire Town School - Episode 10: Safety Class','Trường học Tire Town – Tập 10: Buổi học an toàn','00:00:01.350','00:00:21.140','little-cat-tire-town-school-10'),

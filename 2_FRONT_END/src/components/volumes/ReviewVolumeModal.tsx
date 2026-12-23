@@ -2,7 +2,7 @@
 
 import { ContentType } from '@/interfaces/content';
 import { Volume } from '@/interfaces/volume';
-import { getContents, getVolumeDetail, runContentsExport, updateContent, updateVolume } from '@/utils/apiService';
+import { getContents, getVolumeDetail, runContentsExport, runVolumesExport, updateContent, updateVolume } from '@/utils/apiService';
 import { checkTimings, formatTime, loadVoiceLevels, parseTime, TimingResult } from '@/utils/audioTimingCheck';
 import { getMediaPath } from '@/utils/mediaPathHelper';
 import { PauseOutlined, CaretRightOutlined } from '@ant-design/icons';
@@ -209,6 +209,13 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
       });
       onUpdated?.();
       if (approve) {
+        // Ghi VOLUMES ra file SQL (nhu nut "Cap nhat Volume"). Tap da duyet roi nen loi o day chi bao, khong chan
+        try {
+          const message = await runVolumesExport();
+          notifApi.success({ message: 'Xuất SQL thành công', description: message, placement: 'topRight' });
+        } catch (error) {
+          notifyError('Đã duyệt bài nhưng xuất SQL Volume thất bại', error);
+        }
         reset();
         onClose();
       }
