@@ -5,13 +5,12 @@ import WordsContent from '@/components/words/WordsContent';
 import { WordItem } from '@/interfaces/word';
 import { getWordSearch } from '@/utils/apiService';
 import { useHasMounted } from '@/utils/customHook';
-import { App, Layout } from 'antd';
-import { Content } from 'antd/es/layout/layout';
+import { App } from 'antd';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
 import { useEffect, useState } from 'react';
 import '../../styles/global.css';
-import '../../styles/home-page.css';
+import '../../styles/words.css';
 
 
 const WordsPage = () => {
@@ -23,9 +22,11 @@ const WordsPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize]     = useState(50);
     const [totalItems, setTotalItems] = useState(0);
+    const [loading, setLoading]       = useState(true);
 
     const fetchWords = async () => {
         NProgress.start();
+        setLoading(true);
         try {
             const response = await getWordSearch(
                 searchEng || null,
@@ -39,6 +40,7 @@ const WordsPage = () => {
             console.error('Loi khi lay danh sach tu:', error);
         } finally {
             NProgress.done();
+            setLoading(false);
         }
     };
 
@@ -61,26 +63,26 @@ const WordsPage = () => {
 
     return (
         <App>
-            <Layout style={{ minHeight: '100vh' }}>
-                <Content style={{ backgroundColor: '#fff' }}>
-                    <WordsSearch
-                        onSearch={handleSearch}
-                        onWordAdded={fetchWords}
-                    />
-                    <WordsContent
-                        words={words}
-                        onRefresh={fetchWords}
-                        searchEng={searchEng}
-                        searchVi={searchVi}
-                    />
-                    <PaginationComponent
-                        currentPage={currentPage}
-                        pageSize={pageSize}
-                        total={totalItems}
-                        onPageChange={handlePageChange}
-                    />
-                </Content>
-            </Layout>
+            <main className="words-page">
+                <WordsSearch
+                    onSearch={handleSearch}
+                    onWordAdded={fetchWords}
+                    total={totalItems}
+                />
+                <WordsContent
+                    words={words}
+                    loading={loading}
+                    onRefresh={fetchWords}
+                    searchEng={searchEng}
+                    searchVi={searchVi}
+                />
+                <PaginationComponent
+                    currentPage={currentPage}
+                    pageSize={pageSize}
+                    total={totalItems}
+                    onPageChange={handlePageChange}
+                />
+            </main>
         </App>
     );
 };

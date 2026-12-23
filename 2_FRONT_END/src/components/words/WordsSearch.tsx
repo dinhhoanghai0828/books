@@ -1,7 +1,7 @@
 'use client';
 import { insertWord, runWordGeneral } from '@/utils/apiService';
-import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { App, Button, Col, Form, Input, Modal, Row, Space } from 'antd';
+import { MinusCircleOutlined, PlusOutlined, SearchOutlined, SyncOutlined } from '@ant-design/icons';
+import { App, Button, Form, Input, Modal, Space } from 'antd';
 import { useState } from 'react';
 import React from 'react';
 
@@ -16,9 +16,10 @@ import React from 'react';
 interface WordsSearchProps {
     onSearch: (eng: string, vi: string) => void;
     onWordAdded: () => void;
+    total: number;
 }
 
-const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => {
+const WordsSearch = React.memo(({ onSearch, onWordAdded, total }: WordsSearchProps) => {
     const { notification } = App.useApp();
 
     const [searchEng, setSearchEng] = useState('');
@@ -49,15 +50,15 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
             const msg = await runWordGeneral();
             notification.success({
                 message: msg,
-                description: 'Du lieu tu da duoc tong hop.',
+                description: 'Dữ liệu từ đã được tổng hợp.',
                 placement: 'topRight',
                 duration: 4,
                 style: { backgroundColor: '#f6ffed', border: '1px solid #b7eb8f' },
             });
         } catch (error: any) {
             notification.error({
-                message: 'Tong hop that bai',
-                description: error.message || 'Da xay ra loi, vui long thu lai.',
+                message: 'Tổng hợp thất bại',
+                description: error.message || 'Đã xảy ra lỗi, vui lòng thử lại.',
                 placement: 'topRight',
                 duration: 4,
                 style: { backgroundColor: '#fff2f0', border: '1px solid #ffccc7' },
@@ -89,13 +90,13 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
                 .map((it: { vi: string }) => it.vi?.trim())
                 .filter(Boolean);
             if (!viList.length) {
-                addForm.setFields([{ name: ['viList', 0, 'vi'], errors: ['Vui long nhap it nhat 1 nghia'] }]);
+                addForm.setFields([{ name: ['viList', 0, 'vi'], errors: ['Vui lòng nhập ít nhất 1 nghĩa'] }]);
                 return;
             }
             setAddLoading(true);
             await insertWord(values.eng.trim(), viList);
             notification.success({
-                message: 'Them tu thanh cong',
+                message: 'Thêm từ thành công',
                 placement: 'topRight',
                 duration: 3,
                 style: { backgroundColor: '#f6ffed', border: '1px solid #b7eb8f' },
@@ -105,7 +106,7 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
         } catch (error: any) {
             if (error?.errorFields) return;
             notification.error({
-                message: 'Them tu that bai',
+                message: 'Thêm từ thất bại',
                 description: error.message,
                 placement: 'topRight',
                 duration: 4,
@@ -122,97 +123,70 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
 
     return (
         <>
-            {/* Thanh search co dinh */}
-            <div
-                style={{
-                    position: 'fixed',
-                    top: 60,
-                    left: 0,
-                    right: 0,
-                    backgroundColor: '#fff',
-                    zIndex: 1000,
-                    padding: '10px 35px',
-                    height: 80,
-                    boxShadow: '0 2px 4px rgba(0,0,0,0.06)',
-                }}
-            >
-                <Row gutter={[16, 16]} align="middle">
+            {/* Thanh cong cu: tieu de, nut thao tac va o tim kiem */}
+            <div className="words-toolbar">
+                <div className="words-inner">
+                    <div className="words-heading">
+                        <h1>Từ mới</h1>
+                        {total > 0 && <span className="words-count">{total.toLocaleString('vi-VN')} từ</span>}
+                        <div className="words-actions">
+                            <Button type="primary" icon={<PlusOutlined />} onClick={handleOpenAdd}>
+                                Thêm từ mới
+                            </Button>
+                            <Button
+                                className="words-btn-merge"
+                                icon={<SyncOutlined />}
+                                loading={loadingTonghop}
+                                onClick={handleTonghop}
+                            >
+                                Tổng hợp từ
+                            </Button>
+                        </div>
+                    </div>
 
-                    <Col xs={24} sm={6} md={6} lg={6}>
+                    <div className="words-search">
                         <Input
                             value={searchEng}
                             onChange={(e) => setSearchEng(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder="Tim tieng Anh"
+                            prefix={<SearchOutlined />}
+                            placeholder="Tìm tiếng Anh"
                             allowClear
                             onClear={() => { setSearchEng(''); onSearch('', searchVi); }}
                             size="large"
                         />
-                    </Col>
-
-                    <Col xs={24} sm={6} md={6} lg={6}>
                         <Input
                             value={searchVi}
                             onChange={(e) => setSearchVi(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder="Tim tieng Viet"
+                            prefix={<SearchOutlined />}
+                            placeholder="Tìm tiếng Việt"
                             allowClear
                             onClear={() => { setSearchVi(''); onSearch(searchEng, ''); }}
                             size="large"
                         />
-                    </Col>
-
-                    <Col xs={8} sm={2} md={2} lg={2}>
-                        <Button type="primary" size="large" onClick={handleSearch} block>
-                            Tim
+                        <Button type="primary" size="large" onClick={handleSearch}>
+                            Tìm kiếm
                         </Button>
-                    </Col>
-
-                    {/* Nut Them tu moi */}
-                    <Col xs={8} sm={3} md={3} lg={3}>
-                        <Button
-                            size="large"
-                            icon={<PlusOutlined />}
-                            onClick={handleOpenAdd}
-                            style={{ backgroundColor: '#6f4528', borderColor: '#6f4528', color: '#fff' }}
-                            block
-                        >
-                            Them tu moi
-                        </Button>
-                    </Col>
-
-                    {/* Nut Tong hop */}
-                    <Col xs={8} sm={3} md={3} lg={3}>
-                        <Button
-                            size="large"
-                            loading={loadingTonghop}
-                            onClick={handleTonghop}
-                            style={{ backgroundColor: '#fa8c16', borderColor: '#fa8c16', color: '#fff' }}
-                            block
-                        >
-                            Tổng hợp Từ
-                        </Button>
-                    </Col>
-
-                </Row>
+                    </div>
+                </div>
             </div>
 
             {/* Modal them tu moi — Form.List cho nhieu nghia */}
             <Modal
-                title="Them tu moi"
+                title="Thêm từ mới"
                 open={addOpen}
                 onCancel={handleCancelAdd}
                 footer={
                     <div style={{ textAlign: 'center' }}>
                         <Space>
-                            <Button onClick={handleCancelAdd}>Huy</Button>
+                            <Button onClick={handleCancelAdd}>Hủy</Button>
                             <Button
                                 type="primary"
                                 loading={addLoading}
                                 onClick={handleAdd}
-                                style={{ backgroundColor: '#6f4528', borderColor: '#6f4528' }}
                             >
-                                Them moi
+                                Thêm mới
                             </Button>
                         </Space>
                     </div>
@@ -220,11 +194,11 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
             >
                 <Form form={addForm} layout="vertical">
                     <Form.Item
-                        label="Tu tieng Anh"
+                        label="Từ tiếng Anh"
                         name="eng"
-                        rules={[{ required: true, message: 'Vui long nhap tu tieng Anh' }]}
+                        rules={[{ required: true, message: 'Vui lòng nhập từ tiếng Anh' }]}
                     >
-                        <Input placeholder="Nhap tu tieng Anh..." size="large" />
+                        <Input placeholder="Nhập từ tiếng Anh..." size="large" />
                     </Form.Item>
 
                     <Form.List name="viList" initialValue={[{ vi: '' }]}>
@@ -233,16 +207,16 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
                                 {fields.map((field, index) => (
                                     <Form.Item
                                         key={field.key}
-                                        label={index === 0 ? 'Nghia tieng Viet' : ''}
+                                        label={index === 0 ? 'Nghĩa tiếng Việt' : ''}
                                         required={index === 0}
                                     >
                                         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                                             <Form.Item
                                                 name={[field.name, 'vi']}
                                                 noStyle
-                                                rules={index === 0 ? [{ required: true, message: 'Vui long nhap nghia' }] : []}
+                                                rules={index === 0 ? [{ required: true, message: 'Vui lòng nhập nghĩa' }] : []}
                                             >
-                                                <Input placeholder={`Nghia ${index + 1}...`} style={{ flex: 1 }} />
+                                                <Input placeholder={`Nghĩa ${index + 1}...`} style={{ flex: 1 }} />
                                             </Form.Item>
                                             {fields.length > 1 && (
                                                 <MinusCircleOutlined
@@ -260,7 +234,7 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
                                         icon={<PlusOutlined />}
                                         block
                                     >
-                                        Them nghia
+                                        Thêm nghĩa
                                     </Button>
                                 </Form.Item>
                             </>

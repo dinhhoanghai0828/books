@@ -1,0 +1,201 @@
+/* Trang Tu moi: moi quy tac deu gioi han trong .words-page */
+
+/* body dang overflow-x: hidden nen thanh cong cu sticky se khong dinh duoc */
+body:has(.words-page) {
+  overflow-x: visible;
+}
+
+.words-page {
+  min-height: 100vh;
+  padding-top: 67px; /* bang chieu cao header */
+  padding-bottom: 90px; /* chua cho thanh phan trang */
+  background: #faf7f3;
+  color: #3d3322;
+}
+
+.words-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Thanh cong cu ---------- */
+.words-toolbar {
+  position: sticky;
+  top: 67px;
+  z-index: 90;
+  border-bottom: 1px solid #ece4d9;
+  background: rgba(250, 247, 243, 0.96);
+  backdrop-filter: blur(6px);
+}
+
+.words-toolbar .words-inner {
+  padding-top: 16px;
+  padding-bottom: 14px;
+}
+
+.words-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.words-heading h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #4a2e1b;
+}
+
+.words-count {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6f4528;
+  background: #efe6da;
+}
+
+.words-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.words-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.words-search .ant-input-affix-wrapper {
+  flex: 1;
+  min-width: 200px;
+  border-radius: 999px;
+}
+
+.words-search .ant-input-prefix {
+  margin-right: 8px;
+  color: #a08a72;
+}
+
+.words-page .words-toolbar .ant-btn {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.words-page .words-toolbar .words-btn-merge {
+  border-color: #fa8c16;
+  color: #c45f00;
+  background: #fff7ec;
+}
+
+/* ---------- Danh sach the tu ---------- */
+.words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.word-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px 10px;
+  border: 1px solid #ece4d9;
+  border-left: 4px solid #c9a27e;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(111, 69, 40, 0.06);
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.word-card:hover,
+.word-card:focus-within {
+  border-color: #c9a27e;
+  border-left-color: #6f4528;
+  box-shadow: 0 10px 24px rgba(111, 69, 40, 0.14);
+  transform: translateY(-2px);
+}
+
+.word-eng {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #4a2e1b;
+  overflow-wrap: anywhere;
+}
+
+.word-vi {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #6b6256;
+  overflow-wrap: anywhere;
+}
+
+.word-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+}
+
+.word-id {
+  font-size: 12px;
+  color: #b3a595;
+}
+
+/* Nut sua / xoa chi hien ro khi re chuot vao the */
+@media (hover: hover) {
+  .word-tools {
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+
+  .word-card:hover .word-tools,
+  .word-card:focus-within .word-tools {
+    opacity: 1;
+  }
+}
+
+/* ---------- Dang tai / khong co du lieu ---------- */
+.word-card.is-skeleton {
+  min-height: 118px;
+}
+
+.words-empty {
+  margin-top: 20px;
+  padding: 56px 16px;
+  border: 1px dashed #d8cbbb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.words-page .pagination-container {
+  border-top-color: #ece4d9;
+  box-shadow: 0 -2px 12px rgba(111, 69, 40, 0.06);
+}
+
+@media (max-width: 640px) {
+  .words-inner {
+    padding: 0 12px;
+  }
+
+  /* Man hinh nho: thanh cong cu cuon theo trang de khong chiem cho */
+  .words-toolbar {
+    position: static;
+  }
+
+  .words-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .words-actions .ant-btn {
+    flex: 1;
+  }
+}

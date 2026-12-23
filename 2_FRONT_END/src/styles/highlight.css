@@ -1,0 +1,11 @@
+/* Tu khoa duoc to sang khi tim kiem: nen vang vua, chu den dam de thay ro */
+mark.hl-mark {
+  padding: 1px 4px;
+  border-radius: 5px;
+  font-weight: 700;
+  color: #000;
+  background: #ffe58f;
+  box-shadow: 0 0 0 1px #ffd666;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

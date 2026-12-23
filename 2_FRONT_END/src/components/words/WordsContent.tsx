@@ -6,22 +6,17 @@ import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import {
     App,
     Button,
-    Col,
     Empty,
     Form,
     Input,
     Modal,
     Popconfirm,
-    Row,
+    Skeleton,
     Space,
-    Tag,
-    Typography,
 } from 'antd';
 import { useState } from 'react';
 import apiClient from '@/utils/apiClient';
 import React from 'react';
-
-const { Text } = Typography;
 
 // ============================================================
 // WORDS LIST COMPONENT
@@ -33,6 +28,7 @@ const { Text } = Typography;
 
 interface WordsListProps {
     words: WordItem[];
+    loading: boolean;
     onRefresh: () => void;
     searchEng: string;
     searchVi: string;
@@ -40,6 +36,7 @@ interface WordsListProps {
 
 const WordsList = React.memo(({
                                   words,
+                                  loading,
                                   onRefresh,
                                   searchEng,
                                   searchVi,
@@ -75,7 +72,7 @@ const WordsList = React.memo(({
             setEditLoading(true);
             await updateWord(editItem.id, values.eng, values.vi);
             notification.success({
-                message: 'Cap nhat thanh cong',
+                message: 'Cập nhật thành công',
                 placement: 'topRight',
                 duration: 3,
                 style: { backgroundColor: '#f6ffed', border: '1px solid #b7eb8f' },
@@ -85,7 +82,7 @@ const WordsList = React.memo(({
         } catch (error: any) {
             if (error?.errorFields) return;
             notification.error({
-                message: 'Cap nhat that bai',
+                message: 'Cập nhật thất bại',
                 description: error.message,
                 placement: 'topRight',
                 duration: 4,
@@ -104,7 +101,7 @@ const WordsList = React.memo(({
         try {
             await apiClient.delete(`/word/delete/${item.id}`);
             notification.success({
-                message: `Da xoa "${item.eng}"`,
+                message: `Đã xóa "${item.eng}"`,
                 placement: 'topRight',
                 duration: 3,
                 style: { backgroundColor: '#f6ffed', border: '1px solid #b7eb8f' },
@@ -112,7 +109,7 @@ const WordsList = React.memo(({
             onRefresh();
         } catch (error: any) {
             notification.error({
-                message: 'Xoa that bai',
+                message: 'Xóa thất bại',
                 description: error.message,
                 placement: 'topRight',
                 duration: 4,
@@ -126,66 +123,63 @@ const WordsList = React.memo(({
     // ============================================================
 
     return (
-        <div style={{ padding: '250px 35px 80px 35px' }}>
+        <div className="words-inner">
 
-            {words.length > 0 ? (
-                <Row gutter={[16, 16]}>
-                    {words.map((item) => (
-                        <Col key={item.id} xs={24} sm={24} md={12} lg={12}>
-                            <div className="frameClass" style={{ position: 'relative', paddingBottom: 16 }}>
-
-                                {/* Dong tieng Anh + nut sua/xoa */}
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                                    <Text strong style={{ fontSize: 16, flex: 1 }}>
-                                        {highlightText(item.eng, searchEng)}
-                                    </Text>
-                                    <Space>
-                                        <Button
-                                            type="link"
-                                            icon={<EditOutlined />}
-                                            onClick={() => handleOpenEdit(item)}
-                                        />
-                                        <Popconfirm
-                                            title={`Xoa tu "${item.eng}"?`}
-                                            description="Hanh dong nay khong the hoan tac."
-                                            onConfirm={() => handleDelete(item)}
-                                            okText="Xoa"
-                                            cancelText="Huy"
-                                            okButtonProps={{ danger: true }}
-                                        >
-                                            <Button type="link" danger icon={<DeleteOutlined />} />
-                                        </Popconfirm>
-                                    </Space>
-                                </div>
-
-                                {/* Dong tieng Viet */}
-                                <Text style={{ display: 'block', marginTop: 6, color: '#555', fontSize: 15 }}>
-                                    {highlightText(item.vi, searchVi)}
-                                </Text>
-
-                                {/* ID tag */}
-                                <Tag color="default" style={{ position: 'absolute', bottom: 8, right: 8, fontSize: 11 }}>
-                                    #{item.id}
-                                </Tag>
-                            </div>
-                        </Col>
+            {loading && words.length === 0 ? (
+                <div className="words-grid">
+                    {Array.from({ length: 8 }, (_, i) => (
+                        <div key={i} className="word-card is-skeleton">
+                            <Skeleton active title={{ width: '50%' }} paragraph={{ rows: 1 }} />
+                        </div>
                     ))}
-                </Row>
+                </div>
+            ) : words.length > 0 ? (
+                <div className="words-grid">
+                    {words.map((item) => (
+                        <article key={item.id} className="word-card">
+                            <div className="word-eng">{highlightText(item.eng, searchEng)}</div>
+                            <div className="word-vi">{highlightText(item.vi, searchVi)}</div>
+
+                            {/* ID + nut sua/xoa */}
+                            <div className="word-foot">
+                                <span className="word-id">#{item.id}</span>
+                                <div className="word-tools">
+                                    <Button
+                                        type="text"
+                                        icon={<EditOutlined />}
+                                        aria-label={`Sửa từ ${item.eng}`}
+                                        onClick={() => handleOpenEdit(item)}
+                                    />
+                                    <Popconfirm
+                                        title={`Xóa từ "${item.eng}"?`}
+                                        description="Hành động này không thể hoàn tác."
+                                        onConfirm={() => handleDelete(item)}
+                                        okText="Xóa"
+                                        cancelText="Hủy"
+                                        okButtonProps={{ danger: true }}
+                                    >
+                                        <Button type="text" danger icon={<DeleteOutlined />} aria-label={`Xóa từ ${item.eng}`} />
+                                    </Popconfirm>
+                                </div>
+                            </div>
+                        </article>
+                    ))}
+                </div>
             ) : (
-                <Empty description="Khong co du lieu" style={{ marginTop: 80 }} />
+                <Empty className="words-empty" description="Không tìm thấy từ nào" />
             )}
 
             {/* Modal chinh sua */}
             <Modal
-                title="Chinh sua tu"
+                title="Chỉnh sửa từ"
                 open={editOpen}
                 onCancel={handleCancelEdit}
                 footer={
                     <div style={{ textAlign: 'center' }}>
                         <Space>
-                            <Button onClick={handleCancelEdit}>Huy</Button>
+                            <Button onClick={handleCancelEdit}>Hủy</Button>
                             <Button type="primary" loading={editLoading} onClick={handleUpdate}>
-                                Cap nhat
+                                Cập nhật
                             </Button>
                         </Space>
                     </div>
@@ -196,16 +190,16 @@ const WordsList = React.memo(({
                         <Input value={editItem?.id ?? ''} disabled />
                     </Form.Item>
                     <Form.Item
-                        label="Tieng Anh"
+                        label="Tiếng Anh"
                         name="eng"
-                        rules={[{ required: true, message: 'Vui long nhap tieng Anh' }]}
+                        rules={[{ required: true, message: 'Vui lòng nhập tiếng Anh' }]}
                     >
                         <Input size="large" />
                     </Form.Item>
                     <Form.Item
-                        label="Tieng Viet"
+                        label="Tiếng Việt"
                         name="vi"
-                        rules={[{ required: true, message: 'Vui long nhap tieng Viet' }]}
+                        rules={[{ required: true, message: 'Vui lòng nhập tiếng Việt' }]}
                     >
                         <Input size="large" />
                     </Form.Item>
