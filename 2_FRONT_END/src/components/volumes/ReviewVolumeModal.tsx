@@ -26,7 +26,8 @@ interface Review {
   duration: number;
 }
 
-const isChanged = (a: ContentType, b: ContentType) => a.startTime !== b.startTime || a.endTime !== b.endTime;
+const isChanged = (a: ContentType, b: ContentType) =>
+  (['eng', 'vi', 'startTime', 'endTime'] as const).some((key) => (a[key] ?? '') !== (b[key] ?? ''));
 
 // Thanh phat audio kem thoi gian dang chay, cung dinh dang voi startTime/endTime.
 // Tach rieng de thoi gian nhay lien tuc khong lam ve lai ca danh sach cau.
@@ -180,6 +181,10 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
       notifApi.warning({ message: 'Thời gian phải đúng dạng 00:00:00.000', placement: 'topRight' });
       return false;
     }
+    if (changedRows.some((r) => !r.eng?.trim())) {
+      notifApi.warning({ message: 'Câu tiếng Anh không được để trống', placement: 'topRight' });
+      return false;
+    }
     try {
       setSaving(true);
       stopAudio();
@@ -203,7 +208,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
         if (after.isReviewCompleted !== 1) throw new Error('Chưa đánh dấu được tập là đã duyệt.');
       }
       notifApi.success({
-        message: approve ? 'Đã duyệt bài' : 'Đã lưu thời gian',
+        message: approve ? 'Đã duyệt bài' : 'Đã lưu nội dung',
         description: `Tập ${review.volume.number}: ${review.volume.eng} — đã sửa ${changedRows.length} câu.`,
         placement: 'topRight',
       });
@@ -277,7 +282,8 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
       open={open}
       onCancel={handleClose}
       footer={footer}
-      width={review ? 820 : 600}
+      width={review ? 'min(1200px, 96vw)' : 600}
+      style={review ? { top: 16 } : undefined}
       maskClosable={false}
     >
       {modalContextHolder}
@@ -325,7 +331,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
               Áp dụng tất cả gợi ý
             </Button>
           </Space>
-          <div style={{ maxHeight: '45vh', overflowY: 'auto' }}>
+          <div style={{ maxHeight: '60vh', overflowY: 'auto' }}>
             {review.rows.map((row, i) => {
               const result = results[i];
               if (onlyIssues && result.issues.length === 0 && !isChanged(row, review.original[i])) return null;
@@ -334,25 +340,34 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
                 <div
                   key={row.id}
                   style={{
-                    padding: '8px 12px',
-                    marginBottom: 8,
+                    padding: '12px 16px',
+                    marginBottom: 12,
                     borderRadius: 8,
                     border: result.issues.length ? '1px solid #faad14' : '1px solid #d9d9d9',
                   }}
                 >
-                  <div style={{ marginBottom: 4 }}><b>{i + 1}.</b> {row.eng}</div>
+                  <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+                    <b style={{ fontSize: 18, lineHeight: '36px', minWidth: 32 }}>{i + 1}.</b>
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      <Input.TextArea autoSize value={row.eng ?? ''} placeholder="Tiếng Anh" disabled={saving}
+                        style={{ fontSize: 18, fontWeight: 500 }}
+                        onChange={(e) => editRow(row.id, { eng: e.target.value })} />
+                      <Input.TextArea autoSize value={row.vi ?? ''} placeholder="Tiếng Việt" disabled={saving}
+                        style={{ fontSize: 16, color: '#1d39c4' }}
+                        onChange={(e) => editRow(row.id, { vi: e.target.value })} />
+                    </div>
+                  </div>
                   <Space wrap>
                     <Button
                       shape="circle"
-                      size="small"
                       icon={playing === row.id ? <PauseOutlined /> : <CaretRightOutlined />}
                       onClick={() => playRow(row)}
                       title="Nghe đoạn này"
                     />
-                    <Input size="small" style={{ width: 120 }} value={row.startTime ?? ''}
+                    <Input style={{ width: 140, fontSize: 16 }} value={row.startTime ?? ''}
                       onChange={(e) => changeTime(row, { startTime: e.target.value })}
                       onPressEnter={() => playSegment(row)} />
-                    <Input size="small" style={{ width: 120 }} value={row.endTime ?? ''}
+                    <Input style={{ width: 140, fontSize: 16 }} value={row.endTime ?? ''}
                       onChange={(e) => changeTime(row, { endTime: e.target.value })}
                       onPressEnter={() => playSegment(row)} />
                     {result.issues.length === 0 && <Tag color="success">Ổn</Tag>}

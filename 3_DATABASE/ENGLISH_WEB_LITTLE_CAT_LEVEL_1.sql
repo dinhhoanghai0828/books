@@ -224,7 +224,7 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('"I love the car wash," said Poppy','"Tớ thích tiệm rửa xe này quá!" Poppy nói','00:02:19.690','00:02:22.930','little-cat-tire-town-school-8'),
 	('That was the best field trip','Đó là chuyến tham quan tuyệt vời nhất!','00:02:23.650','00:02:26.810','little-cat-tire-town-school-8'),
 
-	/* (UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,9) */
+	/* (UUID(),'little-cat-tire-town-school-9','Fast Eddy','Eddy nhanh nhẹn','LITTLE_CAT_TIRE_TOWN_SCHOOL_9.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,1,9) */
 	('Tire Town School - Episode 9: Fast Eddie','Trường học Tire Town - Tập 9: Eddie thần tốc','00:00:01.560','00:00:06.800','little-cat-tire-town-school-9'),
 	('Eddie zoomed around','Eddie phóng vun vút khắp nơi','00:00:15.730','00:00:18.300','little-cat-tire-town-school-9'),
 	('"Way to go, Eddie!" said Jeb','"Giỏi lắm, Eddie!" Jeb reo lên','00:00:22.830','00:00:25.810','little-cat-tire-town-school-9'),
@@ -252,9 +252,9 @@ INSERT INTO CONTENTS (ENG,VI,START_TIME,END_TIME,VOLUME_SLUG) VALUES
 	('He\'s slow','Cậu ấy chậm chạp mà!','00:02:06.200','00:02:08.110','little-cat-tire-town-school-9'),
 
 	/* (UUID(),'little-cat-tire-town-school-10','Safety Class','Lớp học an toàn','LITTLE_CAT_TIRE_TOWN_SCHOOL_10.mp3',NULL,'00:00:00.000','00:00:00.000','little-cat-tire-town-school',1,0,10) */
-	('Tire Town School - Episode 10: Safety Class','Trường học Tire Town – Tập 10: Buổi học an toàn','00:00:01.350','00:00:21.140','little-cat-tire-town-school-10'),
-	('Jeb drove between the cones','Jeb lái xe đi qua các cọc tiêu','00:00:01.350','00:00:21.140','little-cat-tire-town-school-10'),
-	('Very safe driving, said Ms. Fender','Lái xe rất an toàn đấy, cô Fender nói','00:00:22.580','00:00:26.660','little-cat-tire-town-school-10'),
+	('Tire Town School - Episode 10: Safety Class','Trường học Tire Town – Tập 10: Buổi học an toàn','00:00:01.350','00:00:06.700','little-cat-tire-town-school-10'),
+	('Jeb drove between the cones','Jeb lái xe đi qua các cọc tiêu','00:00:18.600','00:00:21.500','little-cat-tire-town-school-10'),
+	('Very safe driving, said Ms. Fender','Lái xe rất an toàn đấy, cô Fender nói','00:00:22.700','00:00:26.660','little-cat-tire-town-school-10'),
 	('Jeb drove toward a stop sign','Jeb lái xe tiến đến biển báo dừng','00:00:33.410','00:00:36.350','little-cat-tire-town-school-10'),
 	('Obey the sign, said Ms. Fender','Hãy tuân thủ biển báo nhé, cô Fender nói','00:00:37.950','00:00:41.230','little-cat-tire-town-school-10'),
 	('Jeb stopped at the sign','Jeb dừng xe trước biển báo','00:00:41.930','00:00:44.330','little-cat-tire-town-school-10'),
