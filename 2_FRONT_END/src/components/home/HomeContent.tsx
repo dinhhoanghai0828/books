@@ -1,6 +1,7 @@
 import { ContentType } from '@/interfaces/content';
 import { getMeaningWords, updateContent } from '@/utils/apiService';
 import { getMediaPath } from '@/utils/mediaPathHelper';
+import { lessonFont } from '@/utils/fonts';
 import {
   CheckOutlined,
   EditOutlined,
@@ -48,31 +49,6 @@ interface HomeContentProps {
   highlightedEnKeywords: string[];
   highlightedViKeywords: string[];
 }
-
-// Style cho tooltip tra nghia tu — dung fixed thay vi absolute
-// de khong bi anh huong boi overflow hay transform cua parent
-const TOOLTIP_STYLE: React.CSSProperties = {
-  position: 'fixed',
-  backgroundColor: '#1d1d2e',
-  color: 'white',
-  padding: '10px 14px',
-  borderRadius: 10,
-  boxShadow: '0 4px 16px rgba(0,0,0,0.22)',
-  zIndex: 10000,
-  maxWidth: 360,
-  wordWrap: 'break-word',
-  fontSize: 14,
-  lineHeight: '1.85',
-  pointerEvents: 'auto',
-  borderLeft: '4px solid #108ee9',
-};
-
-const TOOLTIP_BODY_STYLE: React.CSSProperties = {
-  maxHeight: '60vh',
-  overflowY: 'auto',
-  overflowX: 'hidden',
-  pointerEvents: 'auto',
-};
 
 // ============================================================
 // HELPERS
@@ -123,7 +99,7 @@ const HomeContent = React.memo(({
   // Trang thai tooltip tra nghia tu
   const [meaningEnKeywords, setMeaningEnKeywords] = useState<string[]>([]);
   const [meaningViKeywords, setMeaningViKeywords] = useState<string[]>([]);
-  const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
+  const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y?: number; bottom?: number }>({ x: 0, y: 0 });
   const [selectedText, setSelectedText] = useState('');
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoice, setSelectedVoice] = useState('');
@@ -328,6 +304,7 @@ const HomeContent = React.memo(({
     () =>
       debounce(async () => {
         try {
+          if (document.activeElement?.closest('.wd-pop')) return;
           const selection = window.getSelection();
           const searchValue = selection?.toString().trim();
 
@@ -339,6 +316,18 @@ const HomeContent = React.memo(({
           }
 
           setSelectedText(searchValue);
+
+          // Dat khung ngay duoi tu; neu tu nam o nua duoi man hinh thi dat phia tren
+          if (selection?.rangeCount) {
+            const rect = selection.getRangeAt(0).getBoundingClientRect();
+            const width = Math.min(360, window.innerWidth - 16);
+            const x = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+            setTooltipPosition(
+              rect.bottom > window.innerHeight * 0.55
+                ? { x, bottom: window.innerHeight - rect.top + 8 }
+                : { x, y: rect.bottom + 8 }
+            );
+          }
 
           const alreadyShown =
             searchValue === meaningEnRef.current.join(' ') ||
@@ -356,14 +345,6 @@ const HomeContent = React.memo(({
           } else {
             setMeaningEnKeywords([]);
             setMeaningViKeywords([]);
-          }
-
-          if (selection?.rangeCount) {
-            const rect = selection.getRangeAt(0).getBoundingClientRect();
-            setTooltipPosition({
-              x: Math.min(rect.left, window.innerWidth - 380),
-              y: rect.bottom + 8,
-            });
           }
 
           // Auto-read if enabled
@@ -393,7 +374,7 @@ const HomeContent = React.memo(({
     const handleClickOutside = (event: MouseEvent) => {
       // Check if click is inside the tooltip or any dropdown
       const target = event.target as HTMLElement;
-      const tooltip = document.querySelector('[style*="position: fixed"][style*="z-index: 10000"]');
+      const tooltip = document.querySelector('.wd-pop');
 
       // Check all possible dropdown containers
       const dropdowns = document.querySelectorAll('.ant-select-dropdown');
@@ -414,6 +395,8 @@ const HomeContent = React.memo(({
 
     // Also prevent closing when selection is lost but dropdown is still open
     const handleSelectionChange = () => {
+      if (document.activeElement?.closest('.wd-pop')) return;
+
       const dropdowns = document.querySelectorAll('.ant-select-dropdown');
       const isDropdownOpen = Array.from(dropdowns).some(dropdown => {
         const htmlDropdown = dropdown as HTMLElement;
@@ -595,6 +578,8 @@ const HomeContent = React.memo(({
   // RENDER
   // ============================================================
 
+  const isEnglishSelection = /^[a-zA-Z ]+$/.test(selectedText);
+
   return (
     <Content className="hm-results">
       {notifContextHolder}
@@ -663,78 +648,61 @@ const HomeContent = React.memo(({
             );
           })}
 
-          {/* Tooltip tra nghia tu — render qua portal len document.body
+          {/* Khung tra nghia tu — render qua portal len document.body
               tranh bi cat boi overflow cua parent, dung fixed positioning */}
           {selectedText &&
             createPortal(
-              <div style={{ ...TOOLTIP_STYLE, left: tooltipPosition.x, top: tooltipPosition.y }}>
-                <div style={TOOLTIP_BODY_STYLE}>
-                <div style={{ marginBottom: 12, paddingBottom: 8, borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
-                  <div style={{ marginBottom: 8 }}>
-                    <Select
-                      value={selectedVoice}
-                      onChange={setSelectedVoice}
-                      style={{ width: '100%' }}
-                      placeholder="Chon giọng đọc"
-                      size="small"
-                      getPopupContainer={(triggerNode) => triggerNode.parentElement as HTMLElement}
-                      dropdownStyle={{ zIndex: 10001 }}
-                      options={availableVoices.map(voice => ({
-                        value: voice.name,
-                        label: `${voice.name} (${voice.lang})`
-                      }))}
-                    />
+              <div
+                className={`wd-pop ${lessonFont.className}`}
+                style={{ left: tooltipPosition.x, top: tooltipPosition.y, bottom: tooltipPosition.bottom }}
+                // Giu nguyen vung boi den khi bam vao khung
+                onMouseDown={(e) => e.preventDefault()}
+              >
+                <div className="wd-head">
+                  <div className="wd-title">
+                    <span className="wd-dir">{isEnglishSelection ? 'Anh → Việt' : 'Việt → Anh'}</span>
+                    <span className="wd-word">{selectedText}</span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                    <Button
-                      type="link"
-                      icon={<SoundOutlined />}
-                      onClick={() => speakText(selectedText)}
-                      style={{ color: '#7dd3fc', padding: 0, height: 'auto' }}
-                    >
-                      Đọc từ đã chọn
-                    </Button>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span style={{ fontSize: 12, opacity: 0.8 }}>Tự động đọc</span>
-                      <Switch
-                        size="small"
-                        checked={autoRead}
-                        onChange={setAutoRead}
-                      />
-                    </div>
-                  </div>
+                  <Button
+                    shape="circle"
+                    className="wd-speak"
+                    title="Đọc từ đã chọn"
+                    aria-label="Đọc từ đã chọn"
+                    icon={<SoundOutlined />}
+                    onClick={() => speakText(selectedText)}
+                  />
                 </div>
+
                 {meaningEnKeywords.length > 0 && meaningViKeywords.length > 0 && (
-                  <>
-                    {/^[a-zA-Z ]+$/.test(window.getSelection()?.toString().trim() || '') ? (
-                      <>
-                        <div style={{ fontSize: 11, opacity: 0.65, marginBottom: 4, letterSpacing: 1 }}>
-                          EN → VI
-                        </div>
-                        {meaningEnKeywords.map((word, i) => (
-                          <div key={i}>
-                            <strong style={{ color: '#7dd3fc' }}>{word}</strong>
-                            <span style={{ opacity: 0.8 }}> : </span>
-                            {meaningViKeywords[i]}
-                          </div>
-                        ))}
-                      </>
-                    ) : (
-                      <>
-                        <div style={{ fontSize: 11, opacity: 0.65, marginBottom: 4, letterSpacing: 1 }}>
-                          VI → EN
-                        </div>
-                        {meaningViKeywords.map((word, i) => (
-                          <div key={i}>
-                            <strong style={{ color: '#7dd3fc' }}>{word}</strong>
-                            <span style={{ opacity: 0.8 }}> : </span>
-                            {meaningEnKeywords[i]}
-                          </div>
-                        ))}
-                      </>
-                    )}
-                  </>
+                  <ul className="wd-list">
+                    {meaningEnKeywords.map((en, i) => (
+                      <li key={i}>
+                        <span className={isEnglishSelection ? 'wd-en' : 'wd-vi'}>{isEnglishSelection ? en : meaningViKeywords[i]}</span>
+                        <span className={isEnglishSelection ? 'wd-vi' : 'wd-en'}>{isEnglishSelection ? meaningViKeywords[i] : en}</span>
+                      </li>
+                    ))}
+                  </ul>
                 )}
+
+                <div className="wd-foot">
+                  <Select
+                    value={selectedVoice || undefined}
+                    onChange={setSelectedVoice}
+                    className="wd-voice"
+                    placeholder="Chọn giọng đọc"
+                    size="small"
+                    popupMatchSelectWidth={300}
+                    getPopupContainer={(triggerNode) => triggerNode.parentElement as HTMLElement}
+                    dropdownStyle={{ zIndex: 10001 }}
+                    options={availableVoices.map(voice => ({
+                      value: voice.name,
+                      label: `${voice.name} (${voice.lang})`
+                    }))}
+                  />
+                  <label className="wd-auto">
+                    Tự động đọc
+                    <Switch size="small" checked={autoRead} onChange={setAutoRead} />
+                  </label>
                 </div>
               </div>,
               document.body
