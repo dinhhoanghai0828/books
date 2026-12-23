@@ -174,7 +174,7 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
                             size="large"
                             icon={<PlusOutlined />}
                             onClick={handleOpenAdd}
-                            style={{ backgroundColor: '#6366f1', borderColor: '#6366f1', color: '#fff' }}
+                            style={{ backgroundColor: '#6f4528', borderColor: '#6f4528', color: '#fff' }}
                             block
                         >
                             Them tu moi
@@ -210,7 +210,7 @@ const WordsSearch = React.memo(({ onSearch, onWordAdded }: WordsSearchProps) => 
                                 type="primary"
                                 loading={addLoading}
                                 onClick={handleAdd}
-                                style={{ backgroundColor: '#6366f1', borderColor: '#6366f1' }}
+                                style={{ backgroundColor: '#6f4528', borderColor: '#6f4528' }}
                             >
                                 Them moi
                             </Button>

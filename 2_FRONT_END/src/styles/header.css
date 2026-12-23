@@ -5,9 +5,9 @@
   gap: 14px;
   height: 67px;
   padding: 0 24px;
-  border-bottom: 1px solid #e8ebf7;
+  border-bottom: 1px solid #e6dfd5;
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 2px 14px rgba(30, 41, 99, 0.07);
+  box-shadow: 0 2px 14px rgba(111, 69, 40, 0.07);
 }
 
 .app-logo {
@@ -19,8 +19,8 @@
   border-radius: 12px;
   font-size: 22px;
   color: #fff !important;
-  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  background: #6f4528;
+  box-shadow: 0 4px 12px rgba(111, 69, 40, 0.3);
 }
 
 .app-header .app-menu.ant-menu {
@@ -41,7 +41,7 @@
   padding: 0 14px;
   border-radius: 999px;
   line-height: 40px;
-  color: #475569;
+  color: #3d3322;
   transition: background 0.18s, color 0.18s;
 }
 
@@ -53,32 +53,32 @@
 
 .app-header .app-menu.ant-menu-horizontal > .ant-menu-item:hover,
 .app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu:hover {
-  color: #4338ca;
-  background: #eef2ff;
+  color: #6f4528;
+  background: #efe9e1;
 }
 
 .app-header .app-menu.ant-menu-horizontal > .ant-menu-item-selected,
 .app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu-selected,
 .app-header .app-menu.ant-menu-horizontal > .ant-menu-item-selected:hover,
 .app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu-selected:hover {
-  color: #fff;
-  background: linear-gradient(135deg, #2563eb, #6d28d9);
+  color: #6f4528;
+  background: #efe9e1;
 }
 
 .app-header .app-menu > .ant-menu-item-selected a,
 .app-header .app-menu > .ant-menu-item-selected a:hover,
 .app-header .app-menu > .ant-menu-submenu-selected > .ant-menu-submenu-title,
 .app-header .app-menu > .ant-menu-submenu-selected > .ant-menu-submenu-title:hover {
-  color: #fff;
+  color: #6f4528;
 }
 
 .app-header .app-logout {
   flex: none;
   height: 38px;
   border-radius: 999px;
-  border-color: #e2e8f0;
+  border-color: #e6dfd5;
   font-weight: 600;
-  color: #475569;
+  color: #3d3322;
 }
 
 .app-header .app-logout:hover {
@@ -91,9 +91,9 @@
 .header-popup.ant-menu-submenu-popup > .ant-menu {
   min-width: 250px;
   padding: 8px;
-  border: 1px solid #e3e7fb;
+  border: 1px solid #e6dfd5;
   border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(30, 41, 99, 0.18);
+  box-shadow: 0 18px 40px rgba(111, 69, 40, 0.18);
 }
 
 .header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item,
@@ -107,7 +107,7 @@
   line-height: 42px;
   font-size: 15px;
   font-weight: 500;
-  color: #334155;
+  color: #3d3322;
   transition: background 0.16s, color 0.16s, padding 0.16s;
 }
 
@@ -116,8 +116,8 @@
 .header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-submenu:hover > .ant-menu-submenu-title {
   padding-left: 20px;
   font-weight: 600;
-  color: #4338ca !important;
-  background: #eef2ff !important;
+  color: #6f4528 !important;
+  background: #efe9e1 !important;
 }
 
 .header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item:hover::after {
@@ -129,13 +129,13 @@
 .header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item-selected,
 .header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item-selected:hover {
   font-weight: 600;
-  color: #fff !important;
-  background: linear-gradient(135deg, #2563eb, #6d28d9) !important;
+  color: #6f4528 !important;
+  background: #efe9e1 !important;
 }
 
 .header-popup .ant-menu-item-selected a,
 .header-popup .ant-menu-item-selected a:hover {
-  color: #fff;
+  color: #6f4528;
 }
 
 @media (max-width: 767px) {

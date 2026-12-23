@@ -557,7 +557,7 @@ const MatchSentencesPage = () => {
         const viY = viRect.top + viRect.height / 2 - containerRect.top - headerOffset;
 
         const isCorrect = checkedResults[pair.enId];
-        const color = isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#1890ff';
+        const color = isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#6f4528';
 
         const midX = (enX + viX) / 2;
         const path = `M ${enX} ${enY} C ${midX} ${enY}, ${midX} ${viY}, ${viX} ${viY}`;
@@ -634,7 +634,7 @@ const MatchSentencesPage = () => {
 
               {/* Cột tiếng Anh */}
               <div style={{ flex: 1, overflow: 'visible' }}>
-                <Text strong style={{ fontSize: 18, marginBottom: 20, display: 'block', color: '#1890ff' }}>
+                <Text strong style={{ fontSize: 18, marginBottom: 20, display: 'block', color: '#6f4528' }}>
                   <span style={{ marginRight: 8 }}>🇬🇧</span>Tiếng Anh
                 </Text>
                 {shuffledEn.map((item) => {
@@ -660,7 +660,7 @@ const MatchSentencesPage = () => {
                             }`,
                             borderRadius: 12,
                             cursor: isChecked || isMatched ? 'default' : 'pointer',
-                            backgroundColor: isSelected ? '#fff7e6' :
+                            backgroundColor: isSelected ? '#f5f1ec' :
                                 isUnselected ? '#fff2f0' :
                                     isMatched ? (isCorrect === true ? '#f6ffed' : isCorrect === false ? '#fff2f0' : '#fafafa') : '#fff',
                             boxShadow: isSelected ? '0 4px 12px rgba(250, 140, 22, 0.3)' :
@@ -677,7 +677,7 @@ const MatchSentencesPage = () => {
                             {item.audio && (
                                 <Button
                                     type="link"
-                                    icon={playingAudioId === item.id ? <PauseOutlined style={{ color: '#1677ff' }} /> : <PlayCircleOutlined />}
+                                    icon={playingAudioId === item.id ? <PauseOutlined style={{ color: '#6f4528' }} /> : <PlayCircleOutlined />}
                                     onClick={(e) => {
                                       e.stopPropagation();
                                       handlePlayAudio(item.audio, item.startTime || '0', item.endTime || '0', item.id);
@@ -690,7 +690,7 @@ const MatchSentencesPage = () => {
                             )}
                             {isMatched && match && (
                                 <div style={{
-                                  backgroundColor: isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#1890ff',
+                                  backgroundColor: isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#6f4528',
                                   color: '#fff',
                                   borderRadius: '50%',
                                   width: 28,
@@ -762,7 +762,7 @@ const MatchSentencesPage = () => {
                             }`,
                             borderRadius: 12,
                             cursor: isChecked || isMatched ? 'default' : 'pointer',
-                            backgroundColor: isSelected ? '#fff7e6' :
+                            backgroundColor: isSelected ? '#f5f1ec' :
                                 isUnselected ? '#fff2f0' :
                                     isMatched ? (isCorrect === true ? '#f6ffed' : isCorrect === false ? '#fff2f0' : '#fafafa') : '#fff',
                             boxShadow: isSelected ? '0 4px 12px rgba(250, 140, 22, 0.3)' :
@@ -780,7 +780,7 @@ const MatchSentencesPage = () => {
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                             {isMatched && match && (
                                 <div style={{
-                                  backgroundColor: isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#1890ff',
+                                  backgroundColor: isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#6f4528',
                                   color: '#fff',
                                   borderRadius: '50%',
                                   width: 28,

@@ -282,7 +282,7 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
         <Button
           icon={<PlusOutlined />}
           onClick={onInsertWord}
-          style={{ color: '#4f46e5', borderColor: '#c7d2fe', background: '#eef2ff' }}
+          style={{ color: '#6f4528', borderColor: '#d9ccbb', background: '#efe9e1' }}
         >
           Thêm từ mới
         </Button>

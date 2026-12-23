@@ -405,7 +405,7 @@ const VolumeContentComponent = ({ volumes, loading, onVolumeUpdate }: VolumeCont
             icon={<DownloadOutlined />}
             onClick={handleVolumesExport}
             loading={exportLoading}
-            style={{ color: '#4f46e5', borderColor: '#c7d2fe', background: '#eef2ff' }}
+            style={{ color: '#6f4528', borderColor: '#d9ccbb', background: '#efe9e1' }}
           >
             Cập nhật Volume
           </Button>
@@ -635,7 +635,7 @@ const VolumeContentComponent = ({ volumes, loading, onVolumeUpdate }: VolumeCont
                   <span style={{
                     fontWeight: volume.isRead === 1 ? 'bold' : '500',
                     fontSize: '14px',
-                    color: volume.isRead === 1 ? '#1890ff' : '#000'
+                    color: volume.isRead === 1 ? '#6f4528' : '#000'
                   }}>
                     Tập {volume.number}: {volume.eng}
                   </span>

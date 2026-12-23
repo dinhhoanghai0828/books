@@ -347,7 +347,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
                     margin: 0,
                     padding: '16px 18px',
                     alignItems: 'center',
-                    background: selectedSlug === volume.slug ? '#fff7e6' : '#fff',
+                    background: selectedSlug === volume.slug ? '#f5f1ec' : '#fff',
                     border: `2px solid ${selectedSlug === volume.slug ? '#fa8c16' : '#f0f0f0'}`,
                     borderRadius: 12,
                     boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
@@ -398,7 +398,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
             if (onlyIssues && result.issues.length === 0 && !isChanged(row, review.original[i])) return null;
             const suggested = suggestion(row, result);
             const active = playing === row.id;
-            const accent = active ? '#1677ff' : result.issues.length ? '#faad14' : '#52c41a';
+            const accent = active ? '#6f4528' : result.issues.length ? '#faad14' : '#52c41a';
             return (
               <div
                 key={row.id}

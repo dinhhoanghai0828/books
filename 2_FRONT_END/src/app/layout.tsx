@@ -1,5 +1,6 @@
 'use client';
 import Header from '@/components/common/Header/Header';
+import { ConfigProvider } from 'antd';
 import { usePathname } from 'next/navigation';
 import './globals.css';
 
@@ -7,6 +8,9 @@ import './globals.css';
 // ROOT LAYOUT
 // Layout chinh cua ung dung, quan ly header va cac trang con
 // ============================================================
+
+// Mau chu dao cua cac thanh phan antd (nut, o nhap, phan trang, cong tac...)
+const THEME = { token: { colorPrimary: '#6f4528', colorInfo: '#6f4528', colorLink: '#6f4528' } };
 
 export default function RootLayout({
   children,
@@ -19,8 +23,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        {showHeader && <Header />}
-        {children}
+        <ConfigProvider theme={THEME}>
+          {showHeader && <Header />}
+          {children}
+        </ConfigProvider>
       </body>
     </html>
   );

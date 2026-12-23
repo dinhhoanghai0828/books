@@ -340,9 +340,9 @@ const AudioLayout: React.FC<AudioLayoutProps> = ({
           <div className="h5-clone-container">
             <div className="h5-play-btn" onClick={togglePlayPause}>
               {isPlaying ? (
-                <PauseCircleFilled style={{ fontSize: 40, color: '#2563eb' }} />
+                <PauseCircleFilled style={{ fontSize: 40, color: '#6f4528' }} />
               ) : (
-                <PlayCircleFilled style={{ fontSize: 40, color: '#2563eb' }} />
+                <PlayCircleFilled style={{ fontSize: 40, color: '#6f4528' }} />
               )}
             </div>
 

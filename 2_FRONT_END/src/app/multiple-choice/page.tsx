@@ -608,7 +608,7 @@ const MultipleChoicePage = () => {
                 }}>
                     {/* Giọng đọc */}
                     <div style={{display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 200}}>
-                        <SoundOutlined style={{color: '#1890ff', fontSize: 16}}/>
+                        <SoundOutlined style={{color: '#6f4528', fontSize: 16}}/>
                         <span style={{fontSize: 14, color: '#555', whiteSpace: 'nowrap'}}>Giọng đọc:</span>
                         <Select
                             value={selectedVoice}
@@ -722,7 +722,7 @@ const MultipleChoicePage = () => {
                                 {/* ── CÂU HỎI ── */}
                                 <div style={{marginBottom: 20}}>
                                     <div style={{display: 'flex', alignItems: 'flex-start', marginBottom: 4}}>
-                                        <Text strong style={{marginRight: 12, minWidth: '50px', fontSize: '20px', color: '#1890ff'}}>
+                                        <Text strong style={{marginRight: 12, minWidth: '50px', fontSize: '20px', color: '#6f4528'}}>
                                             Câu {index + 1}:
                                         </Text>
                                         <div style={{flex: 1}}>
@@ -736,7 +736,7 @@ const MultipleChoicePage = () => {
                                                 type="text"
                                                 icon={currentPlayingId === `q-${question.questionCode}` ? <PauseOutlined/> : <PlayCircleOutlined/>}
                                                 onClick={() => speakFull(question.questionText, `q-${question.questionCode}`)}
-                                                style={{marginLeft: 8, color: '#1890ff'}}
+                                                style={{marginLeft: 8, color: '#6f4528'}}
                                             />
 
                                             {/* Nút xem nghĩa tiếng Việt câu hỏi */}
@@ -813,7 +813,7 @@ const MultipleChoicePage = () => {
                                                     }}
                                                     onMouseEnter={(e) => {
                                                         if (!isChecked) {
-                                                            e.currentTarget.style.borderColor = '#1890ff';
+                                                            e.currentTarget.style.borderColor = '#6f4528';
                                                             e.currentTarget.style.backgroundColor = '#f0f7ff';
                                                         }
                                                     }}
@@ -831,7 +831,7 @@ const MultipleChoicePage = () => {
                                                     <div style={{display: 'flex', alignItems: 'center', gap: 6}}>
                                                         {/* Radio chỉ chứa mã đáp án */}
                                                         <Radio value={code} style={{marginRight: 0}}>
-                                                            <span style={{fontWeight: 'bold', color: '#1890ff', fontSize: '20px', whiteSpace: 'nowrap'}}>
+                                                            <span style={{fontWeight: 'bold', color: '#6f4528', fontSize: '20px', whiteSpace: 'nowrap'}}>
                                                                 {code}.
                                                             </span>
                                                         </Radio>

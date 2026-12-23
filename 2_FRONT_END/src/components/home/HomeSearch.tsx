@@ -270,7 +270,7 @@ const HomeSearch = React.memo(({
                 type="primary"
                 loading={addLoading}
                 onClick={handleAdd}
-                style={{ backgroundColor: '#6366f1', borderColor: '#6366f1' }}
+                style={{ backgroundColor: '#6f4528', borderColor: '#6f4528' }}
               >
                 Them moi
               </Button>
