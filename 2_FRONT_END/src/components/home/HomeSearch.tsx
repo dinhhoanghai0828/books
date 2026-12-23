@@ -1,15 +1,12 @@
 'use client';
 import { getSuggestions, runContentsExport, insertWord } from '@/utils/apiService';
 import { Word } from '@/interfaces/word';
-import { App, AutoComplete, Button, Col, Form, Input, Layout, Modal, notification, Row, Select, Space, Typography } from 'antd';
-import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import { App, AutoComplete, Button, Form, Input, Modal, notification, Select, Space } from 'antd';
+import { MinusCircleOutlined, PlusOutlined, SearchOutlined, SyncOutlined } from '@ant-design/icons';
 import debounce from 'lodash.debounce';
 import throttle from 'lodash.throttle';
 import { useCallback, useEffect, useState } from 'react';
 import React from 'react';
-
-const { Content } = Layout;
-const { Title } = Typography;
 
 // ============================================================
 // HOME SEARCH COMPONENT
@@ -41,12 +38,14 @@ interface HomeSearchProps {
   onSearch: (searchEn: string, searchVi: string, reviewStatus?: string) => void;
   onSelectChange: (value: string) => void;
   onWordAdded?: () => void;
+  total?: number;
 }
 
 const HomeSearch = React.memo(({
   onSearch,
   onSelectChange,
   onWordAdded,
+  total = 0,
 }: HomeSearchProps) => {
   const { message } = App.useApp();
   const [searchValueEn, setSearchValueEn] = useState('');
@@ -192,102 +191,71 @@ const HomeSearch = React.memo(({
   };
 
   return (
-    <Content className="searchClass">
+    <section className="hm-search">
       {notifContextHolder}
-      <Title level={4}>Tim kiem cau noi</Title>
-      <Row gutter={[16, 16]} justify="start" className="rowClass">
+      <header className="hm-hero">
+        <h1>Tìm kiếm câu nói</h1>
+        <p>{total.toLocaleString('vi-VN')} câu · Bôi đen một từ để tra nghĩa</p>
+      </header>
 
-        {/* O AutoComplete tim kiem tieng Anh */}
-        <Col span={8} xs={24} sm={8} md={8} lg={7}>
-          <AutoComplete
-            value={searchValueEn}
-            onChange={handleChangeEn}
-            onSelect={(value) => setSearchValueEn(value)}
-            onClear={() => setSearchValueEn('')}
-            options={suggestionsEn.map((item) => ({ value: item }))}
-            style={{ width: '100%' }}
-          >
-            <Input
-              placeholder="Nhap cau tieng Anh"
-              allowClear
-              onKeyDown={handleKeyDown}
-            />
-          </AutoComplete>
-        </Col>
-
-        {/* O AutoComplete tim kiem tieng Viet */}
-        <Col span={8} xs={24} sm={8} md={8} lg={7}>
-          <AutoComplete
-            value={searchValueVi}
-            onChange={handleChangeVi}
-            onSelect={(value) => setSearchValueVi(value)}
-            onClear={() => setSearchValueVi('')}
-            options={suggestionsVi.map((item) => ({ value: item }))}
-            style={{ width: '100%' }}
-          >
-            <Input
-              placeholder="Nhap cau tieng Viet"
-              allowClear
-              onKeyDown={handleKeyDown}
-            />
-          </AutoComplete>
-        </Col>
-
-        {/* Chon trang thai review */}
-        <Col span={4} xs={12} sm={4} md={4} lg={3}>
-          <Select
-            value={reviewStatus}
-            onChange={setReviewStatus}
-            size="large"
-            style={{ width: '100%' }}
-            options={REVIEW_STATUS_OPTIONS}
+      <div className="hm-panel">
+        {/* Hai o tim kiem tieng Anh / tieng Viet + nut tim */}
+        <div className="hm-query">
+        <AutoComplete
+          className="hm-field"
+          value={searchValueEn}
+          onChange={handleChangeEn}
+          onSelect={(value) => setSearchValueEn(value)}
+          onClear={() => setSearchValueEn('')}
+          options={suggestionsEn.map((item) => ({ value: item }))}
+        >
+          <Input
+            prefix={<span className="hm-lang">EN</span>}
+            placeholder="Nhập câu tiếng Anh"
+            allowClear
+            onKeyDown={handleKeyDown}
           />
-        </Col>
-
-        {/* Nut tim kiem */}
-        <Col span={4} xs={12} sm={4} md={4} lg={2}>
-          <Button type="primary" size="large" onClick={handleSearch} block>
-            Tim
-          </Button>
-        </Col>
-
-        {/* Chon toc do phat */}
-        <Col span={4} xs={12} sm={4} md={4} lg={4}>
-          <Select
-            value={selectedSpeed}
-            onChange={handleSpeedChange}
-            size="large"
-            style={{ width: '100%' }}
-            options={SPEED_OPTIONS}
+        </AutoComplete>
+        <AutoComplete
+          className="hm-field"
+          value={searchValueVi}
+          onChange={handleChangeVi}
+          onSelect={(value) => setSearchValueVi(value)}
+          onClear={() => setSearchValueVi('')}
+          options={suggestionsVi.map((item) => ({ value: item }))}
+        >
+          <Input
+            prefix={<span className="hm-lang">VI</span>}
+            placeholder="Nhập câu tiếng Việt"
+            allowClear
+            onKeyDown={handleKeyDown}
           />
-        </Col>
-
-        {/* Nut them tu moi */}
-        <Col span={4} xs={12} sm={4} md={4} lg={3}>
-          <Button
-            size="large"
-            icon={<PlusOutlined />}
-            onClick={handleOpenAdd}
-            style={{ backgroundColor: '#6366f1', borderColor: '#6366f1', color: '#fff' }}
-            block
-          >
-            Them tu moi
+        </AutoComplete>
+          <Button type="primary" size="large" icon={<SearchOutlined />} onClick={handleSearch} className="hm-submit">
+            Tìm
           </Button>
-        </Col>
+        </div>
 
-        {/* Nut tong hop: goi word-general + contents-export */}
-        <Col span={4} xs={12} sm={4} md={4} lg={3}>
-          <Button
-            size="large"
-            onClick={handleTonghop}
-            loading={loadingTonghop}
-            style={{ backgroundColor: '#fa8c16', borderColor: '#fa8c16', color: '#fff' }}
-            block
-          >
-            Tổng hợp Câu
-          </Button>
-        </Col>
-      </Row>
+        {/* Bo loc va tac vu */}
+        <div className="hm-controls">
+          <label className="hm-control">
+            <span>Trạng thái</span>
+            <Select value={reviewStatus} onChange={setReviewStatus} options={REVIEW_STATUS_OPTIONS} />
+          </label>
+          <label className="hm-control">
+            <span>Tốc độ</span>
+            <Select value={selectedSpeed} onChange={handleSpeedChange} options={SPEED_OPTIONS} />
+          </label>
+          <div className="hm-actions">
+            <Button icon={<PlusOutlined />} onClick={handleOpenAdd}>
+              Thêm từ mới
+            </Button>
+            <Button icon={<SyncOutlined />} onClick={handleTonghop} loading={loadingTonghop}>
+              Tổng hợp câu
+            </Button>
+          </div>
+        </div>
+      </div>
 
       {/* Modal them tu moi */}
       <Modal
@@ -360,7 +328,7 @@ const HomeSearch = React.memo(({
           </Form.List>
         </Form>
       </Modal>
-    </Content>
+    </section>
   );
 });
 

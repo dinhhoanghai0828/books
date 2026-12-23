@@ -11,7 +11,8 @@ import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
 import { useEffect, useState } from 'react';
 import '../styles/global.css';
-import '../styles/home-page.css';
+import '../styles/home.css';
+import { lessonFont } from '@/utils/fonts';
 
 // ============================================================
 // HOME PAGE
@@ -130,14 +131,13 @@ const HomePage = () => {
   return (
     <App>
       <Layout style={{ minHeight: '100vh' }}>
-        <Content className="contentClass">
-          <div style={{ marginBottom: 24 }}>
-            <HomeSearch
-              onSearch={handleSearch}
-              onSelectChange={handleSelectChange}
-              onWordAdded={handleWordAdded}
-            />
-          </div>
+        <Content className={`hm-page ${lessonFont.className}`}>
+          <HomeSearch
+            onSearch={handleSearch}
+            onSelectChange={handleSelectChange}
+            onWordAdded={handleWordAdded}
+            total={totalItems}
+          />
           <HomeContent
             contents={contents}
             playbackSpeed={selectedSpeed}

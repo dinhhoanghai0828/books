@@ -5,15 +5,13 @@ import {
   CheckOutlined,
   EditOutlined,
   PauseOutlined,
-  PlayCircleOutlined,
+  CaretRightOutlined,
   RetweetOutlined,
-  RollbackOutlined,
   VideoCameraOutlined,
   SoundOutlined,
 } from '@ant-design/icons';
 import {
   Button,
-  Col,
   Empty,
   Form,
   Input,
@@ -21,11 +19,9 @@ import {
   message,
   Modal,
   notification,
-  Row,
   Select,
   Space,
   Switch,
-  Typography,
 } from 'antd';
 import debounce from 'lodash.debounce';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -33,7 +29,6 @@ import { createPortal } from 'react-dom';
 import React from 'react';
 
 const { Content } = Layout;
-const { Text } = Typography;
 
 // ============================================================
 // HOME CONTENT COMPONENT
@@ -601,70 +596,72 @@ const HomeContent = React.memo(({
   // ============================================================
 
   return (
-    <Content className="contentClass">
+    <Content className="hm-results">
       {notifContextHolder}
 
       {filteredData && filteredData.length > 0 ? (
-        <Row gutter={[16, 16]}>
-          {filteredData.map((item) => (
-            <Col span={8} xs={24} sm={24} md={12} lg={12} key={item.id} className="colClass">
-              <div className="frameClass">
+        <div className="hm-grid">
+          {filteredData.map((item) => {
+            const playing = !!playStatesRef.current[item.id];
+            const looping = !!loopStatesRef.current[item.id];
+            return (
+              <article key={item.id} className={`hm-card${playing ? ' is-playing' : ''}`}>
+                <div className="hm-card-main">
+                  {/* Nut Play / Pause */}
+                  <Button
+                    shape="circle"
+                    className="hm-play"
+                    aria-label={playing ? 'Tạm dừng' : 'Phát'}
+                    icon={playing ? <PauseOutlined /> : <CaretRightOutlined />}
+                    onClick={() => toggleAudio(item.id, item.audio, item.startTime, item.endTime)}
+                  />
+                  <div className="hm-text">
+                    <div className="hm-eng">
+                      {highlightText(
+                        item.eng,
+                        highlightedEnKeywords.length > 0 ? highlightedEnKeywords : searchValueEn
+                      )}
+                    </div>
+                    <div className="hm-vi">
+                      {highlightText(
+                        item.vi,
+                        highlightedViKeywords.length > 0 ? highlightedViKeywords : searchValueVi
+                      )}
+                    </div>
+                  </div>
+                </div>
 
-                {/* Dong tieng Anh + nut play + nut loop + nut chinh sua */}
-                <div className="audioClass">
-                  <Text strong className="engClass">
-                    {highlightText(
-                      item.eng,
-                      highlightedEnKeywords.length > 0 ? highlightedEnKeywords : searchValueEn
-                    )}
-                  </Text>
-                  <Space>
-                    {item.isReviewCompleted === 1 && (
-                      <Text style={{ color: 'green', fontSize: 14, fontWeight: 'bold' }}>Đã duyệt</Text>
-                    )}
-                    {/* Nut Play / Pause */}
-                    <Button
-                      type="link"
-                      icon={playStatesRef.current[item.id] ? <PauseOutlined /> : <PlayCircleOutlined />}
-                      onClick={() => toggleAudio(item.id, item.audio, item.startTime, item.endTime)}
-                    />
+                <div className="hm-footer">
+                  <span className="hm-book">{item.bookEngName}</span>
+                  {item.isReviewCompleted === 1 && (
+                    <span className="hm-approved"><CheckOutlined /> Đã duyệt</span>
+                  )}
+                  <div className="hm-tools">
                     {/* Nut bat/tat lap lai, chi hoat dong khi item dang phat */}
                     <Button
-                      type="link"
-                      icon={loopStatesRef.current[item.id] ? <RetweetOutlined /> : <RollbackOutlined />}
-                      disabled={!playStatesRef.current[item.id]}
+                      type="text"
+                      title="Lặp lại"
+                      className={looping ? 'is-on' : undefined}
+                      icon={<RetweetOutlined />}
+                      disabled={!playing}
                       onClick={() => onToggleLoop(item.id)}
                     />
                     {/* Nut xem video (chi hien khi item co video) */}
                     {item.video && (
                       <Button
-                        type="link"
+                        type="text"
+                        title="Xem video"
                         icon={<VideoCameraOutlined />}
                         onClick={() => handleOpenVideo(item.video!, item.startTime, item.endTime)}
                       />
                     )}
                     {/* Nut mo modal chinh sua */}
-                    <Button
-                      type="link"
-                      icon={<EditOutlined />}
-                      onClick={() => handleOpenEdit(item)}
-                    />
-                  </Space>
+                    <Button type="text" title="Chỉnh sửa" icon={<EditOutlined />} onClick={() => handleOpenEdit(item)} />
+                  </div>
                 </div>
-
-                {/* Dong tieng Viet */}
-                <Text className="viClass paddingBottom">
-                  {highlightText(
-                    item.vi,
-                    highlightedViKeywords.length > 0 ? highlightedViKeywords : searchValueVi
-                  )}
-                </Text>
-
-                {/* Ten sach */}
-                <div className="bookEngName">{item.bookEngName}</div>
-              </div>
-            </Col>
-          ))}
+              </article>
+            );
+          })}
 
           {/* Tooltip tra nghia tu — render qua portal len document.body
               tranh bi cat boi overflow cua parent, dung fixed positioning */}
@@ -743,9 +740,9 @@ const HomeContent = React.memo(({
               document.body
             )
           }
-        </Row>
+        </div>
       ) : (
-        <Empty description="Khong co du lieu" className="emptyClass" />
+        <Empty description="Không có dữ liệu" className="hm-empty" />
       )}
 
       {/* Modal xem video */}
