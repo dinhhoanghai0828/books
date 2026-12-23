@@ -1,4 +1,5 @@
 'use client';
+import WordPopup, { getPopupPosition, isWordPopupFocused, PopupPosition } from '@/components/common/WordPopup/WordPopup';
 import {QuestionType, QuizResultType} from '@/interfaces/question';
 import {getMeaningWords, getQuestionsWithAnswersByVolumeSlug, submitQuiz} from '@/utils/apiService';
 import {
@@ -12,11 +13,10 @@ import {
     ReloadOutlined,
     SoundOutlined,
 } from '@ant-design/icons';
-import {Button, Modal, Radio, Select, Spin, Switch, Tooltip, Typography, message} from 'antd';
+import {Button, Modal, Radio, Select, Spin, Tooltip, Typography, message} from 'antd';
 import debounce from 'lodash.debounce';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {createPortal} from 'react-dom';
 import {
     AlignmentType,
     Document,
@@ -40,28 +40,6 @@ const {Text} = Typography;
 // TOOLTIP STYLE — giống ContentComponent
 // ============================================================
 
-const TOOLTIP_STYLE: React.CSSProperties = {
-    position: 'fixed',
-    backgroundColor: '#1d1d2e',
-    color: 'white',
-    padding: '10px 14px',
-    borderRadius: 10,
-    boxShadow: '0 4px 16px rgba(0,0,0,0.22)',
-    zIndex: 10000,
-    maxWidth: 360,
-    wordWrap: 'break-word',
-    fontSize: 14,
-    lineHeight: '1.85',
-    pointerEvents: 'auto',
-    borderLeft: '4px solid #108ee9',
-};
-
-const TOOLTIP_BODY_STYLE: React.CSSProperties = {
-    maxHeight: '60vh',
-    overflowY: 'auto',
-    overflowX: 'hidden',
-    pointerEvents: 'auto',
-};
 
 // ============================================================
 // UTILITY
@@ -137,7 +115,7 @@ const MultipleChoicePage = () => {
     // Tooltip / meaning (bôi chọn từ) — giống ContentComponent
     const [meaningEnKeywords, setMeaningEnKeywords] = useState<string[]>([]);
     const [meaningViKeywords, setMeaningViKeywords] = useState<string[]>([]);
-    const [tooltipPosition, setTooltipPosition] = useState({x: 0, y: 0});
+    const [tooltipPosition, setTooltipPosition] = useState<PopupPosition>({ x: 0, y: 0 });
     const [selectedText, setSelectedText] = useState('');
     const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
     const [selectedVoice, setSelectedVoice] = useState('');
@@ -254,6 +232,7 @@ const MultipleChoicePage = () => {
         () =>
             debounce(async () => {
                 try {
+                    if (isWordPopupFocused()) return;
                     const selection = window.getSelection();
                     const searchValue = selection?.toString().trim();
                     if (!searchValue) {
@@ -263,6 +242,7 @@ const MultipleChoicePage = () => {
                         return;
                     }
                     setSelectedText(searchValue);
+                    if (selection?.rangeCount) setTooltipPosition(getPopupPosition(selection));
                     const alreadyShown =
                         searchValue === meaningEnRef.current.join(' ') ||
                         searchValue === meaningViRef.current.join(' ');
@@ -277,13 +257,6 @@ const MultipleChoicePage = () => {
                     } else {
                         setMeaningEnKeywords([]);
                         setMeaningViKeywords([]);
-                    }
-                    if (selection?.rangeCount) {
-                        const rect = selection.getRangeAt(0).getBoundingClientRect();
-                        setTooltipPosition({
-                            x: Math.min(rect.left, window.innerWidth - 380),
-                            y: rect.bottom + 8,
-                        });
                     }
                     if (autoRead) speakText(searchValue);
                 } catch (e) {
@@ -304,7 +277,7 @@ const MultipleChoicePage = () => {
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
-            const tooltip = document.querySelector('[style*="position: fixed"][style*="z-index: 10000"]');
+            const tooltip = document.querySelector('.wd-pop');
             const dropdowns = document.querySelectorAll('.ant-select-dropdown');
             const isInDropdown = Array.from(dropdowns).some(d => d.contains(target));
             if (tooltip?.contains(target) || isInDropdown) return;
@@ -315,6 +288,7 @@ const MultipleChoicePage = () => {
             }
         };
         const handleSelectionChange = () => {
+            if (isWordPopupFocused()) return;
             const dropdowns = document.querySelectorAll('.ant-select-dropdown');
             const isDropdownOpen = Array.from(dropdowns).some(d => {
                 const el = d as HTMLElement;
@@ -335,72 +309,20 @@ const MultipleChoicePage = () => {
         };
     }, []);
 
-    const renderTooltip = useCallback((): React.ReactNode => {
-        if (!selectedText) return null;
-        const sel = window.getSelection()?.toString().trim() || '';
-        const isEng = /^[a-zA-Z ]+$/.test(sel);
-        return createPortal(
-            <div style={{...TOOLTIP_STYLE, left: tooltipPosition.x, top: tooltipPosition.y}}>
-                <div style={TOOLTIP_BODY_STYLE}>
-                    <div style={{marginBottom: 12, paddingBottom: 8, borderBottom: '1px solid rgba(255,255,255,0.2)'}}>
-                        <div style={{marginBottom: 8}}>
-                            <Select
-                                value={selectedVoice}
-                                onChange={setSelectedVoice}
-                                style={{width: '100%'}}
-                                placeholder="Chọn giọng đọc"
-                                size="small"
-                                getPopupContainer={(t) => t.parentElement as HTMLElement}
-                                dropdownStyle={{zIndex: 10001}}
-                                options={availableVoices.map(v => ({value: v.name, label: `${v.name} (${v.lang})`}))}
-                            />
-                        </div>
-                        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8}}>
-                            <Button
-                                type="link" icon={<SoundOutlined/>}
-                                onClick={() => speakText(selectedText)}
-                                style={{color: '#7dd3fc', padding: 0, height: 'auto'}}
-                            >
-                                Đọc từ đã chọn
-                            </Button>
-                            <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
-                                <span style={{fontSize: 12, opacity: 0.8}}>Tự động đọc</span>
-                                <Switch size="small" checked={autoRead} onChange={setAutoRead}/>
-                            </div>
-                        </div>
-                    </div>
-                    {meaningEnKeywords.length > 0 && meaningViKeywords.length > 0 && (
-                        <>
-                            {isEng ? (
-                                <>
-                                    <div style={{fontSize: 11, opacity: 0.65, marginBottom: 4, letterSpacing: 1}}>EN → VI</div>
-                                    {meaningEnKeywords.map((word, i) => (
-                                        <div key={i}>
-                                            <strong style={{color: '#7dd3fc'}}>{word}</strong>
-                                            <span style={{opacity: 0.8}}> : </span>
-                                            {meaningViKeywords[i]}
-                                        </div>
-                                    ))}
-                                </>
-                            ) : (
-                                <>
-                                    <div style={{fontSize: 11, opacity: 0.65, marginBottom: 4, letterSpacing: 1}}>VI → EN</div>
-                                    {meaningViKeywords.map((word, i) => (
-                                        <div key={i}>
-                                            <strong style={{color: '#7dd3fc'}}>{word}</strong>
-                                            <span style={{opacity: 0.8}}> : </span>
-                                            {meaningEnKeywords[i]}
-                                        </div>
-                                    ))}
-                                </>
-                            )}
-                        </>
-                    )}
-                </div>
-            </div>,
-            document.body
-        );
-    }, [selectedText, selectedVoice, availableVoices, autoRead, meaningEnKeywords, meaningViKeywords, tooltipPosition, speakText]);
+    const renderTooltip = useCallback((): React.ReactNode => (
+      <WordPopup
+        text={selectedText}
+        position={tooltipPosition}
+        enWords={meaningEnKeywords}
+        viWords={meaningViKeywords}
+        voices={availableVoices}
+        voice={selectedVoice}
+        onVoiceChange={setSelectedVoice}
+        autoRead={autoRead}
+        onAutoReadChange={setAutoRead}
+        onSpeak={speakText}
+      />
+    ), [selectedText, selectedVoice, availableVoices, autoRead, meaningEnKeywords, meaningViKeywords, tooltipPosition, speakText]);
 
     // ============================================================
     // SUBMIT QUIZ

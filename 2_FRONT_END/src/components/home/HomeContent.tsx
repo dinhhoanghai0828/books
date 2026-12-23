@@ -1,7 +1,7 @@
+import WordPopup, { getPopupPosition, isWordPopupFocused, PopupPosition } from '@/components/common/WordPopup/WordPopup';
 import { ContentType } from '@/interfaces/content';
 import { getMeaningWords, updateContent } from '@/utils/apiService';
 import { getMediaPath } from '@/utils/mediaPathHelper';
-import { lessonFont } from '@/utils/fonts';
 import {
   CheckOutlined,
   EditOutlined,
@@ -9,7 +9,6 @@ import {
   CaretRightOutlined,
   RetweetOutlined,
   VideoCameraOutlined,
-  SoundOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -22,11 +21,9 @@ import {
   notification,
   Select,
   Space,
-  Switch,
 } from 'antd';
 import debounce from 'lodash.debounce';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import React from 'react';
 
 const { Content } = Layout;
@@ -99,7 +96,7 @@ const HomeContent = React.memo(({
   // Trang thai tooltip tra nghia tu
   const [meaningEnKeywords, setMeaningEnKeywords] = useState<string[]>([]);
   const [meaningViKeywords, setMeaningViKeywords] = useState<string[]>([]);
-  const [tooltipPosition, setTooltipPosition] = useState<{ x: number; y?: number; bottom?: number }>({ x: 0, y: 0 });
+  const [tooltipPosition, setTooltipPosition] = useState<PopupPosition>({ x: 0, y: 0 });
   const [selectedText, setSelectedText] = useState('');
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [selectedVoice, setSelectedVoice] = useState('');
@@ -304,7 +301,7 @@ const HomeContent = React.memo(({
     () =>
       debounce(async () => {
         try {
-          if (document.activeElement?.closest('.wd-pop')) return;
+          if (isWordPopupFocused()) return;
           const selection = window.getSelection();
           const searchValue = selection?.toString().trim();
 
@@ -317,17 +314,7 @@ const HomeContent = React.memo(({
 
           setSelectedText(searchValue);
 
-          // Dat khung ngay duoi tu; neu tu nam o nua duoi man hinh thi dat phia tren
-          if (selection?.rangeCount) {
-            const rect = selection.getRangeAt(0).getBoundingClientRect();
-            const width = Math.min(360, window.innerWidth - 16);
-            const x = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-            setTooltipPosition(
-              rect.bottom > window.innerHeight * 0.55
-                ? { x, bottom: window.innerHeight - rect.top + 8 }
-                : { x, y: rect.bottom + 8 }
-            );
-          }
+          if (selection?.rangeCount) setTooltipPosition(getPopupPosition(selection));
 
           const alreadyShown =
             searchValue === meaningEnRef.current.join(' ') ||
@@ -395,7 +382,7 @@ const HomeContent = React.memo(({
 
     // Also prevent closing when selection is lost but dropdown is still open
     const handleSelectionChange = () => {
-      if (document.activeElement?.closest('.wd-pop')) return;
+      if (isWordPopupFocused()) return;
 
       const dropdowns = document.querySelectorAll('.ant-select-dropdown');
       const isDropdownOpen = Array.from(dropdowns).some(dropdown => {
@@ -578,8 +565,6 @@ const HomeContent = React.memo(({
   // RENDER
   // ============================================================
 
-  const isEnglishSelection = /^[a-zA-Z ]+$/.test(selectedText);
-
   return (
     <Content className="hm-results">
       {notifContextHolder}
@@ -648,66 +633,19 @@ const HomeContent = React.memo(({
             );
           })}
 
-          {/* Khung tra nghia tu — render qua portal len document.body
-              tranh bi cat boi overflow cua parent, dung fixed positioning */}
-          {selectedText &&
-            createPortal(
-              <div
-                className={`wd-pop ${lessonFont.className}`}
-                style={{ left: tooltipPosition.x, top: tooltipPosition.y, bottom: tooltipPosition.bottom }}
-                // Giu nguyen vung boi den khi bam vao khung
-                onMouseDown={(e) => e.preventDefault()}
-              >
-                <div className="wd-head">
-                  <div className="wd-title">
-                    <span className="wd-dir">{isEnglishSelection ? 'Anh → Việt' : 'Việt → Anh'}</span>
-                    <span className="wd-word">{selectedText}</span>
-                  </div>
-                  <Button
-                    shape="circle"
-                    className="wd-speak"
-                    title="Đọc từ đã chọn"
-                    aria-label="Đọc từ đã chọn"
-                    icon={<SoundOutlined />}
-                    onClick={() => speakText(selectedText)}
-                  />
-                </div>
-
-                {meaningEnKeywords.length > 0 && meaningViKeywords.length > 0 && (
-                  <ul className="wd-list">
-                    {meaningEnKeywords.map((en, i) => (
-                      <li key={i}>
-                        <span className={isEnglishSelection ? 'wd-en' : 'wd-vi'}>{isEnglishSelection ? en : meaningViKeywords[i]}</span>
-                        <span className={isEnglishSelection ? 'wd-vi' : 'wd-en'}>{isEnglishSelection ? meaningViKeywords[i] : en}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className="wd-foot">
-                  <Select
-                    value={selectedVoice || undefined}
-                    onChange={setSelectedVoice}
-                    className="wd-voice"
-                    placeholder="Chọn giọng đọc"
-                    size="small"
-                    popupMatchSelectWidth={300}
-                    getPopupContainer={(triggerNode) => triggerNode.parentElement as HTMLElement}
-                    dropdownStyle={{ zIndex: 10001 }}
-                    options={availableVoices.map(voice => ({
-                      value: voice.name,
-                      label: `${voice.name} (${voice.lang})`
-                    }))}
-                  />
-                  <label className="wd-auto">
-                    Tự động đọc
-                    <Switch size="small" checked={autoRead} onChange={setAutoRead} />
-                  </label>
-                </div>
-              </div>,
-              document.body
-            )
-          }
+          {/* Khung tra nghia tu khi boi den */}
+          <WordPopup
+            text={selectedText}
+            position={tooltipPosition}
+            enWords={meaningEnKeywords}
+            viWords={meaningViKeywords}
+            voices={availableVoices}
+            voice={selectedVoice}
+            onVoiceChange={setSelectedVoice}
+            autoRead={autoRead}
+            onAutoReadChange={setAutoRead}
+            onSpeak={speakText}
+          />
         </div>
       ) : (
         <Empty description="Không có dữ liệu" className="hm-empty" />
