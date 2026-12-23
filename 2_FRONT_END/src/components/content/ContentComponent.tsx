@@ -8,6 +8,7 @@ import debounce from 'lodash.debounce';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
+import { Be_Vietnam_Pro } from 'next/font/google';
 import '../../styles/content.css';
 
 import ContentToolbar, { ViewMode } from './ContentToolbar';
@@ -31,6 +32,9 @@ interface ContentComponentProps {
   volume?: Volume;
   onContentUpdate?: () => void;
 }
+
+// Font ve rieng cho tieng Viet, dau ro va de doc
+const lessonFont = Be_Vietnam_Pro({ subsets: ['latin', 'vietnamese'], weight: ['400', '500', '600', '700'] });
 
 const TOOLTIP_STYLE: React.CSSProperties = {
   position: 'fixed',
@@ -893,7 +897,7 @@ const ContentComponent = ({
     <div className="content-container">
       {notifContextHolder}
 
-      <div className={`lesson-shell${viewMode === 'video' ? ' has-video' : ''}`}>
+      <div className={`lesson-shell ${lessonFont.className}${viewMode === 'video' ? ' has-video' : ''}`}>
       {/* Tieu de va thanh nut dung yen khi cuon, chi danh sach cau chay */}
       <div className="lesson-sticky">
       <header className="lesson-hero">

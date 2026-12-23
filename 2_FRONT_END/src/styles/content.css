@@ -127,7 +127,7 @@
 .lesson-index {
   font-size: 12px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .lesson-text {
@@ -136,17 +136,18 @@
 }
 
 .lesson-eng {
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 600;
   line-height: 1.6;
-  color: #0f172a;
+  color: #000;
 }
 
 .lesson-vi {
-  margin-top: 4px;
-  font-size: 17px;
+  margin-top: 6px;
+  font-size: 20px;
+  font-weight: 400;
   line-height: 1.7;
-  color: #526077;
+  color: #1e40af;
 }
 
 .lesson-card.is-active .lesson-eng {
@@ -160,7 +161,7 @@
 }
 
 .lesson-actions .ant-btn {
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .lesson-actions .ant-btn:hover:not(:disabled) {
@@ -174,7 +175,7 @@
 }
 
 .lesson-actions .ant-btn:disabled {
-  color: #d7dde6;
+  color: #c3ccd8;
 }
 
 .highlight-missing {
@@ -305,11 +306,11 @@
   }
 
   .lesson-eng {
-    font-size: 17px;
+    font-size: 20px;
   }
 
   .lesson-vi {
-    font-size: 15px;
+    font-size: 18px;
   }
 
   .lesson-actions {
