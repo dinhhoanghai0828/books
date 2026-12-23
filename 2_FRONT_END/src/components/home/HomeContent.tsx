@@ -1,3 +1,4 @@
+import { highlightText } from '@/utils/highlight';
 import WordPopup, { getPopupPosition, isWordPopupFocused, PopupPosition } from '@/components/common/WordPopup/WordPopup';
 import { ContentType } from '@/interfaces/content';
 import { getMeaningWords, updateContent } from '@/utils/apiService';
@@ -51,22 +52,6 @@ interface HomeContentProps {
 // HELPERS
 // ============================================================
 
-// Highlight cac tu khop voi keywords trong doan van ban
-const highlightText = (
-  text: string,
-  keywords: string[] | string
-): React.ReactNode => {
-  const keywordList = Array.isArray(keywords) ? keywords : [keywords];
-  if (!keywordList.length || (keywordList.length === 1 && !keywordList[0])) {
-    return text;
-  }
-  const regex = new RegExp(`(${keywordList.join('|')})`, 'gi');
-  return text.split(regex).map((part, index) =>
-    regex.test(part)
-      ? <mark key={index} style={{ backgroundColor: 'yellow' }}>{part}</mark>
-      : part
-  );
-};
 
 // ============================================================
 // COMPONENT

@@ -1,4 +1,5 @@
 'use client';
+import { highlightText } from '@/utils/highlight';
 import { WordItem } from '@/interfaces/word';
 import { updateWord } from '@/utils/apiService';
 import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
@@ -36,17 +37,6 @@ interface WordsListProps {
     searchEng: string;
     searchVi: string;
 }
-
-// Highlight tu khop voi tu khoa tim kiem
-const highlight = (text: string, keyword: string): React.ReactNode => {
-    if (!keyword) return text;
-    const regex = new RegExp(`(${keyword})`, 'gi');
-    return text.split(regex).map((part, i) =>
-        regex.test(part)
-            ? <mark key={i} style={{ backgroundColor: 'yellow', padding: 0 }}>{part}</mark>
-            : part
-    );
-};
 
 const WordsList = React.memo(({
                                   words,
@@ -147,7 +137,7 @@ const WordsList = React.memo(({
                                 {/* Dong tieng Anh + nut sua/xoa */}
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                     <Text strong style={{ fontSize: 16, flex: 1 }}>
-                                        {highlight(item.eng, searchEng)}
+                                        {highlightText(item.eng, searchEng)}
                                     </Text>
                                     <Space>
                                         <Button
@@ -170,7 +160,7 @@ const WordsList = React.memo(({
 
                                 {/* Dong tieng Viet */}
                                 <Text style={{ display: 'block', marginTop: 6, color: '#555', fontSize: 15 }}>
-                                    {highlight(item.vi, searchVi)}
+                                    {highlightText(item.vi, searchVi)}
                                 </Text>
 
                                 {/* ID tag */}
