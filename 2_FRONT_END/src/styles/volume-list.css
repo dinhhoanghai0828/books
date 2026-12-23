@@ -1,0 +1,264 @@
+/* ============================================================
+   TRANG DANH SACH BAI DOC
+   ============================================================ */
+.vl-page {
+  min-height: 100vh;
+  padding: 127px 24px 100px;
+  background: #f4f6fb;
+}
+
+/* Tieu de va thanh nut dung yen khi cuon */
+.vl-sticky {
+  position: sticky;
+  top: 127px;
+  z-index: 20;
+  padding: 10px 0 12px;
+  background: #f4f6fb;
+}
+
+.vl-page ~ .pagination-container,
+body:has(.vl-page) .pagination-container {
+  z-index: 100;
+}
+
+body:has(.vl-page) {
+  overflow: clip visible;
+}
+
+.breadCrumbClass:has(~ .vl-page) ol,
+body:has(.vl-page) .breadCrumbClass ol {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.vl-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+  box-shadow: 0 6px 18px rgba(67, 56, 202, 0.22);
+}
+
+.vl-hero h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.vl-hero p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.vl-progress {
+  width: min(340px, 100%);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.vl-bar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.vl-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #6ee7b7;
+  transition: width 0.3s;
+}
+
+.vl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+}
+
+.vl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.vl-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e5e9f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.vl-card:hover {
+  transform: translateY(-3px);
+  border-color: #a5b4fc;
+  box-shadow: 0 12px 28px rgba(67, 56, 202, 0.15);
+}
+
+.vl-card.is-read {
+  border-color: #a7f3d0;
+  background: #f4fdf8;
+}
+
+a.vl-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px 18px 14px;
+  color: inherit;
+}
+
+.vl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.vl-number {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #3b82f6, #7c3aed);
+}
+
+.vl-card.is-read .vl-number {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.vl-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.vl-read {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #047857;
+  background: #d1fae5;
+}
+
+.vl-eng {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #000;
+}
+
+.vl-vi {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #1e40af;
+}
+
+.vl-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid #eef1f7;
+}
+
+.vl-chip.ant-btn {
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.vl-chip.ant-btn.is-on {
+  color: #047857;
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+}
+
+.vl-tools {
+  display: flex;
+  margin-left: auto;
+}
+
+.vl-tools .ant-btn {
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .vl-page {
+    padding: 127px 10px 100px;
+  }
+
+  .vl-sticky {
+    padding: 8px 0;
+  }
+
+  .vl-hero {
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+
+  .vl-hero h1 {
+    font-size: 17px;
+  }
+
+  .vl-hero p {
+    display: none;
+  }
+
+  .vl-progress {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .vl-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .vl-toolbar .ant-btn {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .vl-toolbar .ant-btn-icon {
+    display: none !important;
+  }
+
+  .vl-grid {
+    gap: 10px;
+  }
+}
