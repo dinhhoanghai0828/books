@@ -126,12 +126,13 @@ const HeaderComponent = () => {
     fetchCategories();
   }, []);
 
-  // Xoa JWT va chuyen nguoi dung ve trang dang nhap
-  const handleLogout = () => {
-    localStorage.removeItem('jwt');
-    message.success('Ban da dang xuat thanh cong.');
-    router.push('/login');
-  };
+  // // Xoa JWT va chuyen nguoi dung ve trang dang nhap
+  // const handleLogout = () => {
+    // localStorage.removeItem('jwt');
+    // message.success('Ban da dang xuat thanh cong.');
+    // router.push('/login');
+  // };
+
 
   // Chuyen doi cau hinh menu thanh format cua Ant Design Menu,
   // cac muc co href duoc boc trong Link, cac muc co children xu ly de quy
@@ -172,6 +173,7 @@ const HeaderComponent = () => {
             style={{ display: 'inline-block', width: 'calc(100% - 120px)' }}
             popupClassName="header-dropdown-menu"
         />
+        {/* TAM TAT DANG NHAP: nut Dang xuat
         <Button
             type="primary"
             icon={<LogoutOutlined />}
@@ -180,6 +182,7 @@ const HeaderComponent = () => {
         >
           Dang xuat
         </Button>
+        */}
       </div>
   );
 };

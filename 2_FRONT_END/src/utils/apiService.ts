@@ -12,36 +12,36 @@ import apiClient from '@/utils/apiClient';
 // INTERCEPTORS
 // ============================================================
 
-// Gan token JWT vao header Authorization truoc moi request (tru request login)
-apiClient.interceptors.request.use(
-    (config) => {
-      if (config.url !== '/login') {
-        const token = localStorage.getItem('jwt');
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-      return config;
-    },
-    (error) => Promise.reject(error)
-);
+// // Gan token JWT vao header Authorization truoc moi request (tru request login)
+// apiClient.interceptors.request.use(
+    // (config) => {
+      // if (config.url !== '/login') {
+        // const token = localStorage.getItem('jwt');
+        // config.headers.Authorization = `Bearer ${token}`;
+      // }
+      // return config;
+    // },
+    // (error) => Promise.reject(error)
+// );
 
-// Xu ly loi phan hoi:
-// - 401: Phien dang nhap het han -> xoa token, chuyen ve /login
-// - 403: Khong co quyen truy cap -> xoa token, chuyen ve /login
-apiClient.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-      const status = error.response?.status;
-      if (status === 403) {
-        localStorage.removeItem('jwt');
-        window.location.href = '/login';
-      } else if (status === 401) {
-        message.error('Session expired. Please log in again.');
-        localStorage.removeItem('jwt');
-        window.location.href = '/login';
-      }
-      return Promise.reject(error);
-    }
-);
+// // Xu ly loi phan hoi:
+// // - 401: Phien dang nhap het han -> xoa token, chuyen ve /login
+// // - 403: Khong co quyen truy cap -> xoa token, chuyen ve /login
+// apiClient.interceptors.response.use(
+    // (response) => response,
+    // async (error) => {
+      // const status = error.response?.status;
+      // if (status === 403) {
+        // localStorage.removeItem('jwt');
+        // window.location.href = '/login';
+      // } else if (status === 401) {
+        // message.error('Session expired. Please log in again.');
+        // localStorage.removeItem('jwt');
+        // window.location.href = '/login';
+      // }
+      // return Promise.reject(error);
+    // }
+// );
 
 // Lay thong bao loi tu response hoac fallback ve message mac dinh
 const getErrorMessage = (error: any): string =>
@@ -51,17 +51,17 @@ const getErrorMessage = (error: any): string =>
 // AUTH
 // ============================================================
 
-// Dang nhap: gui username/password, luu JWT vao localStorage, tra ve token
-export const login = async (username: string, password: string): Promise<string> => {
-  try {
-    const response = await apiClient.post('/login', { username, password });
-    const { jwt } = response.data;
-    localStorage.setItem('jwt', jwt);
-    return jwt;
-  } catch (error: any) {
-    throw new Error(getErrorMessage(error));
-  }
-};
+// // Dang nhap: gui username/password, luu JWT vao localStorage, tra ve token
+// export const login = async (username: string, password: string): Promise<string> => {
+  // try {
+    // const response = await apiClient.post('/login', { username, password });
+    // const { jwt } = response.data;
+    // localStorage.setItem('jwt', jwt);
+    // return jwt;
+  // } catch (error: any) {
+    // throw new Error(getErrorMessage(error));
+  // }
+// };
 
 // ============================================================
 // CATEGORIES

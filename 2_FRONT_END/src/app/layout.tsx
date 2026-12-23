@@ -1,7 +1,8 @@
 'use client';
 import Header from '@/components/common/Header/Header';
 import { ConfigProvider } from 'antd';
-import { usePathname } from 'next/navigation';
+// TAM TAT DANG NHAP
+// import { usePathname } from 'next/navigation';
 import './globals.css';
 
 // ============================================================
@@ -15,16 +16,16 @@ const THEME = { token: { colorPrimary: '#6f4528', colorInfo: '#6f4528', colorLin
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const pathname = usePathname();
-
+  // TAM TAT DANG NHAP: header luon hien
+  // const pathname = usePathname();
   // An header tren trang login
-  const showHeader = pathname !== '/login';
+  // const showHeader = pathname !== '/login';
 
   return (
     <html lang="en">
       <body>
         <ConfigProvider theme={THEME}>
-          {showHeader && <Header />}
+          <Header />
           {children}
         </ConfigProvider>
       </body>
