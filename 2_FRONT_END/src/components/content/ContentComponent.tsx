@@ -894,6 +894,8 @@ const ContentComponent = ({
       {notifContextHolder}
 
       <div className={`lesson-shell${viewMode === 'video' ? ' has-video' : ''}`}>
+      {/* Tieu de va thanh nut dung yen khi cuon, chi danh sach cau chay */}
+      <div className="lesson-sticky">
       <header className="lesson-hero">
         <h1>{volumeEngName}</h1>
         <p>{volumeViName}</p>
@@ -919,6 +921,7 @@ const ContentComponent = ({
         onInsertWord={handleOpenInsert}
         volumeSlug={volumeSlug}
       />
+      </div>
 
       {renderLayout()}
       </div>
