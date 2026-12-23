@@ -1,0 +1,135 @@
+/* Menu tren cung */
+.headerClass.app-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 67px;
+  padding: 0 24px;
+  border-bottom: 1px solid #e8ebf7;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 14px rgba(30, 41, 99, 0.07);
+}
+
+.app-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 22px;
+  color: #fff !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.app-header .app-menu.ant-menu {
+  flex: 1;
+  min-width: 0;
+  border-bottom: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  background: transparent;
+}
+
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-item,
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu {
+  top: 0;
+  height: 40px;
+  margin: 0 3px;
+  padding: 0 14px;
+  border-radius: 999px;
+  line-height: 40px;
+  color: #475569;
+  transition: background 0.18s, color 0.18s;
+}
+
+/* Bo gach chan mac dinh cua antd */
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-item::after,
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu::after {
+  display: none;
+}
+
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-item:hover,
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu:hover {
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-item-selected,
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu-selected,
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-item-selected:hover,
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu-selected:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #6d28d9);
+}
+
+.app-header .app-menu > .ant-menu-item-selected a,
+.app-header .app-menu > .ant-menu-item-selected a:hover,
+.app-header .app-menu > .ant-menu-submenu-selected > .ant-menu-submenu-title,
+.app-header .app-menu > .ant-menu-submenu-selected > .ant-menu-submenu-title:hover {
+  color: #fff;
+}
+
+.app-header .app-logout {
+  flex: none;
+  height: 38px;
+  border-radius: 999px;
+  border-color: #e2e8f0;
+  font-weight: 600;
+  color: #475569;
+}
+
+.app-header .app-logout:hover {
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+  background: #fef2f2 !important;
+}
+
+/* Menu con xo xuong */
+.ant-menu-submenu-popup > .ant-menu {
+  padding: 6px;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(30, 41, 99, 0.16);
+}
+
+.ant-menu-submenu-popup .ant-menu-item,
+.ant-menu-submenu-popup .ant-menu-submenu-title {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .headerClass.app-header {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .app-header .app-logout {
+    width: 38px;
+    padding: 0;
+  }
+
+  .app-header .app-logout.ant-btn > span.app-logout-text {
+    display: none;
+  }
+}
+
+/* Muc co menu con (Test) dung cung mau chu voi cac muc khac */
+.app-header .app-menu.ant-menu-horizontal > .ant-menu-submenu > .ant-menu-submenu-title {
+  color: inherit;
+}
+
+/* Can giua icon va chu cua nut dang xuat (antd mac dinh can theo baseline) */
+.app-header .app-logout.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+.app-header .app-logout.ant-btn > span {
+  align-self: center;
+}

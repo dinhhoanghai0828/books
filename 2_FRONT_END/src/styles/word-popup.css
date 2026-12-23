@@ -1,0 +1,111 @@
+/* Khung tra nghia khi boi den tu */
+.wd-pop {
+  position: fixed;
+  z-index: 10000;
+  width: min(360px, calc(100vw - 16px));
+  border: 1px solid #dfe3fb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(30, 41, 99, 0.22);
+}
+
+.wd-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 16px;
+  border-radius: 15px 15px 0 0;
+  color: #fff;
+  background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 55%, #7c3aed 100%);
+}
+
+.wd-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wd-dir {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.wd-word {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.wd-pop .wd-speak.ant-btn {
+  flex: none;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  border: none;
+  font-size: 18px;
+  color: #4338ca;
+  background: #fff;
+}
+
+.wd-list {
+  max-height: 32vh;
+  margin: 0;
+  padding: 4px 16px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.wd-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.wd-list li + li {
+  border-top: 1px solid #eef1f7;
+}
+
+/* Tieng Anh luon dam va den de de doc, o ca hai chieu tra */
+.wd-en {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #000;
+}
+
+.wd-vi {
+  font-size: 17px;
+  line-height: 1.5;
+  color: #1e40af;
+}
+
+.wd-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid #eef1f7;
+  border-radius: 0 0 15px 15px;
+  background: #f8f9fd;
+}
+
+.wd-voice {
+  flex: 1;
+  min-width: 0;
+}
+
+.wd-auto {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #64748b;
+}
