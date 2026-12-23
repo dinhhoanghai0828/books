@@ -11,9 +11,11 @@ import {
 } from '@ant-design/icons';
 import { Button, Menu, message } from 'antd';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import React, { useState, useEffect } from 'react';
 import { getCategories } from '@/utils/apiService';
+import { lessonFont } from '@/utils/fonts';
+import '@/styles/header.css';
 
 // ============================================================
 // TYPES
@@ -44,7 +46,7 @@ interface CategoryDTO {
 // Cau hinh cac muc menu chinh va menu con cua header
 const STATIC_MENU_ITEMS: MenuItem[] = [
   {
-    label: 'Trang Chu',
+    label: 'Trang chủ',
     key: 'home',
     icon: <HomeOutlined />,
     href: '/',
@@ -69,7 +71,7 @@ const STATIC_MENU_ITEMS: MenuItem[] = [
     ],
   },
   {
-    label: 'Bieu do',
+    label: 'Biểu đồ',
     key: 'bieudo',
     icon: <LineChartOutlined />,
     href: '/chart',
@@ -104,7 +106,7 @@ const buildCategoryMenuItems = (categories: CategoryDTO[]): MenuItem[] => {
 const HeaderComponent = () => {
   const router = useRouter();
   const hasMounted = useHasMounted();
-  const [current, setCurrent] = useState('home');
+  const pathname = usePathname();
   const [categories, setCategories] = useState<CategoryDTO[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -126,7 +128,7 @@ const HeaderComponent = () => {
   // Xoa JWT va chuyen nguoi dung ve trang dang nhap
   const handleLogout = () => {
     localStorage.removeItem('jwt');
-    message.success('Ban da dang xuat thanh cong.');
+    message.success('Bạn đã đăng xuất thành công.');
     router.push('/login');
   };
 
@@ -152,24 +154,34 @@ const HeaderComponent = () => {
       ? STATIC_MENU_ITEMS
       : [...STATIC_MENU_ITEMS, ...buildCategoryMenuItems(categories)];
 
+  // To sang muc menu theo duong dan hien tai (ke ca muc con)
+  const findActiveKey = (items: MenuItem[]): string | undefined => {
+    for (const item of items) {
+      const child = item.children && findActiveKey(item.children);
+      if (child) return child;
+      if (item.href && (item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`))) {
+        return item.key;
+      }
+    }
+    return undefined;
+  };
+  const activeKey = findActiveKey(menuItems);
+
   if (!hasMounted) return null;
 
   return (
-      <div className="headerClass">
+      <div className={`headerClass app-header ${lessonFont.className}`}>
+        <Link href="/" className="app-logo" aria-label="Trang chủ">
+          <ReadOutlined />
+        </Link>
         <Menu
-            onClick={(e) => setCurrent(e.key)}
-            selectedKeys={[current]}
+            className="app-menu"
+            selectedKeys={activeKey ? [activeKey] : []}
             mode="horizontal"
             items={buildMenuItems(menuItems)}
-            style={{ display: 'inline-block', width: 'calc(100% - 120px)' }}
         />
-        <Button
-            type="primary"
-            icon={<LogoutOutlined />}
-            onClick={handleLogout}
-            style={{ position: 'absolute', top: 0, right: 0, margin: 10 }}
-        >
-          Dang xuat
+        <Button icon={<LogoutOutlined />} onClick={handleLogout} className="app-logout" aria-label="Đăng xuất">
+          <span className="app-logout-text">Đăng xuất</span>
         </Button>
       </div>
   );
