@@ -88,16 +88,54 @@
 }
 
 /* Menu con xo xuong */
-.ant-menu-submenu-popup > .ant-menu {
-  padding: 6px;
-  border-radius: 14px;
-  box-shadow: 0 14px 34px rgba(30, 41, 99, 0.16);
+.header-popup.ant-menu-submenu-popup > .ant-menu {
+  min-width: 250px;
+  padding: 8px;
+  border: 1px solid #e3e7fb;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(30, 41, 99, 0.18);
 }
 
-.ant-menu-submenu-popup .ant-menu-item,
-.ant-menu-submenu-popup .ant-menu-submenu-title {
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item,
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-submenu-title {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  margin: 2px 0;
+  padding: 0 34px 0 14px;
   border-radius: 10px;
+  line-height: 42px;
+  font-size: 15px;
   font-weight: 500;
+  color: #334155;
+  transition: background 0.16s, color 0.16s, padding 0.16s;
+}
+
+/* Re chuot: nen xanh nhat, chu truot nhe sang phai, co mui ten */
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item:hover,
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-submenu:hover > .ant-menu-submenu-title {
+  padding-left: 20px;
+  font-weight: 600;
+  color: #4338ca !important;
+  background: #eef2ff !important;
+}
+
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item:hover::after {
+  content: '→';
+  position: absolute;
+  right: 14px;
+}
+
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item-selected,
+.header-popup.ant-menu-submenu-popup .ant-menu .ant-menu-item-selected:hover {
+  font-weight: 600;
+  color: #fff !important;
+  background: linear-gradient(135deg, #2563eb, #6d28d9) !important;
+}
+
+.header-popup .ant-menu-item-selected a,
+.header-popup .ant-menu-item-selected a:hover {
+  color: #fff;
 }
 
 @media (max-width: 767px) {

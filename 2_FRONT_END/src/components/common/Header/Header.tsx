@@ -141,6 +141,7 @@ const HeaderComponent = () => {
             ...item,
             label: item.label,
             children: buildMenuItems(item.children),
+            popupClassName: `header-popup ${lessonFont.className}`,
           };
         }
         return {
