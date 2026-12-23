@@ -226,3 +226,8 @@
   font-weight: bold; /* Make the text bold for emphasis */
   border-radius: 8px; /* Rounded corners */
 }
+
+/* Thong bao phai noi tren header (10000) va modal Duyet bai (10002) */
+.ant-notification {
+  z-index: 10010 !important;
+}

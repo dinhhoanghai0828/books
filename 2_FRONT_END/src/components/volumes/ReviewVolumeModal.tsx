@@ -49,7 +49,7 @@ const AudioClock = ({ src, audioRef, onPause }: {
   }, [audioRef]);
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '2px 12px', marginBottom: 8, flexWrap: 'wrap' }}>
       <audio ref={audioRef} src={src} controls preload="auto" style={{ flex: '1 1 280px', minWidth: 0 }}
         onPause={(e) => { if (e.currentTarget.paused) onPause(); }} />
       <span style={{ fontSize: 20, fontWeight: 600, fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>{formatTime(time)}</span>
@@ -285,8 +285,9 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
 
   const timeInput = (row: ContentType, key: 'startTime' | 'endTime', label: string) => (
     <Input
-      addonBefore={label}
-      style={{ width: mobile ? '100%' : 230 }}
+      prefix={<span style={{ color: '#8c8c8c', display: 'inline-block', width: 34 }}>{label}</span>}
+      size="large"
+      style={{ width: mobile ? '100%' : 200, borderRadius: 10, fontVariantNumeric: 'tabular-nums' }}
       inputMode="decimal"
       value={row[key] ?? ''}
       onChange={(e) => changeTime(row, { [key]: e.target.value })}
@@ -326,6 +327,7 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
         footer: { margin: 0, padding: mobile ? '10px 12px' : '12px 24px', borderTop: '1px solid #f0f0f0' },
       }}
       maskClosable={false}
+      zIndex={10002}   // header cua trang dung z-index 10000
     >
       {modalContextHolder}
       {!review ? (
@@ -410,14 +412,6 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
                 }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                  <Button
-                    type={active ? 'primary' : 'default'}
-                    shape="circle"
-                    size="large"
-                    icon={active ? <PauseOutlined /> : <CaretRightOutlined />}
-                    onClick={() => playRow(row)}
-                    title="Nghe đoạn này"
-                  />
                   <b style={{ fontSize: 16, marginRight: 4 }}>Câu {i + 1}</b>
                   {result.issues.length === 0 && <Tag color="success">Ổn</Tag>}
                   {result.issues.map((issue) => <Tag color="warning" key={issue}>{issue}</Tag>)}
@@ -426,16 +420,29 @@ const ReviewVolumeModal = ({ open, volumes, onClose, onUpdated, notifApi }: Revi
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10 }}>
                   <Input.TextArea autoSize value={row.eng ?? ''} placeholder="Tiếng Anh" disabled={saving}
-                    style={{ fontSize: mobile ? 17 : 20, fontWeight: 500 }}
+                    style={{ fontSize: mobile ? 17 : 20, fontWeight: 500, padding: '8px 14px', borderRadius: 10 }}
                     onChange={(e) => editRow(row.id, { eng: e.target.value })} />
                   <Input.TextArea autoSize value={row.vi ?? ''} placeholder="Tiếng Việt" disabled={saving}
-                    style={{ fontSize: mobile ? 16 : 18, color: '#1d39c4', background: '#fafcff' }}
+                    style={{ fontSize: mobile ? 16 : 18, color: '#1d39c4', background: '#fafcff', padding: '8px 14px', borderRadius: 10 }}
                     onChange={(e) => editRow(row.id, { vi: e.target.value })} />
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: mobile ? 'column' : 'row', flexWrap: 'wrap', alignItems: mobile ? 'stretch' : 'center', gap: 8 }}>
-                  {timeInput(row, 'startTime', 'Từ')}
-                  {timeInput(row, 'endTime', 'Đến')}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Button
+                      type={active ? 'primary' : 'default'}
+                      shape="circle"
+                      size="large"
+                      style={{ flexShrink: 0 }}
+                      icon={active ? <PauseOutlined /> : <CaretRightOutlined />}
+                      onClick={() => playRow(row)}
+                      title="Nghe đoạn này"
+                    />
+                    <div style={{ display: 'flex', flex: 1, flexDirection: mobile ? 'column' : 'row', gap: 8 }}>
+                      {timeInput(row, 'startTime', 'Từ')}
+                      {timeInput(row, 'endTime', 'Đến')}
+                    </div>
+                  </div>
                   {suggested && (
                     <Button type="dashed" icon={<ThunderboltOutlined />} onClick={() => changeTime(row, suggested, 0)}
                       style={{ height: 'auto', minHeight: 32, whiteSpace: 'normal', color: '#d46b08', borderColor: '#ffc069' }}>
