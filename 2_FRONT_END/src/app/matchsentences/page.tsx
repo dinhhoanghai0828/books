@@ -3,22 +3,20 @@ import WordPopup, { getPopupPosition, isWordPopupFocused, PopupPosition } from '
 import { ContentType } from '@/interfaces/content';
 import { getTests, getMeaningWords } from '@/utils/apiService';
 import {
+  ArrowLeftOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
+  CloseOutlined,
   ReloadOutlined,
-  LinkOutlined,
-  TranslationOutlined,
   PlayCircleOutlined,
   PauseOutlined,
 } from '@ant-design/icons';
-import { Button, Modal, Spin, Typography, message, Select } from 'antd';
+import { Button, Empty, Modal, Progress, Spin, message } from 'antd';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState, useRef, useMemo, useCallback } from 'react';
 import debounce from 'lodash.debounce';
 import '../../styles/global.css';
-
-const { Text } = Typography;
-
+import '../../styles/match.css';
 
 // So cau hoi mac dinh moi lan kiem tra
 const DEFAULT_LIMIT = '20';
@@ -68,10 +66,9 @@ const MatchSentencesPage = () => {
   const [openResultModal, setOpenResultModal] = useState(false);
   const [limit] = useState(DEFAULT_LIMIT);
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const enRefs = useRef<Record<string, HTMLDivElement>>({});
   const viRefs = useRef<Record<string, HTMLDivElement>>({});
-  const [selectedLinePath, setSelectedLinePath] = useState<string>('');
   const [matchedLinePaths, setMatchedLinePaths] = useState<Array<{ enId: string; viId: string; path: string; color: string }>>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(null);
@@ -476,90 +473,29 @@ const MatchSentencesPage = () => {
     await fetchData(limit);
   };
 
-  // Get all matched EN and VI IDs
-  const matchedEnIds = matchedPairs.map(p => p.enId);
-  const matchedViIds = matchedPairs.map(p => p.viId);
-
-  // Calculate connection line path when items are selected
+  // Ve duong noi giua cac cap da ghep, toa do tinh theo khung chua hai cot
   useEffect(() => {
-    if (!selectedEn || !selectedVi) {
-      setSelectedLinePath('');
-      return;
-    }
+    const board = boardRef.current;
+    if (!board) return;
 
-    const calculatePath = () => {
-      const enEl = enRefs.current[selectedEn];
-      const viEl = viRefs.current[selectedVi];
-      const containerRect = containerRef.current?.getBoundingClientRect();
-
-      if (!enEl || !viEl || !containerRect) {
-        setSelectedLinePath('');
-        return;
-      }
-
-      const enRect = enEl.getBoundingClientRect();
-      const viRect = viEl.getBoundingClientRect();
-
-      // Calculate positions relative to container
-      // Subtract header offset (title + back button + margin)
-      const headerOffset = 135; // Approximate height of header elements
-      const xOffset = 30; // Shift line to the left
-      const enX = enRect.right - containerRect.left - xOffset;
-      const enY = enRect.top + enRect.height / 2 - containerRect.top - headerOffset;
-      const viX = viRect.left - containerRect.left - xOffset;
-      const viY = viRect.top + viRect.height / 2 - containerRect.top - headerOffset;
-
-      // Draw bezier curve
-      const midX = (enX + viX) / 2;
-      const path = `M ${enX} ${enY} C ${midX} ${enY}, ${midX} ${viY}, ${viX} ${viY}`;
-
-      setSelectedLinePath(path);
-    };
-
-    // Use multiple timeouts to ensure DOM is updated
-    const timeout1 = setTimeout(calculatePath, 0);
-    const timeout2 = setTimeout(calculatePath, 50);
-    const timeout3 = setTimeout(calculatePath, 100);
-
-    return () => {
-      clearTimeout(timeout1);
-      clearTimeout(timeout2);
-      clearTimeout(timeout3);
-    };
-  }, [selectedEn, selectedVi, shuffledEn, shuffledVi]);
-
-  // Calculate connection line paths for matched pairs
-  useEffect(() => {
-    if (matchedPairs.length === 0) {
-      setMatchedLinePaths([]);
-      return;
-    }
-
-    const calculateMatchedPaths = () => {
-      const containerRect = containerRef.current?.getBoundingClientRect();
-      if (!containerRect) return;
-
-      const headerOffset = 135;
-      const xOffset = 30;
+    const drawLines = () => {
+      const boardRect = board.getBoundingClientRect();
 
       const lines = matchedPairs.map((pair) => {
         const enEl = enRefs.current[pair.enId];
         const viEl = viRefs.current[pair.viId];
-
         if (!enEl || !viEl) return null;
 
         const enRect = enEl.getBoundingClientRect();
         const viRect = viEl.getBoundingClientRect();
-
-        const enX = enRect.right - containerRect.left - xOffset;
-        const enY = enRect.top + enRect.height / 2 - containerRect.top - headerOffset;
-        const viX = viRect.left - containerRect.left - xOffset;
-        const viY = viRect.top + viRect.height / 2 - containerRect.top - headerOffset;
+        const enX = enRect.right - boardRect.left;
+        const enY = enRect.top + enRect.height / 2 - boardRect.top;
+        const viX = viRect.left - boardRect.left;
+        const viY = viRect.top + viRect.height / 2 - boardRect.top;
+        const midX = (enX + viX) / 2;
 
         const isCorrect = checkedResults[pair.enId];
-        const color = isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#6f4528';
-
-        const midX = (enX + viX) / 2;
+        const color = isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#b08763';
         const path = `M ${enX} ${enY} C ${midX} ${enY}, ${midX} ${viY}, ${viX} ${viY}`;
 
         return { enId: pair.enId, viId: pair.viId, path, color };
@@ -568,274 +504,150 @@ const MatchSentencesPage = () => {
       setMatchedLinePaths(lines);
     };
 
-    const timeout1 = setTimeout(calculateMatchedPaths, 0);
-    const timeout2 = setTimeout(calculateMatchedPaths, 50);
-    const timeout3 = setTimeout(calculateMatchedPaths, 100);
+    // Ve lai khi the doi kich thuoc (doi be rong man hinh, xuong dong...)
+    const observer = new ResizeObserver(drawLines);
+    observer.observe(board);
+    board.querySelectorAll('.match-column').forEach((column) => observer.observe(column));
+    drawLines();
 
-    return () => {
-      clearTimeout(timeout1);
-      clearTimeout(timeout2);
-      clearTimeout(timeout3);
-    };
-  }, [matchedPairs, checkedResults, shuffledEn, shuffledVi]);
+    return () => observer.disconnect();
+  }, [matchedPairs, checkedResults, shuffledEn, shuffledVi, loading]);
 
   // ============================================================
   // RENDER
   // ============================================================
 
-  return (
-      <div className="test-container" style={{ marginTop: 50, marginBottom: 70 }} ref={containerRef}>
-        <Typography.Title level={3} className="test-title">
-          Ghép câu
-        </Typography.Title>
+  const total = sentences.length;
+  const allCorrect = score === matchedPairs.length;
 
-        <div className="back-button-container">
-          <Button onClick={() => router.back()} className="back-btn">
-            ⬅ Quay lại
-          </Button>
-        </div>
+  const renderCard = (item: ContentType, side: 'en' | 'vi') => {
+    const match = matchedPairs.find(p => (side === 'en' ? p.enId : p.viId) === item.id);
+    const isCorrect = match ? checkedResults[match.enId] : undefined;
+    const isSelected = (side === 'en' ? selectedEn : selectedVi) === item.id;
+    const onPick = () => (side === 'en' ? handleEnClick(item.id) : handleViClick(item.id));
 
-        {loading ? (
-            <Spin size="large" />
-        ) : (
-            <div style={{ display: 'flex', gap: 100, marginTop: 30, position: 'relative' }}>
-              {/* SVG overlay for connection line */}
-              <svg
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    pointerEvents: 'none',
-                    zIndex: 10,
+    const state = isSelected ? 'is-selected'
+        : isCorrect === true ? 'is-correct'
+            : isCorrect === false ? 'is-wrong'
+                : match ? 'is-matched'
+                    : isChecked ? 'is-missed' : '';
+
+    return (
+        <div
+            key={item.id}
+            ref={(el) => { if (el) (side === 'en' ? enRefs : viRefs).current[item.id] = el; }}
+            className={`match-card ${state}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={isSelected}
+            onClick={onPick}
+            onKeyDown={(e) => {
+              if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                onPick();
+              }
+            }}
+        >
+          {match && <span className="match-number">{match.matchNumber}</span>}
+
+          <span
+              className="match-text"
+              onMouseUp={side === 'vi' ? (e) => e.stopPropagation() : undefined}
+              onTouchEnd={side === 'vi' ? (e) => e.stopPropagation() : undefined}
+          >
+            {side === 'en' ? item.eng : item.vi}
+          </span>
+
+          {side === 'en' && item.audio && (
+              <Button
+                  type="text"
+                  shape="circle"
+                  aria-label="Nghe câu này"
+                  icon={playingAudioId === item.id ? <PauseOutlined /> : <PlayCircleOutlined />}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handlePlayAudio(item.audio, item.startTime || '0', item.endTime || '0', item.id);
                   }}
-              >
-                {/* Matched pairs lines */}
-                {matchedLinePaths.map((line) => (
-                    <path
-                        key={`${line.enId}-${line.viId}`}
-                        d={line.path}
-                        stroke={line.color}
-                        strokeWidth="4"
-                        fill="none"
-                    />
-                ))}
-                {/* Currently selected line */}
-                {selectedLinePath && (
-                    <path
-                        d={selectedLinePath}
-                        stroke="#fa8c16"
-                        strokeWidth="4"
-                        fill="none"
-                    />
-                )}
-              </svg>
+              />
+          )}
 
-              {/* Cột tiếng Anh */}
-              <div style={{ flex: 1, overflow: 'visible' }}>
-                <Text strong style={{ fontSize: 18, marginBottom: 20, display: 'block', color: '#6f4528' }}>
-                  <span style={{ marginRight: 8 }}>🇬🇧</span>Tiếng Anh
-                </Text>
-                {shuffledEn.map((item) => {
-                  const isMatched = matchedPairs.some(p => p.enId === item.id);
-                  const match = matchedPairs.find(p => p.enId === item.id);
-                  const isCorrect = match ? checkedResults[match.enId] : undefined;
-                  const isSelected = selectedEn === item.id;
-                  const isUnselected = isChecked && !isMatched;
-                  const bothSelected = selectedEn && selectedVi;
+          {side === 'en' && match && !isChecked && (
+              <Button
+                  type="text"
+                  shape="circle"
+                  danger
+                  className="match-unpair"
+                  aria-label="Hủy ghép"
+                  title="Hủy ghép"
+                  icon={<CloseOutlined />}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleUnmatch(item.id);
+                  }}
+              />
+          )}
+        </div>
+    );
+  };
 
-                  return (
-                      <div
-                          key={item.id}
-                          ref={(el) => { if (el) enRefs.current[item.id] = el; }}
-                          onClick={() => handleEnClick(item.id)}
-                          style={{
-                            padding: 16,
-                            marginBottom: 12,
-                            border: `2px solid ${
-                                isSelected ? '#fa8c16' :
-                                    isUnselected ? '#ff4d4f' :
-                                        isMatched ? (isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#d9d9d9') : '#e8e8e8'
-                            }`,
-                            borderRadius: 12,
-                            cursor: isChecked || isMatched ? 'default' : 'pointer',
-                            backgroundColor: isSelected ? '#f5f1ec' :
-                                isUnselected ? '#fff2f0' :
-                                    isMatched ? (isCorrect === true ? '#f6ffed' : isCorrect === false ? '#fff2f0' : '#fafafa') : '#fff',
-                            boxShadow: isSelected ? '0 4px 12px rgba(250, 140, 22, 0.3)' :
-                                isMatched ? '0 2px 8px rgba(0, 0, 0, 0.1)' : '0 2px 4px rgba(0, 0, 0, 0.05)',
-                            transition: 'all 0.3s ease',
-                            position: 'relative',
-                          }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <Text
-                              style={{ fontSize: 15, flex: 1, userSelect: 'text' }}
-                          >{item.eng}</Text>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            {item.audio && (
-                                <Button
-                                    type="link"
-                                    icon={playingAudioId === item.id ? <PauseOutlined style={{ color: '#6f4528' }} /> : <PlayCircleOutlined />}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handlePlayAudio(item.audio, item.startTime || '0', item.endTime || '0', item.id);
-                                    }}
-                                    style={{
-                                      padding: 0,
-                                      height: 'auto',
-                                    }}
-                                />
-                            )}
-                            {isMatched && match && (
-                                <div style={{
-                                  backgroundColor: isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#6f4528',
-                                  color: '#fff',
-                                  borderRadius: '50%',
-                                  width: 28,
-                                  height: 28,
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  fontWeight: 'bold',
-                                  fontSize: 14,
-                                }}>
-                                  {match.matchNumber}
-                                </div>
-                            )}
-                          </div>
-                        </div>
-                        {isMatched && !isChecked && (
-                            <Button
-                                type="link"
-                                size="small"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleUnmatch(item.id);
-                                }}
-                                style={{
-                                  marginTop: 8,
-                                  padding: 0,
-                                  color: '#ff4d4f',
-                                  fontSize: 12
-                                }}
-                            >
-                              Hủy ghép
-                            </Button>
-                        )}
-                        {isChecked && isCorrect !== undefined && (
-                            <span style={{ float: 'right', fontSize: 18 }}>
-                      {isCorrect ? '✅' : '❌'}
-                    </span>
-                        )}
-                      </div>
-                  );
-                })}
-              </div>
-
-              {/* Cột tiếng Việt */}
-              <div style={{ flex: 1, overflow: 'visible' }}>
-                <Text strong style={{ fontSize: 18, marginBottom: 20, display: 'block', color: '#52c41a' }}>
-                  <TranslationOutlined style={{ marginRight: 8 }} />Tiếng Việt
-                </Text>
-                {shuffledVi.map((item) => {
-                  const isMatched = matchedPairs.some(p => p.viId === item.id);
-                  const match = matchedPairs.find(p => p.viId === item.id);
-                  const isCorrect = match ? checkedResults[match.enId] : undefined;
-                  const isSelected = selectedVi === item.id;
-                  const isUnselected = isChecked && !isMatched;
-                  const bothSelected = selectedEn && selectedVi;
-
-                  return (
-                      <div
-                          key={item.id}
-                          ref={(el) => { if (el) viRefs.current[item.id] = el; }}
-                          onClick={() => handleViClick(item.id)}
-                          style={{
-                            padding: 16,
-                            marginBottom: 12,
-                            border: `2px solid ${
-                                isSelected ? '#fa8c16' :
-                                    isUnselected ? '#ff4d4f' :
-                                        isMatched ? (isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#d9d9d9') : '#e8e8e8'
-                            }`,
-                            borderRadius: 12,
-                            cursor: isChecked || isMatched ? 'default' : 'pointer',
-                            backgroundColor: isSelected ? '#f5f1ec' :
-                                isUnselected ? '#fff2f0' :
-                                    isMatched ? (isCorrect === true ? '#f6ffed' : isCorrect === false ? '#fff2f0' : '#fafafa') : '#fff',
-                            boxShadow: isSelected ? '0 4px 12px rgba(250, 140, 22, 0.3)' :
-                                isMatched ? '0 2px 8px rgba(0, 0, 0, 0.1)' : '0 2px 4px rgba(0, 0, 0, 0.05)',
-                            transition: 'all 0.3s ease',
-                            position: 'relative',
-                          }}
-                      >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <Text
-                              style={{ fontSize: 15, flex: 1, userSelect: 'text' }}
-                              onMouseUp={(e) => { e.stopPropagation(); }}
-                              onTouchEnd={(e) => { e.stopPropagation(); }}
-                          >{item.vi}</Text>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            {isMatched && match && (
-                                <div style={{
-                                  backgroundColor: isCorrect === true ? '#52c41a' : isCorrect === false ? '#ff4d4f' : '#6f4528',
-                                  color: '#fff',
-                                  borderRadius: '50%',
-                                  width: 28,
-                                  height: 28,
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  fontWeight: 'bold',
-                                  fontSize: 14,
-                                }}>
-                                  {match.matchNumber}
-                                </div>
-                            )}
-                          </div>
-                        </div>
-                        {isChecked && isCorrect !== undefined && (
-                            <span style={{ float: 'right', fontSize: 18 }}>
-                      {isCorrect ? '✅' : '❌'}
-                    </span>
-                        )}
-                      </div>
-                  );
-                })}
+  return (
+      <main className="match-page">
+        <div className="match-toolbar">
+          <div className="match-inner">
+            <div className="match-heading">
+              <Button shape="circle" icon={<ArrowLeftOutlined />} aria-label="Quay lại" onClick={() => router.back()} />
+              <h1>Ghép câu</h1>
+              <span className="match-count">Đã ghép {matchedPairs.length}/{total}</span>
+              {isChecked && (
+                  <span className={`match-score ${allCorrect ? 'is-correct' : 'is-wrong'}`}>
+                    Đúng {score}/{matchedPairs.length}
+                  </span>
+              )}
+              <div className="match-actions">
+                <Button
+                    type="primary"
+                    icon={<CheckCircleOutlined />}
+                    onClick={() => setOpenConfirmModal(true)}
+                    disabled={isChecked || matchedPairs.length === 0}
+                >
+                  Kiểm tra kết quả
+                </Button>
+                <Button icon={<ReloadOutlined />} onClick={reloadTest}>
+                  Làm lại
+                </Button>
               </div>
             </div>
-        )}
+            <Progress percent={total ? (matchedPairs.length / total) * 100 : 0} showInfo={false} size="small" />
+          </div>
+        </div>
 
-        <div className="button-container" style={{ marginTop: 40 }}>
-          <Button
-              type="primary"
-              size="large"
-              onClick={() => setOpenConfirmModal(true)}
-              className="check-btn"
-              disabled={isChecked || matchedPairs.length === 0}
-              style={{
-                height: 45,
-                fontSize: 16,
-                borderRadius: 8,
-                boxShadow: '0 4px 12px rgba(24, 144, 255, 0.3)'
-              }}
-          >
-            <LinkOutlined /> Kiểm tra kết quả
-          </Button>
-          <Button
-              onClick={reloadTest}
-              className="reload-btn"
-              size="large"
-              style={{
-                height: 45,
-                fontSize: 16,
-                borderRadius: 8
-              }}
-          >
-            <ReloadOutlined /> Làm lại
-          </Button>
+        <div className="match-inner">
+          {loading ? (
+              <div className="match-loading"><Spin size="large" /></div>
+          ) : total === 0 ? (
+              <Empty className="match-empty" description="Chưa có câu nào để ghép" />
+          ) : (
+              <>
+                <p className="match-hint">Chọn một câu tiếng Anh rồi chọn câu tiếng Việt tương ứng.</p>
+                <div className="match-board" ref={boardRef}>
+                  <svg className="match-lines" aria-hidden="true">
+                    {matchedLinePaths.map((line) => (
+                        <path key={`${line.enId}-${line.viId}`} d={line.path} stroke={line.color} />
+                    ))}
+                  </svg>
+
+                  <section className="match-column">
+                    <h2>Tiếng Anh</h2>
+                    {shuffledEn.map((item) => renderCard(item, 'en'))}
+                  </section>
+
+                  <section className="match-column">
+                    <h2>Tiếng Việt</h2>
+                    {shuffledVi.map((item) => renderCard(item, 'vi'))}
+                  </section>
+                </div>
+              </>
+          )}
         </div>
 
         <Modal
@@ -851,55 +663,26 @@ const MatchSentencesPage = () => {
           <p style={{ fontSize: 16 }}>Bạn có chắc chắn muốn kiểm tra kết quả?</p>
         </Modal>
 
-        {isChecked && (
-            <Modal
-                title={
-                  <div style={{ textAlign: 'center', fontSize: 28, fontWeight: 'bold' }}>
-                    Kết quả
-                  </div>
-                }
-                open={openResultModal}
-                onOk={() => setOpenResultModal(false)}
-                onCancel={() => setOpenResultModal(false)}
-                width={600}
-                centered
-                footer={
-                  <div style={{ textAlign: 'center' }}>
-                    <Button type="primary" onClick={() => setOpenResultModal(false)} size="large">
-                      OK
-                    </Button>
-                    <Button onClick={() => setOpenResultModal(false)} style={{ marginLeft: 10 }} size="large">
-                      Hủy
-                    </Button>
-                  </div>
-                }
-            >
-              <div style={{ textAlign: 'center', fontSize: 24, padding: '20px 0' }}>
-                {score === matchedPairs.length ? (
-                    <CheckCircleOutlined style={{ color: '#52c41a', fontSize: 80 }} />
-                ) : (
-                    <CloseCircleOutlined style={{ color: '#ff4d4f', fontSize: 80 }} />
-                )}
-              </div>
-              <Text
-                  className="score"
-                  style={{
-                    display: 'block',
-                    textAlign: 'center',
-                    marginTop: 20,
-                    fontSize: 24,
-                    fontWeight: 'bold',
-                    color: score === matchedPairs.length ? '#52c41a' : '#ff4d4f'
-                  }}
-              >
-                Điểm: {score} / {matchedPairs.length}
-              </Text>
-            </Modal>
-        )}
+        <Modal
+            title="Kết quả"
+            open={isChecked && openResultModal}
+            onOk={() => { setOpenResultModal(false); reloadTest(); }}
+            onCancel={() => setOpenResultModal(false)}
+            okText="Làm lại"
+            cancelText="Xem bài làm"
+            width={420}
+            centered
+        >
+          <div className={`match-result ${allCorrect ? 'is-correct' : 'is-wrong'}`}>
+            {allCorrect ? <CheckCircleOutlined /> : <CloseCircleOutlined />}
+            <strong>{score} / {matchedPairs.length}</strong>
+            <span>câu ghép đúng</span>
+          </div>
+        </Modal>
 
         {/* Tooltip for word meaning */}
         {renderTooltip()}
-      </div>
+      </main>
   );
 };
 

@@ -1,0 +1,291 @@
+/* Trang Ghep cau: moi quy tac deu gioi han trong .match-page */
+
+/* body dang overflow-x: hidden nen thanh cong cu sticky se khong dinh duoc */
+body:has(.match-page) {
+  overflow-x: visible;
+}
+
+.match-page {
+  min-height: 100vh;
+  padding-top: 67px; /* bang chieu cao header */
+  padding-bottom: 48px;
+  background: #faf7f3;
+  color: #3d3322;
+}
+
+.match-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Thanh cong cu ---------- */
+.match-toolbar {
+  position: sticky;
+  top: 67px;
+  z-index: 90;
+  border-bottom: 1px solid #ece4d9;
+  background: rgba(250, 247, 243, 0.96);
+  backdrop-filter: blur(6px);
+}
+
+.match-toolbar .match-inner {
+  padding-top: 14px;
+  padding-bottom: 4px;
+}
+
+.match-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.match-heading h1 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #4a2e1b;
+}
+
+.match-count,
+.match-score {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6f4528;
+  background: #efe6da;
+}
+
+.match-score.is-correct {
+  color: #237804;
+  background: #e8f7df;
+}
+
+.match-score.is-wrong {
+  color: #cf1322;
+  background: #ffeceb;
+}
+
+.match-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.match-page .match-actions .ant-btn {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ---------- Hai cot cau ---------- */
+.match-hint {
+  padding: 16px 0 4px;
+  font-size: 14px;
+  color: #8a7c6a;
+}
+
+.match-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 88px;
+}
+
+.match-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.match-lines path {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.match-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-column h2 {
+  padding: 8px 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6f4528;
+}
+
+.match-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1.5px solid #ece4d9;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(111, 69, 40, 0.06);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.match-card:hover,
+.match-card:focus-visible {
+  border-color: #c9a27e;
+  box-shadow: 0 6px 18px rgba(111, 69, 40, 0.13);
+  outline: none;
+}
+
+.match-card.is-selected {
+  border-color: #fa8c16;
+  background: #fff7ec;
+  box-shadow: 0 0 0 3px rgba(250, 140, 22, 0.2);
+}
+
+.match-card.is-matched,
+.match-card.is-correct,
+.match-card.is-wrong,
+.match-card.is-missed {
+  cursor: default;
+}
+
+.match-card.is-matched {
+  border-color: #c9a27e;
+  background: #fbf5ee;
+}
+
+.match-card.is-correct {
+  border-color: #73d13d;
+  background: #f6ffed;
+}
+
+.match-card.is-wrong {
+  border-color: #ff7875;
+  background: #fff2f0;
+}
+
+.match-card.is-missed {
+  border-style: dashed;
+  border-color: #ffa39e;
+}
+
+.match-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #6f4528;
+}
+
+.is-correct .match-number {
+  background: #52c41a;
+}
+
+.is-wrong .match-number {
+  background: #ff4d4f;
+}
+
+.match-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.match-card .ant-btn {
+  flex: none;
+}
+
+/* ---------- Trang thai & ket qua ---------- */
+.match-loading {
+  display: flex;
+  justify-content: center;
+  padding-top: 120px;
+}
+
+.match-empty {
+  margin-top: 20px;
+  padding: 56px 16px;
+  border: 1px dashed #d8cbbb;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.match-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 0;
+}
+
+.match-result .anticon {
+  font-size: 64px;
+}
+
+.match-result strong {
+  font-size: 34px;
+}
+
+.match-result.is-correct {
+  color: #389e0d;
+}
+
+.match-result.is-wrong {
+  color: #cf1322;
+}
+
+@media (max-width: 640px) {
+  .match-inner {
+    padding: 0 8px;
+  }
+
+  .match-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .match-actions .ant-btn {
+    flex: 1;
+  }
+
+  .match-board {
+    column-gap: 24px;
+  }
+
+  .match-card {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .match-text {
+    flex-basis: 100%;
+    font-size: 14px;
+  }
+
+  .match-number {
+    margin-right: auto;
+    order: 1;
+  }
+
+  .match-card .ant-btn {
+    order: 2;
+  }
+}

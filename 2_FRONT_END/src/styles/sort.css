@@ -1,0 +1,168 @@
+/* Trang Sap xep cau. Khung trang va thanh cong cu dung chung tu match.css */
+
+.sort-page .match-inner {
+  max-width: 960px;
+}
+
+.sort-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 20px;
+}
+
+.sort-card {
+  padding: 16px 18px;
+  border: 1.5px solid #ece4d9;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(111, 69, 40, 0.06);
+}
+
+.sort-card.is-correct {
+  border-color: #73d13d;
+}
+
+.sort-card.is-wrong {
+  border-color: #ff7875;
+}
+
+.sort-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sort-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6f4528;
+  background: #efe6da;
+}
+
+.is-correct .sort-number {
+  color: #fff;
+  background: #52c41a;
+}
+
+.is-wrong .sort-number {
+  color: #fff;
+  background: #ff4d4f;
+}
+
+.sort-vi {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sort-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 58px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1.5px dashed #d8cbbb;
+  border-radius: 12px;
+  background: #fbf8f4;
+}
+
+.is-correct .sort-answer {
+  border-color: #b7eb8f;
+  background: #f6ffed;
+}
+
+.is-wrong .sort-answer {
+  border-color: #ffa39e;
+  background: #fff2f0;
+}
+
+.sort-placeholder {
+  font-size: 14px;
+  color: #a89a89;
+}
+
+.sort-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sort-chip {
+  padding: 7px 14px;
+  border: 1px solid #ddcfbd;
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  color: #3d3322;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.sort-chip:hover:not(:disabled) {
+  border-color: #b08763;
+  background: #fbf5ee;
+  transform: translateY(-1px);
+}
+
+.sort-chip.is-picked {
+  border-color: #6f4528;
+  color: #fff;
+  background: #6f4528;
+}
+
+.sort-chip.is-picked:hover:not(:disabled) {
+  border-color: #5a361e;
+  background: #835433;
+}
+
+.sort-chip:disabled {
+  cursor: default;
+}
+
+.sort-chip:disabled:not(.is-picked) {
+  opacity: 0.5;
+}
+
+.sort-correct {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #237804;
+}
+
+.sort-book {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: right;
+  color: #b3a595;
+}
+
+@media (max-width: 640px) {
+  .sort-card {
+    padding: 12px;
+  }
+
+  .sort-vi {
+    font-size: 15px;
+  }
+
+  .sort-chip {
+    padding: 6px 11px;
+    font-size: 15px;
+  }
+}

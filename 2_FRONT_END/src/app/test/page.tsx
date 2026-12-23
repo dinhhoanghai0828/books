@@ -2,18 +2,19 @@
 import { ContentType } from '@/interfaces/content';
 import { getTests } from '@/utils/apiService';
 import {
+  ArrowLeftOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
   PauseOutlined,
   PlayCircleOutlined,
   ReloadOutlined,
 } from '@ant-design/icons';
-import { Button, Modal, Spin, Typography, message } from 'antd';
+import { Button, Empty, Modal, Progress, Spin, message } from 'antd';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import '../../styles/global.css';
-
-const { Text } = Typography;
+import '../../styles/match.css';
+import '../../styles/sort.css';
 
 // So cau hoi mac dinh moi lan kiem tra
 const DEFAULT_LIMIT = '20';
@@ -174,7 +175,7 @@ const TestPage = () => {
     endTime: string
   ) => {
     if (!audioPath || !startTime || !endTime) {
-      message.error('Khong co tep am thanh hoac thoi gian khong hop le.');
+      message.error('Không có tệp âm thanh hoặc thời gian không hợp lệ.');
       return;
     }
 
@@ -182,7 +183,7 @@ const TestPage = () => {
     const end = parseTimeToSeconds(endTime);
 
     if (start >= end) {
-      message.error('Thoi gian bat dau phai nho hon thoi gian ket thuc.');
+      message.error('Thời gian bắt đầu phải nhỏ hơn thời gian kết thúc.');
       return;
     }
 
@@ -213,169 +214,156 @@ const TestPage = () => {
     currentAudioRef.current = audio;
     setCurrentPlayingId(itemId);
 
-    audio.play().catch(() => message.error('Khong the phat am thanh.'));
+    audio.play().catch(() => message.error('Không thể phát âm thanh.'));
   };
 
   // ============================================================
   // RENDER
   // ============================================================
 
+  const total = sentences.length;
+  // Cau da xep xong: da co tu duoc chon va ngan hang tu khong con tu nao
+  const done = sentences.filter(
+    (sentence) => selectedWords[sentence.id]?.length && !wordBank[sentence.id]?.length
+  ).length;
+  const allCorrect = score === total;
+
   return (
-    <div className="test-container" style={{ marginTop: 50, marginBottom: 70 }}>
-      <Typography.Title level={3} className="test-title">
-        Sắp xếp câu
-      </Typography.Title>
-
-      <div className="back-button-container">
-        <Button onClick={() => router.back()} className="back-btn">
-          ⬅ Quay lai
-        </Button>
-      </div>
-
-      {loading ? (
-        <Spin size="large" />
-      ) : sentences.length === 0 ? (
-        <div style={{ textAlign: 'center', marginTop: 50 }}>
-          <Text style={{ fontSize: 18, color: '#999' }}>Không có bài kiểm tra</Text>
-        </div>
-      ) : (
-        sentences.map((sentence) => (
-          <div key={sentence.id} className="sentence-container">
-            <Text className="viClass">{sentence.vi}</Text>
-
-            {/* Nut phat audio cho cau hien tai */}
-            <Button
-              type="link"
-              icon={
-                currentPlayingId === sentence.id
-                  ? <PauseOutlined />
-                  : <PlayCircleOutlined />
-              }
-              onClick={() =>
-                toggleAudio(sentence.id, sentence.audio, sentence.startTime, sentence.endTime)
-              }
-            />
-
-            {/* Hien dap an dung sau khi da kiem tra */}
+    <main className="match-page sort-page">
+      <div className="match-toolbar">
+        <div className="match-inner">
+          <div className="match-heading">
+            <Button shape="circle" icon={<ArrowLeftOutlined />} aria-label="Quay lại" onClick={() => router.back()} />
+            <h1>Sắp xếp câu</h1>
+            {total > 0 && <span className="match-count">Đã xếp {done}/{total}</span>}
             {isChecked && (
-              <Text className="correct-answer">Dap an dung: {sentence.eng}</Text>
+              <span className={`match-score ${allCorrect ? 'is-correct' : 'is-wrong'}`}>
+                Đúng {score}/{total}
+              </span>
             )}
-
-            {/* Ngan hang tu (chua chon) */}
-            <div className="engClass">
-              {wordBank[sentence.id]?.map((word, idx) => (
-                <Text
-                  key={idx}
-                  className="word"
-                  onClick={() => handleWordClick(sentence.id, word)}
-                >
-                  {word}
-                </Text>
-              ))}
-            </div>
-
-            {/* Vung tu da chon + icon ket qua */}
-            <div className="selected-container">
-              <div className="selectedWords">
-                {selectedWords[sentence.id]?.map((word, idx) => (
-                  <Text
-                    key={idx}
-                    className="word selected-word"
-                    onClick={() => handleSelectedWordClick(sentence.id, word)}
-                  >
-                    {word}
-                  </Text>
-                ))}
-              </div>
-              {isChecked && checkedResults[sentence.id] !== undefined && (
-                <Text className="result-icon">
-                  {checkedResults[sentence.id] ? '✅' : '❌'}
-                </Text>
-              )}
-            </div>
-
-            <div className="testBookEngName" style={{ textAlign: 'right', marginTop: 5 }}>
-              {sentence.bookEngName}
+            <div className="match-actions">
+              <Button
+                type="primary"
+                icon={<CheckCircleOutlined />}
+                onClick={() => setOpenConfirmModal(true)}
+                disabled={isChecked || total === 0}
+              >
+                Kiểm tra kết quả
+              </Button>
+              <Button icon={<ReloadOutlined />} onClick={reloadTest}>
+                Làm lại
+              </Button>
             </div>
           </div>
-        ))
-      )}
-
-      {/* Nut kiem tra ket qua va lam lai - chi hien khi co du lieu */}
-      {sentences.length > 0 && (
-        <div className="button-container">
-          <Button
-            type="primary"
-            onClick={() => setOpenConfirmModal(true)}
-            className="check-btn"
-            disabled={isChecked}
-          >
-            Ket qua
-          </Button>
-          <Button onClick={reloadTest} className="reload-btn">
-            <ReloadOutlined /> Lam lai
-          </Button>
+          <Progress percent={total ? (done / total) * 100 : 0} showInfo={false} size="small" />
         </div>
-      )}
+      </div>
+
+      <div className="match-inner">
+        {loading ? (
+          <div className="match-loading"><Spin size="large" /></div>
+        ) : total === 0 ? (
+          <Empty className="match-empty" description="Không có bài kiểm tra" />
+        ) : (
+          <div className="sort-list">
+            {sentences.map((sentence, index) => {
+              const result = isChecked ? checkedResults[sentence.id] : undefined;
+              const picked = selectedWords[sentence.id] || [];
+
+              return (
+                <article
+                  key={sentence.id}
+                  className={`sort-card ${result === true ? 'is-correct' : result === false ? 'is-wrong' : ''}`}
+                >
+                  <div className="sort-head">
+                    <span className="sort-number">{index + 1}</span>
+                    <p className="sort-vi">{sentence.vi}</p>
+                    <Button
+                      shape="circle"
+                      aria-label="Nghe câu này"
+                      icon={currentPlayingId === sentence.id ? <PauseOutlined /> : <PlayCircleOutlined />}
+                      onClick={() =>
+                        toggleAudio(sentence.id, sentence.audio, sentence.startTime, sentence.endTime)
+                      }
+                    />
+                  </div>
+
+                  {/* Vung tu da chon */}
+                  <div className="sort-answer">
+                    {picked.length === 0 && (
+                      <span className="sort-placeholder">Bấm vào các từ bên dưới để ghép thành câu</span>
+                    )}
+                    {picked.map((word, idx) => (
+                      <button
+                        type="button"
+                        key={idx}
+                        className="sort-chip is-picked"
+                        disabled={isChecked}
+                        onClick={() => handleSelectedWordClick(sentence.id, word)}
+                      >
+                        {word}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Ngan hang tu (chua chon) */}
+                  <div className="sort-bank">
+                    {wordBank[sentence.id]?.map((word, idx) => (
+                      <button
+                        type="button"
+                        key={idx}
+                        className="sort-chip"
+                        disabled={isChecked}
+                        onClick={() => handleWordClick(sentence.id, word)}
+                      >
+                        {word}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Cau sai thi hien dap an dung */}
+                  {result === false && <p className="sort-correct">Đáp án đúng: {sentence.eng}</p>}
+
+                  {sentence.bookEngName && <div className="sort-book">{sentence.bookEngName}</div>}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       {/* Modal xac nhan truoc khi kiem tra */}
       <Modal
-        title="Xac nhan"
+        title="Xác nhận"
         open={openConfirmModal}
         onOk={handleCheckResults}
         confirmLoading={confirmLoading}
         onCancel={() => setOpenConfirmModal(false)}
+        okText="Kiểm tra"
+        cancelText="Hủy"
         centered
       >
-        <p>Ban co chac chan muon kiem tra ket qua?</p>
+        <p>Bạn có chắc chắn muốn kiểm tra kết quả?</p>
       </Modal>
 
       {/* Modal hien thi diem sau khi kiem tra */}
-      {isChecked && (
-        <Modal
-          title={
-            <div style={{ textAlign: 'center', fontSize: 28, fontWeight: 'bold' }}>
-              Ket qua
-            </div>
-          }
-          open={openResultModal}
-          onOk={() => setOpenResultModal(false)}
-          onCancel={() => setOpenResultModal(false)}
-          width={600}
-          centered
-          footer={
-            <div style={{ textAlign: 'center' }}>
-              <Button type="primary" onClick={() => setOpenResultModal(false)}>
-                OK
-              </Button>
-              <Button onClick={() => setOpenResultModal(false)} style={{ marginLeft: 10 }}>
-                Huy
-              </Button>
-            </div>
-          }
-        >
-          <div style={{ textAlign: 'center', fontSize: 24 }}>
-            {score === sentences.length ? (
-              <CheckCircleOutlined style={{ color: 'green', fontSize: 64 }} />
-            ) : (
-              <CloseCircleOutlined style={{ color: 'red', fontSize: 64 }} />
-            )}
-          </div>
-          <Text
-            className="score"
-            style={{
-              display: 'block',
-              textAlign: 'center',
-              marginTop: 10,
-              fontSize: 20,
-              fontWeight: 'bold',
-            }}
-          >
-            Diem: {score} / {limit}
-          </Text>
-        </Modal>
-      )}
-    </div>
+      <Modal
+        title="Kết quả"
+        open={isChecked && openResultModal}
+        onOk={() => { setOpenResultModal(false); reloadTest(); }}
+        onCancel={() => setOpenResultModal(false)}
+        okText="Làm lại"
+        cancelText="Xem bài làm"
+        width={420}
+        centered
+      >
+        <div className={`match-result ${allCorrect ? 'is-correct' : 'is-wrong'}`}>
+          {allCorrect ? <CheckCircleOutlined /> : <CloseCircleOutlined />}
+          <strong>{score} / {total}</strong>
+          <span>câu xếp đúng</span>
+        </div>
+      </Modal>
+    </main>
   );
 };
 
