@@ -14,10 +14,14 @@ import org.springframework.stereotype.Component;
 import javax.sql.DataSource;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -77,9 +81,81 @@ public class RunSQLComponent {
         return new JdbcTemplate(resolveDataSource());
     }
 
+    /** 3 bang cua trang Quan ly tai chinh. Gia vang da co CHART.sql */
+    private static final String[] FINANCE_TABLES = {"EXPENSES", "SAVINGS", "GOLD_INVESTMENTS"};
+    private static final String FINANCE_FILE = "SQL_FINANCE.sql";
+
+    /**
+     * Ghi du lieu 3 bang tai chinh ra file SQL_FINANCE.sql, moi lan export ghi de len file nay.
+     * File chi nap du lieu vao bang dang trong, nen chay lai khong ghi de du lieu moi hon.
+     */
+    public Map<String, Integer> generalFinance() throws SQLException, IOException {
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        StringBuilder sql = new StringBuilder("-- Sao luu chi tieu, tiet kiem, vang. Tao bang nut Export tren trang Tai chinh\n");
+        sql.append("-- Chi nap vao bang dang trong. Phai chay TRUOC 1_SQL_CREATE_TABLES.sql de du lieu vang mau khong chen vao\n\n");
+
+        try (Connection connection = resolveDataSource().getConnection();
+             Statement statement = connection.createStatement()) {
+            for (String table : FINANCE_TABLES) {
+                try (ResultSet ddl = statement.executeQuery("SHOW CREATE TABLE " + table)) {
+                    ddl.next();
+                    sql.append(ddl.getString(2).replaceFirst("(?i)CREATE TABLE `?" + table + "`?",
+                            "CREATE TABLE IF NOT EXISTS " + table)).append(";\n\n");
+                }
+
+                List<String> rows = new ArrayList<>();
+                List<String> columns = new ArrayList<>();
+                try (ResultSet resultSet = statement.executeQuery("SELECT * FROM " + table + " ORDER BY ID")) {
+                    ResultSetMetaData meta = resultSet.getMetaData();
+                    for (int i = 1; i <= meta.getColumnCount(); i++) {
+                        columns.add(meta.getColumnName(i));
+                    }
+                    while (resultSet.next()) {
+                        List<String> values = new ArrayList<>();
+                        for (int i = 1; i <= columns.size(); i++) {
+                            values.add(toSqlValue(resultSet.getString(i)));
+                        }
+                        rows.add("(" + String.join(", ", values) + ")");
+                    }
+                }
+                counts.put(table, rows.size());
+
+                if (!rows.isEmpty()) {
+                    String temp = "TMP_" + table;
+                    sql.append("CREATE TEMPORARY TABLE ").append(temp).append(" LIKE ").append(table).append(";\n");
+                    sql.append("INSERT INTO ").append(temp).append(" (").append(String.join(", ", columns)).append(") VALUES\n");
+                    sql.append(String.join(",\n", rows)).append(";\n");
+                    sql.append("INSERT INTO ").append(table).append(" SELECT * FROM ").append(temp)
+                            .append(" WHERE NOT EXISTS (SELECT 1 FROM ").append(table).append(");\n");
+                    sql.append("DROP TEMPORARY TABLE ").append(temp).append(";\n\n");
+                }
+            }
+        }
+
+        // DB trong hoan toan thi khong ghi, tranh de mat ban sao luu dang co
+        if (counts.values().stream().allMatch(count -> count == 0)) {
+            throw new IOException("Ca 3 bang deu trong, giu nguyen file " + FINANCE_FILE + " cu");
+        }
+
+        Files.write(Paths.get(path + FINANCE_FILE), sql.toString().getBytes(StandardCharsets.UTF_8));
+        return counts;
+    }
+
+    // Moi dong du lieu nam tren 1 dong cua file, nen xuong dong duoc ghi thanh \n
+    private static String toSqlValue(String value) {
+        if (value == null) {
+            return "NULL";
+        }
+        return "'" + value.replace("\\", "\\\\").replace("'", "''").replace("\r", "\\r").replace("\n", "\\n") + "'";
+    }
+
     //    @PostConstruct
     public void insertContent() throws SQLException, IOException {
         List<String> scripts = new ArrayList<>();
+        // Ban sao luu tai chinh phai chay truoc 1_SQL_CREATE_TABLES (file nay nap du lieu vang mau vao bang trong)
+        if (new File(path + FINANCE_FILE).exists()) {
+            scripts.add(path + FINANCE_FILE);
+        }
         // Thêm các file cấu trúc cơ bản trước
         scripts.add(path + "1_SQL_CREATE_TABLES.sql");
         scripts.add(path + "2_SQL_CREATE_DATA.sql");

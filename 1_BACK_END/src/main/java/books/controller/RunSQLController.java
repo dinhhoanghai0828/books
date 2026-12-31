@@ -103,6 +103,21 @@ public class RunSQLController {
     }
 
     /**
+     * Sao luu 3 bang tai chinh (chi tieu, tiet kiem, vang) ra file 3_DATABASE/SQL_FINANCE.sql
+     */
+    @PostMapping("/finance-export")
+    public ResponseEntity<?> financeExport() {
+        try {
+            Map<String, Integer> counts = runSQLComponent.generalFinance();
+            String message = String.format("Đã ghi 3_DATABASE/SQL_FINANCE.sql: %d khoản chi, %d sổ tiết kiệm, %d lần mua vàng.",
+                    counts.get("EXPENSES"), counts.get("SAVINGS"), counts.get("GOLD_INVESTMENTS"));
+            return new ResponseEntity<>(new BaseResponse("00", message), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new BaseResponse("99", "finance-export failed: " + e.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    /**
      * API 4: Cập nhật dữ liệu bảng VOLUMES vào file 2_SQL_CREATE_DATA.sql
      * Ghi đè phần -- DU LIEU BANG VOLUMES, giữ nguyên phần header
      */
