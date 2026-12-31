@@ -156,8 +156,8 @@ public class ChartAdapterImpl implements ChartAdapter {
                 }
 
                 if (investmentDataMap.containsKey("Nhẫn")) {
-                    //  Gia ban vang nhan tai cua tiem thuong hieu nen phai tru bot 12 trieu chenh lech voi nhan tu nhan
-                    double ringSalePrice = rs.getDouble("DOMESTIC_RING_SALE_PRICE") - 12000000;
+                    // Dung dung gia tiem mua lai trong bang CHARTS, giong trang Quan ly tai chinh
+                    double ringSalePrice = rs.getDouble("DOMESTIC_RING_SALE_PRICE");
                     for (double[] data : investmentDataMap.get("Nhẫn")) {
                         //  data[0]: gia luc mua
                         //  data[1]: so luong mua
