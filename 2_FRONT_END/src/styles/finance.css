@@ -177,3 +177,8 @@
   color: #874d00;
   font-weight: 700;
 }
+
+.fn-loading {
+  display: block;
+  margin: 32px auto;
+}

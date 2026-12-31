@@ -11,7 +11,7 @@ import {
   ShoppingCartOutlined,
   WalletOutlined,
 } from '@ant-design/icons';
-import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Spin, Table, Tag } from 'antd';
+import { Button, DatePicker, Form, Grid, Input, InputNumber, message, Modal, Popconfirm, Select, Spin, Table, Tag } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
 import { API_DATE_FORMAT, formatMoney, OWNER_OPTIONS, OWNERS, UNASSIGNED } from './format';
@@ -69,6 +69,7 @@ const GoldTab = ({ onChanged }: { onChanged: () => void }) => {
   const [editing, setEditing] = useState<Partial<GoldPurchase> | null>(null);
   const [saving, setSaving] = useState(false);
   const [form] = Form.useForm<FormValues>();
+  const wide = Grid.useBreakpoint().md;
   // Gia tiem ban ra moi nhat theo loai vang, dung dien san gia mua
   const [shopPrices, setShopPrices] = useState<Record<string, number>>({});
 
@@ -252,7 +253,7 @@ const GoldTab = ({ onChanged }: { onChanged: () => void }) => {
           scroll={{ x: 'max-content' }}
           pagination={{ pageSize: 10, showSizeChanger: false, hideOnSinglePage: true }}
           columns={[
-            { title: 'Ngày mua', dataIndex: 'purchaseDate', render: formatDate },
+            { title: 'Ngày mua', dataIndex: 'purchaseDate', fixed: 'left', render: formatDate },
             {
               title: 'Chủ sở hữu',
               dataIndex: 'owner',
@@ -281,6 +282,7 @@ const GoldTab = ({ onChanged }: { onChanged: () => void }) => {
             {
               title: 'Thao tác',
               key: 'actions',
+              fixed: wide ? 'right' : undefined,
               align: 'center',
               render: (_, row) => (
                 <>

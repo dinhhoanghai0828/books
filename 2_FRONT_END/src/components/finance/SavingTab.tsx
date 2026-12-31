@@ -11,7 +11,7 @@ import {
   RiseOutlined,
   SaveOutlined,
 } from '@ant-design/icons';
-import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Table, Tag } from 'antd';
+import { Button, DatePicker, Form, Grid, Input, InputNumber, message, Modal, Popconfirm, Select, Table, Tag } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
 import { API_DATE_FORMAT, daysLeft, formatMoney, isClosed, OWNER_OPTIONS, OWNERS, UNASSIGNED } from './format';
@@ -84,14 +84,22 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
   const [editing, setEditing] = useState<Partial<Saving> | null>(null);
   const [saving, setSaving] = useState(false);
   const [form] = Form.useForm<FormValues>();
+  // Man hinh hep khong ghim cot thao tac, tranh che het phan cuon
+  const wide = Grid.useBreakpoint().md;
   const term = termBetween(Form.useWatch('depositDate', form), Form.useWatch('closedDate', form));
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      // So dang gui len truoc
+      // So dang gui len truoc, so sap den han dung dau
       const list = await getSavings();
-      setRows([...list].sort((a, b) => Number(isClosed(a.closedDate)) - Number(isClosed(b.closedDate))));
+      setRows(
+        [...list].sort(
+          (a, b) =>
+            Number(isClosed(a.closedDate)) - Number(isClosed(b.closedDate)) ||
+            (endDate(a) ?? '9999-12-31').localeCompare(endDate(b) ?? '9999-12-31')
+        )
+      );
     } catch (error: any) {
       message.error(`Không tải được sổ tiết kiệm: ${error.message}`);
     } finally {
@@ -206,6 +214,7 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
             {
               title: 'Nơi gửi',
               dataIndex: 'name',
+              fixed: 'left',
               render: (name: string) => (
                 <span className="fn-icon-text">
                   <BankOutlined />
@@ -271,6 +280,7 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
             {
               title: 'Thao tác',
               key: 'actions',
+              fixed: wide ? 'right' : undefined,
               align: 'center',
               render: (_, row) => (
                 <>

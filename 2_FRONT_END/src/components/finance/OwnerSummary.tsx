@@ -31,6 +31,10 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
   // Dong "Chua phan loai" chi hien khi con du lieu chua gan
   const visible = rows.filter((row) => row.owner !== UNASSIGNED || row.sum > 0 || row.quantity > 0);
 
+  // Dong tong cong tat ca chu so huu
+  const sumOf = (key: 'saving' | 'daily' | 'accrued' | 'expected' | 'quantity' | 'gold' | 'sum') =>
+    visible.reduce((all, row) => all + row[key], 0);
+
   return (
     <section className="gc-card">
       <div className="gc-card-head">
@@ -45,8 +49,20 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
         size="middle"
         pagination={false}
         scroll={{ x: 'max-content' }}
+        summary={() => (
+          <Table.Summary.Row className="fn-total">
+            <Table.Summary.Cell index={0} className="fn-total-label">
+              Tổng
+            </Table.Summary.Cell>
+            {(['saving', 'daily', 'accrued', 'expected', 'quantity', 'gold', 'sum'] as const).map((key, i) => (
+              <Table.Summary.Cell key={key} index={i + 1} align="right">
+                {key === 'quantity' ? formatQuantity(sumOf(key)) : formatMoney(sumOf(key))}
+              </Table.Summary.Cell>
+            ))}
+          </Table.Summary.Row>
+        )}
         columns={[
-          { title: 'Chủ sở hữu', dataIndex: 'owner' },
+          { title: 'Chủ sở hữu', dataIndex: 'owner', fixed: 'left' },
           { title: 'Tiết kiệm', dataIndex: 'saving', align: 'right', render: formatMoney },
           {
             title: 'Lãi mỗi ngày',

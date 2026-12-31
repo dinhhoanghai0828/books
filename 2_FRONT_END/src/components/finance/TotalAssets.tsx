@@ -1,6 +1,7 @@
 'use client';
 import { getGoldSummary, getSavings } from '@/utils/apiService';
-import { BankOutlined, GoldOutlined, TrophyOutlined } from '@ant-design/icons';
+import { BankOutlined, GoldOutlined, PieChartOutlined, TrophyOutlined } from '@ant-design/icons';
+import { Empty, Spin, Tabs, TabsProps } from 'antd';
 import { useEffect, useState } from 'react';
 import AssetShareChart from './AssetShareChart';
 import { accruedInterest, dailyInterest, formatMoney, isClosed } from './format';
@@ -15,8 +16,9 @@ interface Totals {
 
 const show = (value: number | null | undefined) => (value === null || value === undefined ? '-' : formatMoney(value));
 
+// 3 o tong luon hien, ben duoi la cac tab; bieu do va bang vo/chong nam o tab Tong quan
 // Tong tien tiet kiem dang gui (tien goc) + gia tri vang hien co theo gia moi nhat
-const TotalAssets = ({ version }: { version: number }) => {
+const TotalAssets = ({ version, tabs }: { version: number; tabs: NonNullable<TabsProps['items']> }) => {
   const [totals, setTotals] = useState<Totals>();
 
   useEffect(() => {
@@ -55,6 +57,18 @@ const TotalAssets = ({ version }: { version: number }) => {
   // Thieu 1 trong 2 thi khong cong, tranh hien tong thap hon thuc te
   const total = totals && totals.saving !== null && totals.gold !== null ? totals.saving + totals.gold : null;
 
+  const overview = !totals ? (
+    <Spin className="fn-loading" />
+  ) : total === null ? (
+    <Empty description="Chưa đủ dữ liệu tiết kiệm và giá vàng để tổng hợp" />
+  ) : (
+    <>
+      {/* Chi ve khi co du ca 2 so, thieu 1 ben thi ty le se sai */}
+      {total > 0 && <AssetShareChart saving={totals.saving!} gold={totals.gold!} />}
+      {totals.savings && totals.purchases && <OwnerSummary savings={totals.savings} purchases={totals.purchases} />}
+    </>
+  );
+
   return (
     <>
       <div className="gc-stats fn-assets">
@@ -83,9 +97,10 @@ const TotalAssets = ({ version }: { version: number }) => {
           <div className="gc-unit">Giá trị hiện tại của số vàng đang giữ</div>
         </div>
       </div>
-      {/* Chi ve khi co du ca 2 so, thieu 1 ben thi ty le se sai */}
-      {totals && total !== null && total > 0 && <AssetShareChart saving={totals.saving!} gold={totals.gold!} />}
-      {totals?.savings && totals.purchases && <OwnerSummary savings={totals.savings} purchases={totals.purchases} />}
+      <Tabs
+        destroyInactiveTabPane
+        items={[{ key: 'overview', label: 'Tổng quan', icon: <PieChartOutlined />, children: overview }, ...tabs]}
+      />
     </>
   );
 };
