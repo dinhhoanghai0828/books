@@ -3,7 +3,7 @@ import { getGoldSummary, getSavings } from '@/utils/apiService';
 import { BankOutlined, GoldOutlined, TrophyOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import AssetShareChart from './AssetShareChart';
-import { formatMoney, isClosed } from './format';
+import { accruedInterest, dailyInterest, formatMoney, isClosed } from './format';
 import OwnerSummary, { OwnerAsset } from './OwnerSummary';
 
 interface Totals {
@@ -23,7 +23,16 @@ const TotalAssets = ({ version }: { version: number }) => {
     let latest = true;
     const saving = getSavings()
       .then((rows) =>
-        rows.filter((row) => !isClosed(row.closedDate)).map((row) => ({ owner: row.owner, value: row.amount, quantity: 0 }))
+        rows
+          .filter((row) => !isClosed(row.closedDate))
+          .map((row) => ({
+            owner: row.owner,
+            value: row.amount,
+            quantity: 0,
+            accrued: accruedInterest(row.amount, row.interestRate, row.depositDate),
+            daily: dailyInterest(row.amount, row.interestRate, row.depositDate),
+            expected: (row.amount * (row.interestRate ?? 0) * (row.termMonths ?? 0)) / 1200,
+          }))
       )
       .catch(() => null);
     const gold = getGoldSummary()

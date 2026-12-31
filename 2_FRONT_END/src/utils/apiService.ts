@@ -553,7 +553,7 @@ export const runVolumesExport = async (): Promise<string> => {
   }
 };
 
-// Sao luu chi tieu, tiet kiem, vang ra file 3_DATABASE/SQL_FINANCE.sql
+// Sao luu chi tieu, tiet kiem, vang vao file 3_DATABASE/1_SQL_CREATE_TABLES.sql
 export const runFinanceExport = async (): Promise<string> => {
   try {
     const response = await apiClient.post('/run-sql/finance-export');

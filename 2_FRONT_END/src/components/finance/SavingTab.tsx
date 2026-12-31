@@ -336,11 +336,7 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
           <Form.Item
             name="closedDate"
             label="Ngày tất toán"
-            extra={
-              term === null
-                ? 'Để trống nếu gửi không kỳ hạn'
-                : `Kỳ hạn: ${term} tháng. Từ ngày này sổ không còn tính vào tổng`
-            }
+            extra="Từ ngày này sổ không còn tính vào tổng. Để trống nếu gửi không kỳ hạn"
             dependencies={['depositDate']}
             rules={[
               ({ getFieldValue }) => ({
@@ -355,6 +351,16 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
             ]}
           >
             <DatePicker format="DD/MM/YYYY" className="fn-full" />
+          </Form.Item>
+          {/* Chi de xem: tu tinh tu ngay mo so den ngay tat toan */}
+          <Form.Item label="Kỳ hạn">
+            <Input
+              disabled
+              className="fn-term"
+              prefix={<ClockCircleOutlined />}
+              value={term ? `${term} tháng` : 'Không kỳ hạn'}
+              aria-label="Kỳ hạn"
+            />
           </Form.Item>
           <Form.Item name="interestRate" label="Lãi suất (%/năm)">
             <InputNumber prefix={<PercentageOutlined />} className="fn-full" min={0} max={100} step={0.1} decimalSeparator="." />
