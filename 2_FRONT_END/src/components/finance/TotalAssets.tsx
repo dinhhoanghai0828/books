@@ -42,7 +42,7 @@ const TotalAssets = ({ version, tabs }: { version: number; tabs: NonNullable<Tab
         // Gia tri tung lan mua = so cay x gia tiem mua lai cua loai vang do
         const price = (type: string) => holdings.find((row) => row.type === type)?.sellPrice ?? null;
         if (holdings.some((row) => row.value === null)) return null;
-        return purchases.map((row) => ({ owner: row.owner, value: (price(row.type) ?? 0) * row.quantity, quantity: row.quantity }));
+        return purchases.map((row) => ({ owner: row.owner, value: (price(row.type) ?? 0) * row.quantity, quantity: row.quantity, type: row.type }));
       })
       .catch(() => null);
     const sum = (rows: OwnerAsset[] | null) => (rows ? rows.reduce((total, row) => total + row.value, 0) : null);

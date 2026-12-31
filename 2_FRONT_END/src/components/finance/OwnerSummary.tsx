@@ -7,6 +7,7 @@ export interface OwnerAsset {
   owner?: string | null;
   value: number;
   quantity: number; // so cay vang, tiet kiem de 0
+  type?: string; // loai vang: Miếng (SJC) / Nhẫn
   accrued?: number; // lai tiet kiem tinh den hom nay
   expected?: number; // lai khi dao han
   daily?: number; // lai tang them moi ngay
@@ -25,17 +26,19 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
     const saving = total(savings.filter(mine), 'value');
     const gold = total(purchases.filter(mine), 'value');
     const quantity = total(purchases.filter(mine), 'quantity');
+    const sjc = total(purchases.filter((row) => mine(row) && row.type === 'Miếng'), 'quantity');
+    const ring = total(purchases.filter((row) => mine(row) && row.type === 'Nhẫn'), 'quantity');
     const accrued = total(savings.filter(mine), 'accrued');
     const expected = total(savings.filter(mine), 'expected');
     const daily = total(savings.filter(mine), 'daily');
     const books = savings.filter(mine).length; // chi so dang gui
-    return { owner, books, saving, daily, accrued, expected, gold, quantity, sum: saving + gold };
+    return { owner, books, saving, daily, accrued, expected, gold, quantity, sjc, ring, sum: saving + gold };
   });
   // Dong "Chua phan loai" chi hien khi con du lieu chua gan
   const visible = rows.filter((row) => row.owner !== UNASSIGNED || row.sum > 0 || row.quantity > 0);
 
   // Dong tong cong tat ca chu so huu
-  const sumOf = (key: 'books' | 'saving' | 'daily' | 'accrued' | 'expected' | 'quantity' | 'gold' | 'sum') =>
+  const sumOf = (key: 'books' | 'saving' | 'daily' | 'accrued' | 'expected' | 'quantity' | 'sjc' | 'ring' | 'gold' | 'sum') =>
     visible.reduce((all, row) => all + row[key], 0);
 
   // Phan tram tai san cua 1 nguoi tren tong tai san
@@ -62,12 +65,12 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
         summary={() => (
           <Table.Summary.Row className="fn-total">
             <Table.Summary.Cell index={0}>Tổng</Table.Summary.Cell>
-            {(['books', 'saving', 'daily', 'accrued', 'expected', 'quantity', 'gold', 'sum'] as const).map((key, i) => (
+            {(['books', 'saving', 'daily', 'accrued', 'expected', 'sjc', 'ring', 'quantity', 'gold', 'sum'] as const).map((key, i) => (
               <Table.Summary.Cell key={key} index={i + 1} align="right" className={key === 'sum' ? 'fn-highlight' : undefined}>
-                {key === 'sum' ? <span className="fn-share-pill">{formatMoney(sumOf(key))}</span> : key === 'books' ? sumOf(key) : key === 'quantity' ? formatQuantity(sumOf(key)) : formatMoney(sumOf(key))}
+                {key === 'sum' ? <span className="fn-share-pill">{formatMoney(sumOf(key))}</span> : key === 'books' ? sumOf(key) : key === 'sjc' || key === 'ring' || key === 'quantity' ? formatQuantity(sumOf(key)) : formatMoney(sumOf(key))}
               </Table.Summary.Cell>
             ))}
-            <Table.Summary.Cell index={9} align="right" className="fn-highlight"><span className="fn-share-pill">{share(sumOf('sum'))}</span></Table.Summary.Cell>
+            <Table.Summary.Cell index={11} align="right" className="fn-highlight"><span className="fn-share-pill">{share(sumOf('sum'))}</span></Table.Summary.Cell>
           </Table.Summary.Row>
         )}
         columns={[
@@ -98,7 +101,9 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
             ),
             className: 'fn-group-gold',
             children: [
-              { title: 'Số cây', dataIndex: 'quantity', align: 'right', className: 'fn-group-gold', render: formatQuantity },
+              { title: 'SJC', dataIndex: 'sjc', align: 'right', className: 'fn-group-gold', render: formatQuantity },
+              { title: 'Nhẫn', dataIndex: 'ring', align: 'right', className: 'fn-group-gold', render: formatQuantity },
+              { title: 'Tổng cây', dataIndex: 'quantity', align: 'right', className: 'fn-group-gold', render: (value: number) => <strong>{formatQuantity(value)}</strong> },
               { title: 'Giá trị hiện tại', dataIndex: 'gold', align: 'right', className: 'fn-group-gold', render: formatMoney },
             ],
           },
