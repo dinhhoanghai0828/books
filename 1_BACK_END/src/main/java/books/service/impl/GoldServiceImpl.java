@@ -20,8 +20,6 @@ import java.util.Map;
 @Service
 public class GoldServiceImpl implements GoldService {
     private static final String RING = "Nhẫn";
-    // Cung cach tinh voi trang bieu do (ChartAdapterImpl): tiem mua lai nhan thap hon gia niem yet 12 trieu/cay
-    private static final BigDecimal RING_DISCOUNT = new BigDecimal("12000000");
 
     private static final String BAR = "Miếng";
     private static final BigDecimal MAX_QUANTITY = new BigDecimal("999.9"); // vua DECIMAL(4,1)
@@ -53,8 +51,6 @@ public class GoldServiceImpl implements GoldService {
             });
             holding.setQuantity(holding.getQuantity().add(quantity));
             holding.setCapital(holding.getCapital().add(purchase.getCapital()));
-            BigDecimal sell = sellPrice(latest, purchase.getType());
-            purchase.setValue(sell == null ? null : sell.multiply(quantity));
         }
 
         for (GoldHoldingDTO holding : holdings.values()) {
@@ -124,10 +120,8 @@ public class GoldServiceImpl implements GoldService {
         if (latest == null) {
             return null;
         }
-        if (RING.equals(type)) {
-            return latest.ring == null ? null : latest.ring.subtract(RING_DISCOUNT);
-        }
-        return latest.bar;
+        // Lay dung gia tiem mua lai trong bang CHARTS, khong dieu chinh them
+        return RING.equals(type) ? latest.ring : latest.bar;
     }
 
     private static BigDecimal orZero(BigDecimal value) {

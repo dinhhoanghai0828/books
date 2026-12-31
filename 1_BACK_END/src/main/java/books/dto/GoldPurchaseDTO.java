@@ -10,7 +10,6 @@ public class GoldPurchaseDTO {
     private BigDecimal price; // gia mua 1 cay
     private BigDecimal capital;
     private String comment;
-    private BigDecimal value; // gia tri hien tai, null neu chua co gia
 
     public Integer getId() {
         return id;
@@ -66,13 +65,5 @@ public class GoldPurchaseDTO {
 
     public void setComment(String comment) {
         this.comment = comment;
-    }
-
-    public BigDecimal getValue() {
-        return value;
-    }
-
-    public void setValue(BigDecimal value) {
-        this.value = value;
     }
 }
