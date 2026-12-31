@@ -70,13 +70,18 @@ const STATIC_MENU_ITEMS: MenuItem[] = [
       { label: '6. Lựa chọn đáp án đúng', key: 'lua-chon-dap-an', href: '/multiple-choice' },
     ],
   },
-  {
-    label: 'Biểu đồ',
-    key: 'bieudo',
-    icon: <LineChartOutlined />,
-    href: '/chart',
-  },
 ];
+
+// Muc nay luon nam cuoi, sau cac danh muc lay tu API
+const FINANCE_MENU_ITEM: MenuItem = {
+  label: 'Tài Chính',
+  key: 'taichinh',
+  icon: <LineChartOutlined />,
+  children: [
+    { label: 'Biểu đồ', key: 'bieudo', href: '/chart' },
+    { label: 'Quản lý tài chính', key: 'quan-ly-tai-chinh', href: '/finance' },
+  ],
+};
 
 // Ham chuyen doi CategoryDTO sang MenuItem
 const buildCategoryMenuItems = (categories: CategoryDTO[]): MenuItem[] => {
@@ -152,9 +157,11 @@ const HeaderComponent = () => {
       });
 
   // Combine static menu items with dynamic category menu items
-  const menuItems = loading
-      ? STATIC_MENU_ITEMS
-      : [...STATIC_MENU_ITEMS, ...buildCategoryMenuItems(categories)];
+  const menuItems = [
+    ...STATIC_MENU_ITEMS,
+    ...(loading ? [] : buildCategoryMenuItems(categories)),
+    FINANCE_MENU_ITEM,
+  ];
 
   // To sang muc menu theo duong dan hien tai (ke ca muc con)
   const findActiveKey = (items: MenuItem[]): string | undefined => {

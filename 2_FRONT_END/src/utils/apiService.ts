@@ -1,6 +1,7 @@
 import { Book } from '@/interfaces/book';
 import { Chart } from '@/interfaces/chart';
 import { ContentType } from '@/interfaces/content';
+import { Expense, ExpenseFilter, ExpenseSummary } from '@/interfaces/expense';
 import { PaginationResponse } from '@/interfaces/pagination';
 import { QuestionType, QuizResultType } from '@/interfaces/question';
 import { Volume } from '@/interfaces/volume';
@@ -655,6 +656,73 @@ export const getMathQuestionsByCategoryCode = async (categoryCode: string, tongH
       : `/math/questions/${categoryCode}`;
     const response = await apiClient.get(url);
     return response.data;
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// ============================================================
+// EXPENSES (Quan ly tai chinh)
+// ============================================================
+
+// Bo cac dieu kien de trong truoc khi gui len server
+const expenseParams = (filter: ExpenseFilter, extra: Record<string, string>) => {
+  const params = new URLSearchParams(extra);
+  Object.entries(filter).forEach(([key, value]) => value && params.append(key, value));
+  return params;
+};
+
+// Danh sach loai chi tieu: ma -> ten hien thi
+export const getExpenseCategories = async (): Promise<Record<string, string>> => {
+  try {
+    const response = await apiClient.get('/expense/categories');
+    return response.data;
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// Tim kiem khoan chi theo khoang ngay, loai, tu khoa; co phan trang
+export const searchExpenses = async (
+    filter: ExpenseFilter,
+    page: number,
+    size: number
+): Promise<PaginationResponse<Expense>> => {
+  try {
+    const params = expenseParams(filter, { page: (page - 1).toString(), size: size.toString() });
+    const response = await apiClient.get(`/expense/search?${params}`);
+    return response.data;
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// Tong tien theo ngay, thang, nam hoac loai chi tieu
+export const getExpenseSummary = async (
+    filter: ExpenseFilter,
+    groupBy: 'day' | 'month' | 'year' | 'category'
+): Promise<ExpenseSummary[]> => {
+  try {
+    const response = await apiClient.get(`/expense/summary?${expenseParams(filter, { groupBy })}`);
+    return response.data;
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// Them moi (chua co id) hoac sua (da co id)
+export const saveExpense = async (expense: Expense): Promise<void> => {
+  try {
+    if (expense.id) await apiClient.put('/expense/update', expense);
+    else await apiClient.post('/expense/insert', expense);
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+export const deleteExpense = async (id: number): Promise<void> => {
+  try {
+    await apiClient.delete(`/expense/delete/${id}`);
   } catch (error: any) {
     throw new Error(getErrorMessage(error));
   }
