@@ -1,451 +1,342 @@
 'use client';
-import { getChart } from '@/utils/apiService';
-import { Button, DatePicker, Input, message, Space, Table } from 'antd';
-import { SortOrder } from 'antd/es/table/interface';
-import dayjs, { Dayjs } from 'dayjs';
-import { useState } from 'react';
+import GoldCharts, { COLORS } from '@/components/chart/GoldCharts';
 import {
-  CartesianGrid,
-  Legend,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+  findExtremes,
+  formatMillion,
+  formatUSD,
+  formatVND,
+  GoldRow,
+  toRows,
+} from '@/components/chart/goldData';
+import { getChart } from '@/utils/apiService';
+import { Button, DatePicker, Empty, Input, message, Segmented, Spin, Table, Tabs } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import dayjs, { Dayjs } from 'dayjs';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../../styles/chart.css';
-
-// ============================================================
-// TYPES
-// ============================================================
-
-// Du lieu da xu ly them 2 truong chenh lech tinh toan
-interface ChartRowData {
-  createdAt: string;
-  worldPrice: number;
-  worldPriceVND: number;
-  domesticPurchasePrice: number;
-  domesticSalePrice: number;
-  domesticRingPurchasePrice: number;
-  domesticRingSalePrice: number;
-  dollarPrice: number;
-  profitGoldBar: number;
-  profitGoldRing: number;
-  totalProfit: number;
-  totalInvestment: number;
-  totalInvestmentDiff: number;
-  ringWorldDiff: number;
-  domesticWorldDiff: number;
-}
 
 // ============================================================
 // CONSTANTS
 // ============================================================
 
-// Dinh nghia cau hinh cac cot dung chung cho ca 2 bang (bang chinh va bang extreme)
-const SHARED_COLUMNS = [
+// Cac khoang thoi gian chon nhanh (so thang tinh lui tu hom nay)
+const RANGES = [
+  { label: '1 tháng', value: 1 },
+  { label: '3 tháng', value: 3 },
+  { label: '6 tháng', value: 6 },
+  { label: '1 năm', value: 12 },
+];
+
+// Cac bo loc theo khoang gia
+const PRICE_FILTERS = [
+  { key: 'worldPrice', label: 'Giá thế giới (USD/oz)' },
+  { key: 'ring', label: 'Giá nhẫn bán ra (VND)' },
+  { key: 'sjc', label: 'Giá SJC bán ra (VND)' },
+] as const;
+
+type FilterKey = (typeof PRICE_FILTERS)[number]['key'];
+type PriceFilters = Record<FilterKey, { min: string; max: string }>;
+
+const EMPTY_FILTERS: PriceFilters = {
+  worldPrice: { min: '', max: '' },
+  ring: { min: '', max: '' },
+  sjc: { min: '', max: '' },
+};
+
+const moneyColumn = (title: string, key: keyof GoldRow) => ({
+  title,
+  dataIndex: key,
+  key,
+  align: 'right' as const,
+  render: (value: number) => formatVND(value),
+});
+
+// API tra ve chuoi dang "so - phan tram%" hoac "so - so"
+const pairColumn = (title: string, key: keyof GoldRow) => ({
+  title,
+  dataIndex: key,
+  key,
+  align: 'right' as const,
+  render: (value: string) => {
+    const match = /^(-?[\d.]+) - (-?[\d.]+)(%?)$/.exec(value ?? '');
+    if (!match) return value || '-';
+    const [, first, second, percent] = match;
+    const amount = Number(first);
+    if (!percent) return `${formatVND(amount)} / ${formatVND(Number(second))}`;
+    return (
+      <span className={amount < 0 ? 'gc-down' : amount > 0 ? 'gc-up' : undefined}>
+        {formatVND(amount)} <small>({Number(second).toLocaleString('vi-VN')}%)</small>
+      </span>
+    );
+  },
+});
+
+// Cot dung chung cho ca 3 bang
+const COLUMNS: ColumnsType<GoldRow> = [
   {
     title: 'Ngày',
     dataIndex: 'createdAt',
     key: 'createdAt',
-    render: (text: string) => dayjs(text).format('YYYY-MM-DD'),
-    sorter: (a: ChartRowData, b: ChartRowData) =>
-      dayjs(a.createdAt).unix() - dayjs(b.createdAt).unix(),
-    defaultSortOrder: 'descend' as SortOrder,
+    fixed: 'left',
+    render: (text: string) => dayjs(text).format('DD/MM/YYYY'),
+    sorter: (a, b) => a.time - b.time,
+    defaultSortOrder: 'descend',
   },
-  {
-    title: 'Giá Thế Giới',
-    dataIndex: 'worldPrice',
-    key: 'worldPrice',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Tỷ giá',
-    dataIndex: 'dollarPrice',
-    key: 'dollarPrice',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Quy đổi VND',
-    dataIndex: 'worldPriceVND',
-    key: 'worldPriceVND',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Giá SJC bán ra',
-    dataIndex: 'domesticPurchasePrice',
-    key: 'domesticPurchasePrice',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Giá SJC mua vào',
-    dataIndex: 'domesticSalePrice',
-    key: 'domesticSalePrice',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Giá Nhẫn bán ra',
-    dataIndex: 'domesticRingPurchasePrice',
-    key: 'domesticRingPurchasePrice',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Giá Nhẫn mua vào',
-    dataIndex: 'domesticRingSalePrice',
-    key: 'domesticRingSalePrice',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Chênh lệch Nhẫn - Thế Giới',
-    dataIndex: 'ringWorldDiff',
-    key: 'ringWorldDiff',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Chênh lệch SJC - Thế Giới',
-    dataIndex: 'domesticWorldDiff',
-    key: 'domesticWorldDiff',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Tiền lãi SJC',
-    dataIndex: 'profitGoldBar',
-    key: 'profitGoldBar',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Tiền lãi Nhẫn',
-    dataIndex: 'profitGoldRing',
-    key: 'profitGoldRing',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Tiền lãi',
-    dataIndex: 'totalProfit',
-    key: 'totalProfit',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
-  {
-    title: 'Tiền lãi / Tiền vốn',
-    dataIndex: 'totalInvestment',
-    key: 'totalInvestment',
-    render: (value: number | string) => {
-      const num = typeof value === 'string' ? parseFloat(value) : value;
-      return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-    },
-  },
+  moneyColumn('Giá thế giới', 'worldPrice'),
+  moneyColumn('Tỷ giá', 'dollarPrice'),
+  moneyColumn('Quy đổi VND', 'worldPriceVND'),
+  moneyColumn('SJC bán ra', 'domesticPurchasePrice'),
+  moneyColumn('SJC mua vào', 'domesticSalePrice'),
+  moneyColumn('Nhẫn bán ra', 'domesticRingPurchasePrice'),
+  moneyColumn('Nhẫn mua vào', 'domesticRingSalePrice'),
+  moneyColumn('Nhẫn − Thế giới', 'ringWorldDiff'),
+  moneyColumn('SJC − Thế giới', 'domesticWorldDiff'),
+  pairColumn('Tiền lãi SJC', 'profitGoldBar'),
+  pairColumn('Tiền lãi nhẫn', 'profitGoldRing'),
+  pairColumn('Tổng tiền lãi', 'totalProfit'),
+  pairColumn('Giá trị hiện tại / Vốn', 'totalInvestment'),
 ];
+
+// ============================================================
+// THE TONG QUAN
+// ============================================================
+
+const StatCard = ({
+  label,
+  color,
+  value,
+  unit,
+  change,
+  percent,
+}: {
+  label: string;
+  color: string;
+  value: string;
+  unit: string;
+  change: string;
+  percent: number;
+}) => (
+  <div className="gc-card gc-stat">
+    <div className="gc-stat-label">
+      <span className="gc-key" style={{ background: color }} />
+      {label}
+    </div>
+    <div className="gc-stat-value">
+      {value} <span className="gc-unit">{unit}</span>
+    </div>
+    <div className={percent > 0 ? 'gc-up' : percent < 0 ? 'gc-down' : 'gc-unit'}>
+      {percent > 0 ? '▲' : percent < 0 ? '▼' : '•'} {change} (
+      {Math.abs(percent).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%)
+    </div>
+  </div>
+);
+
+const STATS = [
+  { label: 'SJC bán ra', key: 'domesticPurchasePrice', color: COLORS.sjc, usd: false },
+  { label: 'Nhẫn bán ra', key: 'domesticRingPurchasePrice', color: COLORS.ring, usd: false },
+  { label: 'Thế giới quy đổi', key: 'worldPriceVND', color: COLORS.world, usd: false },
+  { label: 'Thế giới', key: 'worldPrice', color: COLORS.world, usd: true },
+] as const;
 
 // ============================================================
 // COMPONENT
 // ============================================================
 
 const ChartPage = () => {
-  const [filteredData, setFilteredData] = useState<ChartRowData[]>([]);
+  const [rows, setRows] = useState<GoldRow[]>([]);
   const [loading, setLoading] = useState(false);
-  const [startDate, setStartDate] = useState<Dayjs>(dayjs().subtract(1, 'month'));
-  const [endDate, setEndDate] = useState<Dayjs>(dayjs());
-  
-  // Search filters for prices (range min-max)
-  const [worldPriceMin, setWorldPriceMin] = useState<string>('');
-  const [worldPriceMax, setWorldPriceMax] = useState<string>('');
-  const [shopNPurchasePriceMin, setShopNPurchasePriceMin] = useState<string>('');
-  const [shopNPurchasePriceMax, setShopNPurchasePriceMax] = useState<string>('');
-  const [shopMPurchasePriceMin, setShopMPurchasePriceMin] = useState<string>('');
-  const [shopMPurchasePriceMax, setShopMPurchasePriceMax] = useState<string>('');
+  const [startDate, setStartDate] = useState<Dayjs>(() => dayjs().subtract(1, 'month'));
+  const [endDate, setEndDate] = useState<Dayjs>(() => dayjs());
+  const [filters, setFilters] = useState<PriceFilters>(EMPTY_FILTERS);
+  const [showFilters, setShowFilters] = useState(false);
+  // Chi nhan ket qua cua lan goi moi nhat
+  const latestRequest = useRef(0);
 
-  // Format number to VND style (dot separator)
-  const formatNumber = (value: string): string => {
-    if (!value) return '';
-    const cleanValue = value.replace(/\./g, '');
-    const num = parseFloat(cleanValue);
-    if (isNaN(num)) return value;
-    return num.toLocaleString('vi-VN');
-  };
-
-  // Clean formatted number back to plain number for API
-  const cleanNumber = (value: string): string => {
-    return value.replace(/\./g, '');
-  };
-
-  // Gia tri min/max theo tong chenh lech dau tu va theo gia the gioi
-  const [extremeData, setExtremeData] = useState<ChartRowData[]>([]);
-  const [extremeWorldPriceData, setExtremeWorldPriceData] = useState<ChartRowData[]>([]);
-
-  // Lay du lieu bieu do tu API, xu ly them 2 truong chenh lech va tim min/max
-  const fetchChartData = async () => {
-    if (!startDate || !endDate) {
-      message.warning('Vui long chon ngay bat dau va ngay ket thuc truoc khi tim kiem!');
-      return;
-    }
-
+  const fetchData = useCallback(async (from: Dayjs, to: Dayjs, price: PriceFilters) => {
+    const requestId = ++latestRequest.current;
     setLoading(true);
     try {
       const data = await getChart(
-        startDate.format('YYYY-MM-DD'),
-        endDate.format('YYYY-MM-DD'),
-        cleanNumber(worldPriceMin),
-        cleanNumber(worldPriceMax),
-        cleanNumber(shopNPurchasePriceMin),
-        cleanNumber(shopNPurchasePriceMax),
-        cleanNumber(shopMPurchasePriceMin),
-        cleanNumber(shopMPurchasePriceMax)
+        from.format('YYYY-MM-DD'),
+        to.format('YYYY-MM-DD'),
+        price.worldPrice.min,
+        price.worldPrice.max,
+        price.ring.min,
+        price.ring.max,
+        price.sjc.min,
+        price.sjc.max
       );
-
-      // Tinh toan 2 truong chenh lech bo sung cho moi dong du lieu
-      const processedData: ChartRowData[] = data.map((item) => {
-        const ringPrice = Number(item.domesticRingPurchasePrice);
-        const worldVND = Number(item.worldPriceVND);
-        const domesticPrice = Number(item.domesticPurchasePrice);
-
-        return {
-          ...(item as any),
-          ringWorldDiff: ringPrice - worldVND,
-          domesticWorldDiff: domesticPrice - worldVND,
-        };
-      });
-
-      setFilteredData(processedData);
-
-      if (processedData.length > 0) {
-        // Tim dong co tong chenh lech dau tu thap nhat va cao nhat
-        const minDiff = processedData.reduce((prev, curr) =>
-          Number(curr.totalInvestmentDiff) < Number(prev.totalInvestmentDiff) ? curr : prev
-        );
-        const maxDiff = processedData.reduce((prev, curr) =>
-          Number(curr.totalInvestmentDiff) > Number(prev.totalInvestmentDiff) ? curr : prev
-        );
-        setExtremeData([minDiff, maxDiff]);
-
-        // Tim dong co gia the gioi thap nhat va cao nhat
-        const minWorldPrice = processedData.reduce((prev, curr) =>
-          curr.worldPrice < prev.worldPrice ? curr : prev
-        );
-        const maxWorldPrice = processedData.reduce((prev, curr) =>
-          curr.worldPrice > prev.worldPrice ? curr : prev
-        );
-        setExtremeWorldPriceData([minWorldPrice, maxWorldPrice]);
-      }
+      if (requestId === latestRequest.current) setRows(toRows(data));
     } catch {
-      message.error('Loi khi tai du lieu bieu do!');
+      if (requestId === latestRequest.current) message.error('Lỗi khi tải dữ liệu biểu đồ!');
     } finally {
-      setLoading(false);
+      if (requestId === latestRequest.current) setLoading(false);
     }
+  }, []);
+
+  // Tai du lieu 1 thang gan nhat khi mo trang
+  useEffect(() => {
+    fetchData(dayjs().subtract(1, 'month'), dayjs(), EMPTY_FILTERS);
+  }, [fetchData]);
+
+  const selectRange = (months: number) => {
+    const to = dayjs();
+    const from = to.subtract(months, 'month');
+    setStartDate(from);
+    setEndDate(to);
+    fetchData(from, to, filters);
   };
 
+  // Chi giu chu so, hien thi co dau cham ngan cach
+  const setPrice = (key: FilterKey, side: 'min' | 'max', value: string) =>
+    setFilters((prev) => ({ ...prev, [key]: { ...prev[key], [side]: value.replace(/\D/g, '') } }));
+
+  const search = () => fetchData(startDate, endDate, filters);
+
+  const activeRange = endDate.isSame(dayjs(), 'day')
+    ? RANGES.find((r) => startDate.isSame(endDate.subtract(r.value, 'month'), 'day'))?.value
+    : undefined;
+  const activeFilters = Object.values(filters).filter((f) => f.min || f.max).length;
+
+  const worldExtremes = useMemo(() => findExtremes(rows, 'worldPrice'), [rows]);
+  const investmentExtremes = useMemo(() => findExtremes(rows, 'totalInvestmentDiff'), [rows]);
+
+  const first = rows[0];
+  const last = rows[rows.length - 1];
+
+  const renderTable = (dataSource: GoldRow[], paginate = false) => (
+    <Table
+      dataSource={dataSource}
+      columns={COLUMNS}
+      rowKey="createdAt"
+      size="middle"
+      scroll={{ x: 'max-content' }}
+      pagination={paginate ? { pageSize: 10, showSizeChanger: false } : false}
+    />
+  );
+
   return (
-    <div className="container">
-      <h2 className="title">Bieu Do</h2>
-
-      {/* Bo loc ngay */}
-      <div className="controls" style={{ marginBottom: 16 }}>
-        <Space style={{ marginBottom: 12 }} align="center">
+    <main className="gc-page">
+      <div className="gc-container">
+        <header className="gc-head">
           <div>
-            <label style={{ display: 'block', marginBottom: 4, fontSize: 12 }}>Giá Thế Giới (Min - Max)</label>
-            <Space>
-              <Input
-                placeholder="Min"
-                value={worldPriceMin}
-                onChange={(e) => setWorldPriceMin(formatNumber(e.target.value))}
-                size="middle"
-                style={{ width: 100 }}
-              />
-              <Input
-                placeholder="Max"
-                value={worldPriceMax}
-                onChange={(e) => setWorldPriceMax(formatNumber(e.target.value))}
-                size="middle"
-                style={{ width: 100 }}
-              />
-            </Space>
+            <h1>Biểu đồ giá vàng</h1>
+            {last && <p>Cập nhật đến ngày {dayjs(last.createdAt).format('DD/MM/YYYY')}</p>}
           </div>
-          <div>
-            <label style={{ display: 'block', marginBottom: 4, fontSize: 12 }}>Giá Nhẫn bán ra (Min - Max)</label>
-            <Space>
-              <Input
-                placeholder="Min"
-                value={shopNPurchasePriceMin}
-                onChange={(e) => setShopNPurchasePriceMin(formatNumber(e.target.value))}
-                size="middle"
-                style={{ width: 100 }}
+          <Segmented options={RANGES} value={activeRange ?? 0} onChange={selectRange} />
+        </header>
+
+        {/* Bo loc */}
+        <form
+          className="gc-card gc-filters"
+          onSubmit={(e) => {
+            e.preventDefault();
+            search();
+          }}
+        >
+          <div className="gc-filter-row">
+            <label>
+              Từ ngày
+              <DatePicker
+                value={startDate}
+                onChange={(date) => date && setStartDate(date)}
+                format="DD/MM/YYYY"
+                allowClear={false}
               />
-              <Input
-                placeholder="Max"
-                value={shopNPurchasePriceMax}
-                onChange={(e) => setShopNPurchasePriceMax(formatNumber(e.target.value))}
-                size="middle"
-                style={{ width: 100 }}
+            </label>
+            <label>
+              Đến ngày
+              <DatePicker
+                value={endDate}
+                onChange={(date) => date && setEndDate(date)}
+                format="DD/MM/YYYY"
+                allowClear={false}
               />
-            </Space>
+            </label>
+            <div className="gc-actions">
+              <Button onClick={() => setShowFilters((v) => !v)} aria-expanded={showFilters}>
+                Lọc theo giá{activeFilters > 0 ? ` (${activeFilters})` : ''}
+              </Button>
+              <Button type="primary" htmlType="submit" loading={loading}>
+                Tìm kiếm
+              </Button>
+            </div>
           </div>
-          <div>
-            <label style={{ display: 'block', marginBottom: 4, fontSize: 12 }}>Giá SJC bán ra (Min - Max)</label>
-            <Space>
-              <Input
-                placeholder="Min"
-                value={shopMPurchasePriceMin}
-                onChange={(e) => setShopMPurchasePriceMin(formatNumber(e.target.value))}
-                size="middle"
-                style={{ width: 100 }}
-              />
-              <Input
-                placeholder="Max"
-                value={shopMPurchasePriceMax}
-                onChange={(e) => setShopMPurchasePriceMax(formatNumber(e.target.value))}
-                size="middle"
-                style={{ width: 100 }}
-              />
-            </Space>
-          </div>
-        </Space>
-        
-        <div style={{ marginBottom: 12, display: 'flex', justifyContent: 'center' }}>
-          <Space align="center">
-            <DatePicker
-              value={startDate}
-              onChange={(date) => date && setStartDate(date)}
-              format="DD-MM-YYYY"
-              size="middle"
-              placeholder="Chon ngay bat dau"
-            />
-            <DatePicker
-              value={endDate}
-              onChange={(date) => date && setEndDate(date)}
-              format="DD-MM-YYYY"
-              size="middle"
-              placeholder="Chon ngay ket thuc"
-            />
-            <Button type="primary" onClick={fetchChartData} loading={loading} size="middle">
-              Tim kiem
-            </Button>
-          </Space>
-        </div>
-      </div>
 
-      {/* Bieu do duong */}
-      <div className="chartWrapper">
-        <ResponsiveContainer width="100%" height={450}>
-          <LineChart
-            data={filteredData}
-            margin={{ top: 100, right: 20, left: 50, bottom: 20 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" stroke="#ccc" />
-            <XAxis
-              dataKey="createdAt"
-              tickFormatter={(tick) => dayjs(tick).format('YYYY-MM-DD')}
-            />
-            <YAxis tickFormatter={(value) => {
-              const num = typeof value === 'string' ? parseFloat(value) : value;
-              return !isNaN(num) ? num.toLocaleString('vi-VN') : '-';
-            }} />
-            <Tooltip contentStyle={{ backgroundColor: 'white', borderRadius: 5 }} />
-            <Legend />
-            <Line
-              type="monotone"
-              dataKey="worldPrice"
-              stroke="#007bff"
-              strokeWidth={2.5}
-              dot={{ r: 3 }}
-              name="The gioi"
-            />
-            <Line
-              type="monotone"
-              dataKey="worldPriceVND"
-              stroke="#007bff"
-              strokeWidth={2.5}
-              dot={{ r: 3 }}
-              name="The gioi VND"
-            />
-            <Line
-              type="monotone"
-              dataKey="domesticPurchasePrice"
-              stroke="#dc3545"
-              strokeWidth={2.5}
-              dot={{ r: 3 }}
-              name="M"
-            />
-            <Line
-              type="monotone"
-              dataKey="domesticRingPurchasePrice"
-              stroke="gold"
-              strokeWidth={2.5}
-              dot={{ r: 3 }}
-              name="N"
-            />
-          </LineChart>
-        </ResponsiveContainer>
-      </div>
+          {showFilters && (
+            <div className="gc-price-filters">
+              {PRICE_FILTERS.map(({ key, label }) => (
+                <fieldset key={key}>
+                  <legend>{label}</legend>
+                  {(['min', 'max'] as const).map((side) => (
+                    <Input
+                      key={side}
+                      inputMode="numeric"
+                      allowClear
+                      placeholder={side === 'min' ? 'Từ' : 'Đến'}
+                      aria-label={`${label} ${side === 'min' ? 'từ' : 'đến'}`}
+                      value={filters[key][side] && formatVND(Number(filters[key][side]))}
+                      onChange={(e) => setPrice(key, side, e.target.value)}
+                    />
+                  ))}
+                </fieldset>
+              ))}
+              <Button type="link" onClick={() => setFilters(EMPTY_FILTERS)} disabled={!activeFilters}>
+                Xóa lọc giá
+              </Button>
+            </div>
+          )}
+        </form>
 
-      {/* Bang gia the gioi min/max */}
-      <div className="table-wrapper">
-        <h3 className="subtitle">Ngay co Gia The Gioi thap nhat va cao nhat</h3>
-        <Table
-          dataSource={extremeWorldPriceData}
-          columns={SHARED_COLUMNS}
-          rowKey="createdAt"
-          pagination={false}
-        />
-      </div>
+        <Spin spinning={loading}>
+          {!last ? (
+            <div className="gc-card gc-empty">
+              <Empty description={loading ? 'Đang tải dữ liệu…' : 'Không có dữ liệu trong khoảng đã chọn'} />
+            </div>
+          ) : (
+            <>
+              {/* The tong quan: gia moi nhat va thay doi so voi dau ky */}
+              <div className="gc-stats">
+                {STATS.map(({ label, key, color, usd }) => {
+                  const change = last[key] - first[key];
+                  return (
+                    <StatCard
+                      key={key}
+                      label={label}
+                      color={color}
+                      value={usd ? formatUSD(last[key]) : formatMillion(last[key], 2)}
+                      unit={usd ? 'USD/oz' : 'triệu'}
+                      change={usd ? formatUSD(Math.abs(change)) : formatMillion(Math.abs(change), 2)}
+                      percent={first[key] ? (change / first[key]) * 100 : 0}
+                    />
+                  );
+                })}
+              </div>
 
-      {/* Bang chenh lech dau tu min/max */}
-      <div className="table-wrapper">
-        <h3 className="subtitle">Ngay co chenh lech thap nhat va cao nhat</h3>
-        <Table
-          dataSource={extremeData}
-          columns={SHARED_COLUMNS}
-          rowKey="createdAt"
-          pagination={false}
-        />
-      </div>
+              <GoldCharts data={rows} />
 
-      {/* Bang thong ke toan bo du lieu */}
-      <div className="table-wrapper">
-        <h3 className="subtitle">Thong Ke Chi Tiet</h3>
-        <Table
-          dataSource={filteredData}
-          columns={SHARED_COLUMNS}
-          rowKey="createdAt"
-          pagination={{ pageSize: 10 }}
-        />
+              <section className="gc-card">
+                <Tabs
+                  items={[
+                    { key: 'all', label: 'Thống kê chi tiết', children: renderTable(rows, true) },
+                    {
+                      key: 'world',
+                      label: 'Giá thế giới thấp / cao nhất',
+                      children: renderTable(worldExtremes),
+                    },
+                    {
+                      key: 'investment',
+                      label: 'Giá trị đầu tư thấp / cao nhất',
+                      children: renderTable(investmentExtremes),
+                    },
+                  ]}
+                />
+              </section>
+            </>
+          )}
+        </Spin>
       </div>
-    </div>
+    </main>
   );
 };
 
