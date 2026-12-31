@@ -1,3 +1,4 @@
+import { GoldPurchaseInput, GoldSummary, Saving } from '@/interfaces/asset';
 import { Book } from '@/interfaces/book';
 import { Chart } from '@/interfaces/chart';
 import { ContentType } from '@/interfaces/content';
@@ -723,6 +724,64 @@ export const saveExpense = async (expense: Expense): Promise<void> => {
 export const deleteExpense = async (id: number): Promise<void> => {
   try {
     await apiClient.delete(`/expense/delete/${id}`);
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// ============================================================
+// ASSETS (Vang va tien tiet kiem)
+// ============================================================
+
+export const getGoldSummary = async (): Promise<GoldSummary> => {
+  try {
+    const response = await apiClient.get('/gold/summary');
+    return response.data;
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// Them moi (chua co id) hoac sua (da co id)
+export const saveGoldPurchase = async (purchase: GoldPurchaseInput): Promise<void> => {
+  try {
+    if (purchase.id) await apiClient.put('/gold/update', purchase);
+    else await apiClient.post('/gold/insert', purchase);
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+export const deleteGoldPurchase = async (id: number): Promise<void> => {
+  try {
+    await apiClient.delete(`/gold/delete/${id}`);
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+export const getSavings = async (): Promise<Saving[]> => {
+  try {
+    const response = await apiClient.get('/saving/list');
+    return response.data;
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+// Them moi (chua co id) hoac sua (da co id)
+export const saveSaving = async (saving: Saving): Promise<void> => {
+  try {
+    if (saving.id) await apiClient.put('/saving/update', saving);
+    else await apiClient.post('/saving/insert', saving);
+  } catch (error: any) {
+    throw new Error(getErrorMessage(error));
+  }
+};
+
+export const deleteSaving = async (id: number): Promise<void> => {
+  try {
+    await apiClient.delete(`/saving/delete/${id}`);
   } catch (error: any) {
     throw new Error(getErrorMessage(error));
   }
