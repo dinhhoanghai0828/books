@@ -1,5 +1,5 @@
 'use client';
-import { TeamOutlined } from '@ant-design/icons';
+import { BankOutlined, GoldOutlined, TeamOutlined } from '@ant-design/icons';
 import { Table } from 'antd';
 import { formatMoney, OWNERS, UNASSIGNED } from './format';
 
@@ -16,6 +16,8 @@ const total = (rows: OwnerAsset[], key: 'value' | 'quantity' | 'accrued' | 'expe
   rows.reduce((sum, row) => sum + (row[key] ?? 0), 0);
 const formatQuantity = (quantity: number) => `${quantity.toLocaleString('vi-VN', { maximumFractionDigits: 2 })} cây`;
 
+const interest = (value: number) => <span className="gc-up">+{formatMoney(value)}</span>;
+
 // Tiet kiem dang gui va vang cua vo, cua chong
 const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases: OwnerAsset[] }) => {
   const rows = [...OWNERS, UNASSIGNED].map((owner) => {
@@ -26,14 +28,21 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
     const accrued = total(savings.filter(mine), 'accrued');
     const expected = total(savings.filter(mine), 'expected');
     const daily = total(savings.filter(mine), 'daily');
-    return { owner, saving, daily, accrued, expected, gold, quantity, sum: saving + gold };
+    const books = savings.filter(mine).length; // chi so dang gui
+    return { owner, books, saving, daily, accrued, expected, gold, quantity, sum: saving + gold };
   });
   // Dong "Chua phan loai" chi hien khi con du lieu chua gan
   const visible = rows.filter((row) => row.owner !== UNASSIGNED || row.sum > 0 || row.quantity > 0);
 
   // Dong tong cong tat ca chu so huu
-  const sumOf = (key: 'saving' | 'daily' | 'accrued' | 'expected' | 'quantity' | 'gold' | 'sum') =>
+  const sumOf = (key: 'books' | 'saving' | 'daily' | 'accrued' | 'expected' | 'quantity' | 'gold' | 'sum') =>
     visible.reduce((all, row) => all + row[key], 0);
+
+  // Phan tram tai san cua 1 nguoi tren tong tai san
+  const share = (sum: number) => {
+    const all = sumOf('sum');
+    return all ? `${((sum / all) * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%` : '-';
+  };
 
   return (
     <section className="gc-card">
@@ -49,42 +58,63 @@ const OwnerSummary = ({ savings, purchases }: { savings: OwnerAsset[]; purchases
         size="middle"
         pagination={false}
         scroll={{ x: 'max-content' }}
+        bordered
         summary={() => (
           <Table.Summary.Row className="fn-total">
-            <Table.Summary.Cell index={0} className="fn-total-label">
-              Tổng
-            </Table.Summary.Cell>
-            {(['saving', 'daily', 'accrued', 'expected', 'quantity', 'gold', 'sum'] as const).map((key, i) => (
-              <Table.Summary.Cell key={key} index={i + 1} align="right">
-                {key === 'quantity' ? formatQuantity(sumOf(key)) : formatMoney(sumOf(key))}
+            <Table.Summary.Cell index={0}>Tổng</Table.Summary.Cell>
+            {(['books', 'saving', 'daily', 'accrued', 'expected', 'quantity', 'gold', 'sum'] as const).map((key, i) => (
+              <Table.Summary.Cell key={key} index={i + 1} align="right" className={key === 'sum' ? 'fn-highlight' : undefined}>
+                {key === 'sum' ? <span className="fn-share-pill">{formatMoney(sumOf(key))}</span> : key === 'books' ? sumOf(key) : key === 'quantity' ? formatQuantity(sumOf(key)) : formatMoney(sumOf(key))}
               </Table.Summary.Cell>
             ))}
+            <Table.Summary.Cell index={9} align="right" className="fn-highlight"><span className="fn-share-pill">{share(sumOf('sum'))}</span></Table.Summary.Cell>
           </Table.Summary.Row>
         )}
         columns={[
           { title: 'Chủ sở hữu', dataIndex: 'owner', fixed: 'left' },
-          { title: 'Tiết kiệm', dataIndex: 'saving', align: 'right', render: formatMoney },
           {
-            title: 'Lãi mỗi ngày',
-            dataIndex: 'daily',
-            align: 'right',
-            render: (interest: number) => <span className="gc-up">+{formatMoney(interest)}</span>,
+            // Mau nhom trung voi bieu do ty trong
+            title: (
+              <span className="fn-icon-text">
+                <BankOutlined />
+                Tiết kiệm
+              </span>
+            ),
+            className: 'fn-group-saving',
+            children: [
+              { title: 'Số sổ', dataIndex: 'books', align: 'right', className: 'fn-group-saving' },
+              { title: 'Tiền gốc', dataIndex: 'saving', align: 'right', className: 'fn-group-saving', render: formatMoney },
+              { title: 'Lãi mỗi ngày', dataIndex: 'daily', align: 'right', className: 'fn-group-saving', render: interest },
+              { title: 'Lãi đến hôm nay', dataIndex: 'accrued', align: 'right', className: 'fn-group-saving', render: interest },
+              { title: 'Lãi khi đáo hạn', dataIndex: 'expected', align: 'right', className: 'fn-group-saving', render: interest },
+            ],
           },
           {
-            title: 'Lãi đến hôm nay',
-            dataIndex: 'accrued',
-            align: 'right',
-            render: (interest: number) => <span className="gc-up">+{formatMoney(interest)}</span>,
+            title: (
+              <span className="fn-icon-text">
+                <GoldOutlined />
+                Vàng
+              </span>
+            ),
+            className: 'fn-group-gold',
+            children: [
+              { title: 'Số cây', dataIndex: 'quantity', align: 'right', className: 'fn-group-gold', render: formatQuantity },
+              { title: 'Giá trị hiện tại', dataIndex: 'gold', align: 'right', className: 'fn-group-gold', render: formatMoney },
+            ],
           },
           {
-            title: 'Lãi khi đáo hạn',
-            dataIndex: 'expected',
+            title: (
+              <>
+                Tổng tài sản
+                <div className="gc-unit">Tiền gốc + vàng</div>
+              </>
+            ),
+            dataIndex: 'sum',
             align: 'right',
-            render: (interest: number) => <span className="gc-up">+{formatMoney(interest)}</span>,
+            className: 'fn-highlight',
+            render: (sum: number) => <span className="fn-share-pill">{formatMoney(sum)}</span>,
           },
-          { title: 'Số vàng', dataIndex: 'quantity', align: 'right', render: formatQuantity },
-          { title: 'Giá trị vàng', dataIndex: 'gold', align: 'right', render: formatMoney },
-          { title: 'Tổng (chưa gồm lãi)', dataIndex: 'sum', align: 'right', render: (sum: number) => <strong>{formatMoney(sum)}</strong> },
+          { title: 'Tỷ lệ', key: 'share', align: 'right', className: 'fn-highlight', render: (_, row) => <span className="fn-share-pill">{share(row.sum)}</span> },
         ]}
       />
     </section>
