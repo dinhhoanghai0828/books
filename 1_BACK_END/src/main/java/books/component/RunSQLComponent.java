@@ -87,12 +87,12 @@ public class RunSQLComponent {
 
     /**
      * Ghi du lieu 3 bang tai chinh ra file SQL_FINANCE.sql, moi lan export ghi de len file nay.
-     * File chi nap du lieu vao bang dang trong, nen chay lai khong ghi de du lieu moi hon.
+     * Chay lai file khong ghi de dong dang co, nhung se them lai dong da xoa sau lan export.
      */
     public Map<String, Integer> generalFinance() throws SQLException, IOException {
         Map<String, Integer> counts = new LinkedHashMap<>();
         StringBuilder sql = new StringBuilder("-- Sao luu chi tieu, tiet kiem, vang. Tao bang nut Export tren trang Tai chinh\n");
-        sql.append("-- Chi nap vao bang dang trong. Phai chay TRUOC 1_SQL_CREATE_TABLES.sql de du lieu vang mau khong chen vao\n\n");
+        sql.append("-- Khong ghi de dong dang co. Phai chay TRUOC 1_SQL_CREATE_TABLES.sql de du lieu vang mau khong chen vao\n\n");
 
         try (Connection connection = resolveDataSource().getConnection();
              Statement statement = connection.createStatement()) {
@@ -121,13 +121,9 @@ public class RunSQLComponent {
                 counts.put(table, rows.size());
 
                 if (!rows.isEmpty()) {
-                    String temp = "TMP_" + table;
-                    sql.append("CREATE TEMPORARY TABLE ").append(temp).append(" LIKE ").append(table).append(";\n");
-                    sql.append("INSERT INTO ").append(temp).append(" (").append(String.join(", ", columns)).append(") VALUES\n");
-                    sql.append(String.join(",\n", rows)).append(";\n");
-                    sql.append("INSERT INTO ").append(table).append(" SELECT * FROM ").append(temp)
-                            .append(" WHERE NOT EXISTS (SELECT 1 FROM ").append(table).append(");\n");
-                    sql.append("DROP TEMPORARY TABLE ").append(temp).append(";\n\n");
+                    // IGNORE: dong da co ID trong bang thi giu nguyen, khong ghi de
+                    sql.append("INSERT IGNORE INTO ").append(table).append(" (").append(String.join(", ", columns)).append(") VALUES\n");
+                    sql.append(String.join(",\n", rows)).append(";\n\n");
                 }
             }
         }

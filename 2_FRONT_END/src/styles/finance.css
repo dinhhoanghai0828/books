@@ -102,3 +102,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.fn-total td {
+  font-weight: 700;
+}

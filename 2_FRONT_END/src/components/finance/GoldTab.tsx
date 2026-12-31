@@ -196,6 +196,20 @@ const GoldTab = ({ onChanged }: { onChanged: () => void }) => {
           size="middle"
           pagination={false}
           scroll={{ x: 'max-content' }}
+          summary={() =>
+            holdings.length > 0 && (
+              <Table.Summary.Row className={`fn-total ${profitRowClass({ value, capital })}`}>
+                <Table.Summary.Cell index={0}>Tổng</Table.Summary.Cell>
+                <Table.Summary.Cell index={1} align="right">{formatQuantity(quantity)}</Table.Summary.Cell>
+                <Table.Summary.Cell index={2} align="right">{formatMoney(capital)}</Table.Summary.Cell>
+                <Table.Summary.Cell index={3} />
+                <Table.Summary.Cell index={4} align="right">{value === null ? '-' : formatMoney(value)}</Table.Summary.Cell>
+                <Table.Summary.Cell index={5} align="right">
+                  <Profit value={value} capital={capital} />
+                </Table.Summary.Cell>
+              </Table.Summary.Row>
+            )
+          }
           columns={[
             { title: 'Loại', dataIndex: 'type' },
             { title: 'Số lượng', dataIndex: 'quantity', align: 'right', render: formatQuantity },
