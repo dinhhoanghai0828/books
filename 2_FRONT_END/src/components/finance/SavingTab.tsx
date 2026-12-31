@@ -10,7 +10,7 @@ import {
   RiseOutlined,
   SaveOutlined,
 } from '@ant-design/icons';
-import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Table, Tag } from 'antd';
+import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Table, Tag } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
 import { API_DATE_FORMAT, formatMoney, isClosed } from './format';
@@ -21,8 +21,7 @@ interface FormValues {
   amount: number;
   depositDate: Dayjs;
   interestRate?: number;
-  termMonths?: number;
-  closedDate?: Dayjs;
+  closedDate?: Dayjs; // ngay tat toan, ky han tinh tu ngay mo so den ngay nay
   comment?: string;
 }
 
@@ -32,14 +31,28 @@ const expectedInterest = (row: Saving) =>
 
 const formatDate = (value?: string | null) => (value ? dayjs(value).format('DD/MM/YYYY') : '-');
 
-// Gia tri dien san khi them so moi. Lai suat de trong vi moi ngan hang moi khac
-const NEW_SAVING: Partial<Saving> = { name: 'Sổ tiết kiệm', amount: 10000000, termMonths: 12 };
+const BANKS = ['VPBank', 'OCB', 'Techcombank', 'Vietcombank'];
 
-const toFormValues = (saving: Partial<Saving>) => ({
-  ...saving,
-  depositDate: saving.depositDate ? dayjs(saving.depositDate) : dayjs(),
-  closedDate: saving.closedDate ? dayjs(saving.closedDate) : undefined,
-});
+// Gia tri dien san khi them so moi
+const NEW_SAVING: Partial<Saving> = { name: BANKS[0], amount: 0, interestRate: 6, termMonths: 12, comment: 'Sổ của ' };
+
+// Ky han tinh tron thang, le ngay thi lam tron
+const termBetween = (start?: Dayjs, end?: Dayjs) =>
+  start && end ? Math.round(end.startOf('day').diff(start.startOf('day'), 'month', true)) : null;
+
+const toFormValues = (saving: Partial<Saving>) => {
+  const depositDate = saving.depositDate ? dayjs(saving.depositDate) : dayjs();
+  return {
+    ...saving,
+    depositDate,
+    // So cu chua co ngay tat toan thi suy ra tu ky han
+    closedDate: saving.closedDate
+      ? dayjs(saving.closedDate)
+      : saving.termMonths
+        ? depositDate.add(saving.termMonths, 'month')
+        : undefined,
+  };
+};
 
 // onChanged: bao cho trang biet de tinh lai tong tai san
 const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
@@ -48,11 +61,14 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
   const [editing, setEditing] = useState<Partial<Saving> | null>(null);
   const [saving, setSaving] = useState(false);
   const [form] = Form.useForm<FormValues>();
+  const term = termBetween(Form.useWatch('depositDate', form), Form.useWatch('closedDate', form));
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      setRows(await getSavings());
+      // So dang gui len truoc
+      const list = await getSavings();
+      setRows([...list].sort((a, b) => Number(isClosed(a.closedDate)) - Number(isClosed(b.closedDate))));
     } catch (error: any) {
       message.error(`Không tải được sổ tiết kiệm: ${error.message}`);
     } finally {
@@ -65,11 +81,13 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
   }, [load]);
 
   const submit = async (values: FormValues) => {
+    const months = termBetween(values.depositDate, values.closedDate);
     setSaving(true);
     try {
       await saveSaving({
         ...values,
         id: editing?.id,
+        termMonths: months || null, // duoi nua thang coi nhu khong ky han
         depositDate: values.depositDate.format(API_DATE_FORMAT),
         closedDate: values.closedDate ? values.closedDate.format(API_DATE_FORMAT) : null,
       });
@@ -127,7 +145,7 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
             <BankOutlined />
             Sổ tiết kiệm
           </h3>
-          <Button type="primary" icon={<PlusOutlined />} onClick={() => setEditing({ ...NEW_SAVING, name: rows[0]?.name ?? NEW_SAVING.name })}>
+          <Button type="primary" icon={<PlusOutlined />} onClick={() => setEditing(NEW_SAVING)}>
             Thêm sổ tiết kiệm
           </Button>
         </div>
@@ -150,26 +168,29 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
               ),
             },
             { title: 'Số tiền', dataIndex: 'amount', align: 'right', render: formatMoney },
-            { title: 'Ngày gửi', dataIndex: 'depositDate', render: formatDate },
+            { title: 'Ngày mở sổ', dataIndex: 'depositDate', render: formatDate },
             {
               title: 'Lãi suất',
               dataIndex: 'interestRate',
               align: 'right',
-              render: (rate: number | null) => (rate === null ? '-' : `${rate.toLocaleString('vi-VN')}%/năm`),
+              render: (rate: number | null) => (rate === null ? '-' : `${rate}%/năm`),
             },
             {
-              title: 'Đáo hạn',
+              title: 'Ngày tất toán',
               key: 'maturity',
-              render: (_, row) =>
-                row.termMonths
-                  ? `${formatDate(dayjs(row.depositDate).add(row.termMonths, 'month').format(API_DATE_FORMAT))} (${row.termMonths} tháng)`
-                  : 'Không kỳ hạn',
+              render: (_, row) => {
+                const end =
+                  row.closedDate ??
+                  (row.termMonths ? dayjs(row.depositDate).add(row.termMonths, 'month').format(API_DATE_FORMAT) : null);
+                if (!end) return 'Không kỳ hạn';
+                return row.termMonths ? `${formatDate(end)} (${row.termMonths} tháng)` : formatDate(end);
+              },
             },
             {
               title: 'Trạng thái',
               dataIndex: 'closedDate',
               render: (closed: string | null) =>
-                isClosed(closed) ? <Tag>Tất toán {formatDate(closed)}</Tag> : <Tag color="green">Đang gửi</Tag>,
+                isClosed(closed) ? <Tag>Đã tất toán</Tag> : <Tag color="green">Đang gửi</Tag>,
             },
             {
               title: 'Lãi cuối kỳ',
@@ -235,8 +256,8 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
           initialValues={editing ? toFormValues(editing) : undefined}
           onFinish={submit}
         >
-          <Form.Item name="name" label="Nơi gửi" rules={[{ required: true, whitespace: true, message: 'Nhập nơi gửi' }]}>
-            <Input prefix={<BankOutlined />} maxLength={200} placeholder="Ví dụ: Vietcombank, sổ 1" />
+          <Form.Item name="name" label="Nơi gửi" rules={[{ required: true, message: 'Chọn nơi gửi' }]}>
+            <Select suffixIcon={<BankOutlined />} options={BANKS.map((bank) => ({ value: bank, label: bank }))} />
           </Form.Item>
           <Form.Item
             name="amount"
@@ -248,17 +269,34 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
           >
             <MoneyInput />
           </Form.Item>
-          <Form.Item name="depositDate" label="Ngày gửi" rules={[{ required: true, message: 'Chọn ngày gửi' }]}>
+          <Form.Item name="depositDate" label="Ngày mở sổ" rules={[{ required: true, message: 'Chọn ngày mở sổ' }]}>
+            <DatePicker format="DD/MM/YYYY" className="fn-full" />
+          </Form.Item>
+          <Form.Item
+            name="closedDate"
+            label="Ngày tất toán"
+            extra={
+              term === null
+                ? 'Để trống nếu gửi không kỳ hạn'
+                : `Kỳ hạn: ${term} tháng. Từ ngày này sổ không còn tính vào tổng`
+            }
+            dependencies={['depositDate']}
+            rules={[
+              ({ getFieldValue }) => ({
+                validator: (_, end?: Dayjs) => {
+                  const months = termBetween(getFieldValue('depositDate'), end);
+                  const before = end && end.isBefore(getFieldValue('depositDate'), 'day');
+                  return !before && (months === null || months <= 600)
+                    ? Promise.resolve()
+                    : Promise.reject(new Error('Ngày tất toán phải từ ngày mở sổ trở đi, tối đa 600 tháng'));
+                },
+              }),
+            ]}
+          >
             <DatePicker format="DD/MM/YYYY" className="fn-full" />
           </Form.Item>
           <Form.Item name="interestRate" label="Lãi suất (%/năm)">
-            <InputNumber prefix={<PercentageOutlined />} className="fn-full" min={0} max={100} step={0.1} decimalSeparator="," />
-          </Form.Item>
-          <Form.Item name="termMonths" label="Kỳ hạn (tháng)" extra="Để trống nếu gửi không kỳ hạn">
-            <InputNumber className="fn-full" min={1} max={600} precision={0} />
-          </Form.Item>
-          <Form.Item name="closedDate" label="Ngày tất toán" extra="Chỉ nhập khi đã rút sổ. Từ ngày này sổ không còn tính vào tổng">
-            <DatePicker format="DD/MM/YYYY" className="fn-full" />
+            <InputNumber prefix={<PercentageOutlined />} className="fn-full" min={0} max={100} step={0.1} decimalSeparator="." />
           </Form.Item>
           <Form.Item name="comment" label="Ghi chú">
             <Input.TextArea rows={2} maxLength={500} showCount />

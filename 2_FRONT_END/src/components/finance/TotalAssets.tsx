@@ -2,6 +2,7 @@
 import { getGoldSummary, getSavings } from '@/utils/apiService';
 import { BankOutlined, GoldOutlined, TrophyOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
+import AssetShareChart from './AssetShareChart';
 import { formatMoney, isClosed } from './format';
 
 interface Totals {
@@ -37,32 +38,36 @@ const TotalAssets = ({ version }: { version: number }) => {
   const total = totals && totals.saving !== null && totals.gold !== null ? totals.saving + totals.gold : null;
 
   return (
-    <div className="gc-stats fn-assets">
-      <div className="gc-card gc-stat fn-year">
-        <div className="gc-stat-label">
-          <TrophyOutlined className="fn-stat-icon" />
-          Tổng tiết kiệm + vàng
+    <>
+      <div className="gc-stats fn-assets">
+        <div className="gc-card gc-stat fn-year">
+          <div className="gc-stat-label">
+            <TrophyOutlined className="fn-stat-icon" />
+            Tổng tiết kiệm + vàng
+          </div>
+          <div className="gc-stat-value">{show(total)}</div>
+          <div className="gc-unit">Vàng tính theo giá tiệm mua lại mới nhất</div>
         </div>
-        <div className="gc-stat-value">{show(total)}</div>
-        <div className="gc-unit">Vàng tính theo giá tiệm mua lại mới nhất</div>
-      </div>
-      <div className="gc-card gc-stat">
-        <div className="gc-stat-label">
-          <BankOutlined className="fn-stat-icon" />
-          Tiền tiết kiệm
+        <div className="gc-card gc-stat">
+          <div className="gc-stat-label">
+            <BankOutlined className="fn-stat-icon" />
+            Tiền tiết kiệm
+          </div>
+          <div className="gc-stat-value">{show(totals?.saving)}</div>
+          <div className="gc-unit">Tiền gốc đang gửi, chưa gồm lãi</div>
         </div>
-        <div className="gc-stat-value">{show(totals?.saving)}</div>
-        <div className="gc-unit">Tiền gốc đang gửi, chưa gồm lãi</div>
-      </div>
-      <div className="gc-card gc-stat">
-        <div className="gc-stat-label">
-          <GoldOutlined className="fn-stat-icon" />
-          Vàng hiện có
+        <div className="gc-card gc-stat">
+          <div className="gc-stat-label">
+            <GoldOutlined className="fn-stat-icon" />
+            Vàng hiện có
+          </div>
+          <div className="gc-stat-value">{show(totals?.gold)}</div>
+          <div className="gc-unit">Giá trị hiện tại của số vàng đang giữ</div>
         </div>
-        <div className="gc-stat-value">{show(totals?.gold)}</div>
-        <div className="gc-unit">Giá trị hiện tại của số vàng đang giữ</div>
       </div>
-    </div>
+      {/* Chi ve khi co du ca 2 so, thieu 1 ben thi ty le se sai */}
+      {totals && total !== null && total > 0 && <AssetShareChart saving={totals.saving!} gold={totals.gold!} />}
+    </>
   );
 };
 
