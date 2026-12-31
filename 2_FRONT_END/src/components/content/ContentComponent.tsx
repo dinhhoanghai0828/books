@@ -844,6 +844,8 @@ const ContentComponent = ({
         onDictation={() => router.push(`/dictation?volumeSlug=${volumeSlug}`)}
         onTranslation={() => router.push(`/translation?volumeSlug=${volumeSlug}`)}
         onVocabulary={() => router.push(`/vocabulary?volumeSlug=${volumeSlug}`)}
+        onRecall={() => router.push(`/recall?volumeSlug=${volumeSlug}`)}
+        onShadowing={() => router.push(`/shadowing?volumeSlug=${volumeSlug}`)}
         onInsertWord={handleOpenInsert}
         volumeSlug={volumeSlug}
       />

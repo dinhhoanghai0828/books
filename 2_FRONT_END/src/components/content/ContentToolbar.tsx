@@ -5,6 +5,8 @@ import {
   FileWordOutlined,
   DownOutlined,
   CheckOutlined,
+  AudioOutlined,
+  BookOutlined,
   BulbOutlined,
   CheckSquareOutlined,
   CustomerServiceOutlined,
@@ -42,6 +44,8 @@ export interface ContentToolbarProps {
   onDictation: () => void;
   onTranslation: () => void;
   onVocabulary: () => void;
+  onRecall: () => void;
+  onShadowing: () => void;
   onInsertWord: () => void;
   volumeSlug: string | string[];
 }
@@ -67,6 +71,8 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
   onDictation,
   onTranslation,
   onVocabulary,
+  onRecall,
+  onShadowing,
   onInsertWord,
   volumeSlug,
 }) => {
@@ -216,10 +222,11 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
   // Menu "Kiem tra": chia nhom, moi muc co so thu tu, bieu tuong va mo ta ngan
   const studyGroups = [
     {
-      title: 'Từ vựng',
+      title: 'Ghi nhớ bài',
       tone: 'vocab',
       entries: [
         { title: 'Học từ & cụm từ', hint: 'Ghi nhớ từ mới trong bài', icon: <BulbOutlined />, onClick: onVocabulary },
+        { title: 'Kể lại câu chuyện', hint: 'Nhớ các câu theo đúng thứ tự', icon: <BookOutlined />, onClick: onRecall },
       ],
     },
     {
@@ -232,9 +239,10 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
       ],
     },
     {
-      title: 'Nghe & dịch',
+      title: 'Nghe, nói & dịch',
       tone: 'listen',
       entries: [
+        { title: 'Shadowing', hint: 'Nghe rồi đọc theo, ghi âm giọng mình', icon: <AudioOutlined />, onClick: onShadowing },
         { title: 'Nghe viết toàn bộ câu', hint: 'Nghe audio rồi gõ lại', icon: <CustomerServiceOutlined />, onClick: onDictation },
         { title: 'Dịch thuật', hint: 'Dịch câu Việt sang tiếng Anh', icon: <TranslationOutlined />, onClick: onTranslation },
       ],
