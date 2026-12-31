@@ -10,6 +10,7 @@ public class SavingDTO {
     private BigDecimal interestRate; // %/nam
     private Integer termMonths;
     private String closedDate; // null la dang gui
+    private String owner; // "Vợ" hoac "Chồng", null la chua phan loai
     private String comment;
 
     public Integer getId() {
@@ -66,6 +67,14 @@ public class SavingDTO {
 
     public void setClosedDate(String closedDate) {
         this.closedDate = closedDate;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 
     public String getComment() {

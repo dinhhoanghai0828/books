@@ -151,3 +151,17 @@
     grid-column: 2 / -1;
   }
 }
+
+/* So tiet kiem sap den han */
+.gc-page .ant-table-tbody > tr.fn-row-due > td {
+  background: #fff4d6;
+}
+
+.gc-stats .gc-stat.fn-due-card {
+  border-color: #d4380d;
+  background: #fff2e8;
+}
+
+.ant-tag.fn-countdown {
+  font-weight: 700;
+}

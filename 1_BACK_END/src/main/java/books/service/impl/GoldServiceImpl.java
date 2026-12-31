@@ -91,6 +91,9 @@ public class GoldServiceImpl implements GoldService {
         if (!BAR.equals(purchase.getType()) && !RING.equals(purchase.getType())) {
             throw new IllegalArgumentException("Loại vàng phải là Miếng hoặc Nhẫn");
         }
+        if (!"Vợ".equals(purchase.getOwner()) && !"Chồng".equals(purchase.getOwner())) {
+            throw new IllegalArgumentException("Chủ sở hữu phải là Vợ hoặc Chồng");
+        }
         if (purchase.getPurchaseDate() == null) {
             throw new IllegalArgumentException("Chưa chọn ngày mua");
         }

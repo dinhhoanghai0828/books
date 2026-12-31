@@ -11,14 +11,15 @@ import {
   ShoppingCartOutlined,
   WalletOutlined,
 } from '@ant-design/icons';
-import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Spin, Table } from 'antd';
+import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Spin, Table, Tag } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
-import { API_DATE_FORMAT, formatMoney } from './format';
+import { API_DATE_FORMAT, formatMoney, OWNER_OPTIONS, OWNERS, UNASSIGNED } from './format';
 import MoneyInput from './MoneyInput';
 
 interface FormValues {
   type: string;
+  owner: string;
   purchaseDate: Dayjs;
   quantity: number;
   price: number;
@@ -252,6 +253,14 @@ const GoldTab = ({ onChanged }: { onChanged: () => void }) => {
           pagination={{ pageSize: 10, showSizeChanger: false, hideOnSinglePage: true }}
           columns={[
             { title: 'Ngày mua', dataIndex: 'purchaseDate', render: formatDate },
+            {
+              title: 'Chủ sở hữu',
+              dataIndex: 'owner',
+              filters: OWNERS.map((owner) => ({ text: owner, value: owner })),
+              onFilter: (owner, row) => row.owner === owner,
+              render: (owner?: string | null) =>
+                owner ? <Tag color={owner === 'Vợ' ? 'magenta' : 'geekblue'}>{owner}</Tag> : <span className="gc-unit">{UNASSIGNED}</span>,
+            },
             { title: 'Loại', dataIndex: 'type' },
             { title: 'Số lượng', dataIndex: 'quantity', align: 'right', render: formatQuantity },
             { title: 'Giá mua / cây', dataIndex: 'price', align: 'right', render: formatMoney },
@@ -325,6 +334,9 @@ const GoldTab = ({ onChanged }: { onChanged: () => void }) => {
         >
           <Form.Item name="type" label="Loại vàng" rules={[{ required: true, message: 'Chọn loại vàng' }]}>
             <Select options={GOLD_TYPES} placeholder="Chọn loại" />
+          </Form.Item>
+          <Form.Item name="owner" label="Chủ sở hữu" rules={[{ required: true, message: 'Chọn chủ sở hữu' }]}>
+            <Select options={OWNER_OPTIONS} placeholder="Vợ hoặc chồng" />
           </Form.Item>
           <Form.Item name="purchaseDate" label="Ngày mua" rules={[{ required: true, message: 'Chọn ngày mua' }]}>
             <DatePicker format="DD/MM/YYYY" className="fn-full" />

@@ -9,6 +9,7 @@ public class GoldPurchaseDTO {
     private BigDecimal quantity; // so cay
     private BigDecimal price; // gia mua 1 cay
     private BigDecimal capital;
+    private String owner; // "Vợ" hoac "Chồng", null la chua phan loai
     private String comment;
 
     public Integer getId() {
@@ -57,6 +58,14 @@ public class GoldPurchaseDTO {
 
     public void setCapital(BigDecimal capital) {
         this.capital = capital;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 
     public String getComment() {

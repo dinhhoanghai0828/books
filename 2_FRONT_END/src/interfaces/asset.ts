@@ -13,11 +13,12 @@ export interface GoldPurchase {
   quantity: number;
   price: number;
   capital: number;
+  owner?: string | null; // Vo / Chong, null la chua phan loai
   comment?: string;
 }
 
 // Du lieu gui len khi them / sua 1 lan mua
-export type GoldPurchaseInput = Pick<GoldPurchase, 'type' | 'purchaseDate' | 'quantity' | 'price' | 'comment'> & { id?: number };
+export type GoldPurchaseInput = Pick<GoldPurchase, 'type' | 'purchaseDate' | 'quantity' | 'price' | 'owner' | 'comment'> & { id?: number };
 
 export interface GoldSummary {
   priceDate?: string;
@@ -33,5 +34,6 @@ export interface Saving {
   interestRate?: number | null; // %/nam
   termMonths?: number | null;
   closedDate?: string | null; // null la dang gui
+  owner?: string | null; // Vo / Chong, null la chua phan loai
   comment?: string;
 }

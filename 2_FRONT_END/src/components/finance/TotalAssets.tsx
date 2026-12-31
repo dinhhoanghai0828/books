@@ -4,10 +4,13 @@ import { BankOutlined, GoldOutlined, TrophyOutlined } from '@ant-design/icons';
 import { useEffect, useState } from 'react';
 import AssetShareChart from './AssetShareChart';
 import { formatMoney, isClosed } from './format';
+import OwnerSummary, { OwnerAsset } from './OwnerSummary';
 
 interface Totals {
   saving: number | null; // null la khong tai duoc / chua co gia
   gold: number | null;
+  savings: OwnerAsset[] | null;
+  purchases: OwnerAsset[] | null;
 }
 
 const show = (value: number | null | undefined) => (value === null || value === undefined ? '-' : formatMoney(value));
@@ -19,15 +22,21 @@ const TotalAssets = ({ version }: { version: number }) => {
   useEffect(() => {
     let latest = true;
     const saving = getSavings()
-      .then((rows) => rows.filter((row) => !isClosed(row.closedDate)).reduce((sum, row) => sum + row.amount, 0))
-      .catch(() => null);
-    const gold = getGoldSummary()
-      .then(({ holdings }) =>
-        holdings.some((row) => row.value === null) ? null : holdings.reduce((sum, row) => sum + (row.value ?? 0), 0)
+      .then((rows) =>
+        rows.filter((row) => !isClosed(row.closedDate)).map((row) => ({ owner: row.owner, value: row.amount, quantity: 0 }))
       )
       .catch(() => null);
-    Promise.all([saving, gold]).then(([savingTotal, goldTotal]) => {
-      if (latest) setTotals({ saving: savingTotal, gold: goldTotal });
+    const gold = getGoldSummary()
+      .then(({ holdings, purchases }) => {
+        // Gia tri tung lan mua = so cay x gia tiem mua lai cua loai vang do
+        const price = (type: string) => holdings.find((row) => row.type === type)?.sellPrice ?? null;
+        if (holdings.some((row) => row.value === null)) return null;
+        return purchases.map((row) => ({ owner: row.owner, value: (price(row.type) ?? 0) * row.quantity, quantity: row.quantity }));
+      })
+      .catch(() => null);
+    const sum = (rows: OwnerAsset[] | null) => (rows ? rows.reduce((total, row) => total + row.value, 0) : null);
+    Promise.all([saving, gold]).then(([savings, purchases]) => {
+      if (latest) setTotals({ saving: sum(savings), gold: sum(purchases), savings, purchases });
     });
     return () => {
       latest = false;
@@ -67,6 +76,7 @@ const TotalAssets = ({ version }: { version: number }) => {
       </div>
       {/* Chi ve khi co du ca 2 so, thieu 1 ben thi ty le se sai */}
       {totals && total !== null && total > 0 && <AssetShareChart saving={totals.saving!} gold={totals.gold!} />}
+      {totals?.savings && totals.purchases && <OwnerSummary savings={totals.savings} purchases={totals.purchases} />}
     </>
   );
 };

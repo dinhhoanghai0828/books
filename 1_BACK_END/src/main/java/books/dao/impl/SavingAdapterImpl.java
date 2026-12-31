@@ -15,8 +15,8 @@ import java.util.List;
 public class SavingAdapterImpl implements SavingAdapter {
     // So dang gui len truoc, trong moi nhom thi moi nhat len truoc
     private static final String SQL_GET_ALL = "SELECT * FROM SAVINGS ORDER BY CLOSED_DATE IS NOT NULL, DEPOSIT_DATE DESC, ID DESC";
-    private static final String SQL_INSERT = "INSERT INTO SAVINGS (NAME, AMOUNT, DEPOSIT_DATE, INTEREST_RATE, TERM_MONTHS, CLOSED_DATE, COMMENT, CREATED_AT) VALUES (?, ?, ?, ?, ?, ?, ?, NOW(6))";
-    private static final String SQL_UPDATE = "UPDATE SAVINGS SET NAME = ?, AMOUNT = ?, DEPOSIT_DATE = ?, INTEREST_RATE = ?, TERM_MONTHS = ?, CLOSED_DATE = ?, COMMENT = ?, UPDATED_AT = NOW(6) WHERE ID = ?";
+    private static final String SQL_INSERT = "INSERT INTO SAVINGS (NAME, AMOUNT, DEPOSIT_DATE, INTEREST_RATE, TERM_MONTHS, CLOSED_DATE, COMMENT, OWNER, CREATED_AT) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(6))";
+    private static final String SQL_UPDATE = "UPDATE SAVINGS SET NAME = ?, AMOUNT = ?, DEPOSIT_DATE = ?, INTEREST_RATE = ?, TERM_MONTHS = ?, CLOSED_DATE = ?, COMMENT = ?, OWNER = ?, UPDATED_AT = NOW(6) WHERE ID = ?";
     private static final String SQL_DELETE = "DELETE FROM SAVINGS WHERE ID = ?";
 
     @Override
@@ -36,6 +36,7 @@ public class SavingAdapterImpl implements SavingAdapter {
                 saving.setTermMonths(rs.wasNull() ? null : term);
                 saving.setClosedDate(rs.getString("CLOSED_DATE"));
                 saving.setComment(rs.getString("COMMENT"));
+                saving.setOwner(rs.getString("OWNER"));
                 savings.add(saving);
             }
         }
@@ -45,13 +46,13 @@ public class SavingAdapterImpl implements SavingAdapter {
     @Override
     public boolean insert(Saving s) throws Exception {
         return execute(SQL_INSERT, s.getName(), s.getAmount(), s.getDepositDate(), s.getInterestRate(),
-                s.getTermMonths(), s.getClosedDate(), s.getComment());
+                s.getTermMonths(), s.getClosedDate(), s.getComment(), s.getOwner());
     }
 
     @Override
     public boolean update(Saving s) throws Exception {
         return execute(SQL_UPDATE, s.getName(), s.getAmount(), s.getDepositDate(), s.getInterestRate(),
-                s.getTermMonths(), s.getClosedDate(), s.getComment(), s.getId());
+                s.getTermMonths(), s.getClosedDate(), s.getComment(), s.getOwner(), s.getId());
     }
 
     @Override

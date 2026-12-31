@@ -3,6 +3,7 @@ import { Saving } from '@/interfaces/asset';
 import { deleteSaving, getSavings, saveSaving } from '@/utils/apiService';
 import {
   BankOutlined,
+  ClockCircleOutlined,
   DeleteOutlined,
   EditOutlined,
   PercentageOutlined,
@@ -13,11 +14,12 @@ import {
 import { Button, DatePicker, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Table, Tag } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
-import { API_DATE_FORMAT, formatMoney, isClosed } from './format';
+import { API_DATE_FORMAT, daysLeft, formatMoney, isClosed, OWNER_OPTIONS, OWNERS, UNASSIGNED } from './format';
 import MoneyInput from './MoneyInput';
 
 interface FormValues {
   name: string;
+  owner: string;
   amount: number;
   depositDate: Dayjs;
   interestRate?: number;
@@ -32,6 +34,27 @@ const expectedInterest = (row: Saving) =>
 const formatDate = (value?: string | null) => (value ? dayjs(value).format('DD/MM/YYYY') : '-');
 
 const BANKS = ['VPBank', 'OCB', 'Techcombank', 'Vietcombank'];
+
+// Ngay tat toan: lay ngay da luu, so cu chua co thi suy ra tu ky han
+const endDate = (row: Saving) =>
+  row.closedDate ??
+  (row.termMonths ? dayjs(row.depositDate).add(row.termMonths, 'month').format(API_DATE_FORMAT) : null);
+
+// So sap den han trong vong bao nhieu ngay thi to noi bat
+const DUE_SOON = 30;
+
+const CountDown = ({ row }: { row: Saving }) => {
+  const end = endDate(row);
+  if (!end || isClosed(row.closedDate)) return <span className="gc-unit">-</span>;
+  const days = daysLeft(end);
+  if (days <= 0) return <Tag color="red" className="fn-countdown">Đã đến hạn</Tag>;
+  const color = days <= DUE_SOON ? 'red' : days <= 90 ? 'orange' : 'blue';
+  return (
+    <Tag color={color} className="fn-countdown" icon={<ClockCircleOutlined />}>
+      Còn {days} ngày
+    </Tag>
+  );
+};
 
 // Gia tri dien san khi them so moi
 const NEW_SAVING: Partial<Saving> = { name: BANKS[0], amount: 0, interestRate: 6, termMonths: 12, comment: 'Sổ của ' };
@@ -117,10 +140,17 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
   const active = rows.filter((row) => !isClosed(row.closedDate));
   const total = active.reduce((sum, row) => sum + row.amount, 0);
   const interest = active.reduce((sum, row) => sum + expectedInterest(row), 0);
+  // So dang gui co ngay tat toan gan nhat
+  const next = active
+    .flatMap((row) => {
+      const end = endDate(row);
+      return end ? [{ row, end, days: daysLeft(end) }] : [];
+    })
+    .sort((a, b) => a.days - b.days)[0];
 
   return (
     <>
-      <div className="gc-stats fn-stats">
+      <div className="gc-stats fn-assets">
         <div className="gc-card gc-stat fn-year">
           <div className="gc-stat-label">
             <BankOutlined className="fn-stat-icon" />
@@ -137,6 +167,18 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
           <div className="gc-stat-value">{formatMoney(interest)}</div>
           <div className="gc-unit">Chỉ tính sổ có lãi suất và kỳ hạn</div>
         </div>
+        <div className={`gc-card gc-stat${next && next.days <= DUE_SOON ? ' fn-due-card' : ''}`}>
+          <div className="gc-stat-label">
+            <ClockCircleOutlined className="fn-stat-icon" />
+            Sổ sắp tất toán
+          </div>
+          <div className="gc-stat-value">{next ? (next.days <= 0 ? 'Đã đến hạn' : `Còn ${next.days} ngày`) : '-'}</div>
+          <div className="gc-unit">
+            {next
+              ? `${next.row.name}${next.row.owner ? ` (${next.row.owner})` : ''} · ${formatMoney(next.row.amount)} · ${formatDate(next.end)}`
+              : 'Không có sổ có kỳ hạn'}
+          </div>
+        </div>
       </div>
 
       <section className="gc-card">
@@ -152,6 +194,10 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
         <Table<Saving>
           dataSource={rows}
           rowKey="id"
+          rowClassName={(row) => {
+            const end = endDate(row);
+            return end && !isClosed(row.closedDate) && daysLeft(end) <= DUE_SOON ? 'fn-row-due' : '';
+          }}
           loading={loading}
           size="middle"
           scroll={{ x: 'max-content' }}
@@ -167,6 +213,14 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
                 </span>
               ),
             },
+            {
+              title: 'Chủ sở hữu',
+              dataIndex: 'owner',
+              filters: OWNERS.map((owner) => ({ text: owner, value: owner })),
+              onFilter: (owner, row) => row.owner === owner,
+              render: (owner?: string | null) =>
+                owner ? <Tag color={owner === 'Vợ' ? 'magenta' : 'geekblue'}>{owner}</Tag> : <span className="gc-unit">{UNASSIGNED}</span>,
+            },
             { title: 'Số tiền', dataIndex: 'amount', align: 'right', render: formatMoney },
             { title: 'Ngày mở sổ', dataIndex: 'depositDate', render: formatDate },
             {
@@ -179,12 +233,16 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
               title: 'Ngày tất toán',
               key: 'maturity',
               render: (_, row) => {
-                const end =
-                  row.closedDate ??
-                  (row.termMonths ? dayjs(row.depositDate).add(row.termMonths, 'month').format(API_DATE_FORMAT) : null);
+                const end = endDate(row);
                 if (!end) return 'Không kỳ hạn';
                 return row.termMonths ? `${formatDate(end)} (${row.termMonths} tháng)` : formatDate(end);
               },
+            },
+            {
+              title: 'Còn lại',
+              key: 'countdown',
+              sorter: (a, b) => daysLeft(endDate(a) ?? '9999-12-31') - daysLeft(endDate(b) ?? '9999-12-31'),
+              render: (_, row) => <CountDown row={row} />,
             },
             {
               title: 'Trạng thái',
@@ -258,6 +316,9 @@ const SavingTab = ({ onChanged }: { onChanged: () => void }) => {
         >
           <Form.Item name="name" label="Nơi gửi" rules={[{ required: true, message: 'Chọn nơi gửi' }]}>
             <Select suffixIcon={<BankOutlined />} options={BANKS.map((bank) => ({ value: bank, label: bank }))} />
+          </Form.Item>
+          <Form.Item name="owner" label="Chủ sở hữu" rules={[{ required: true, message: 'Chọn chủ sở hữu' }]}>
+            <Select options={OWNER_OPTIONS} placeholder="Vợ hoặc chồng" />
           </Form.Item>
           <Form.Item
             name="amount"

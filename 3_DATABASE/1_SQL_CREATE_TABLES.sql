@@ -121,26 +121,27 @@ CREATE TABLE IF NOT EXISTS GOLD_INVESTMENTS (
     GOLD_QUANTITY DECIMAL(4,1), -- SỐ LƯỢNG CÂY VÀNG MUA
     GOLD_TYPE ENUM('Miếng', 'Nhẫn') NOT NULL, -- LOẠI VÀNG (MIẾNG HOẶC NHẪN)
     PURCHASE_DATE DATE,
-	COMMENT VARCHAR(500)
+	COMMENT VARCHAR(500),
+    OWNER VARCHAR(10) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL -- CHỦ SỞ HỮU: Vợ / Chồng
 );
 
 
 -- Dữ liệu ban đầu: nạp vào bảng tạm, chỉ chép sang khi bảng GOLD_INVESTMENTS còn trống
 CREATE TEMPORARY TABLE GOLD_SEED LIKE GOLD_INVESTMENTS;
-INSERT INTO GOLD_SEED (INITIAL_CAPITAL, GOLD_PRICE, GOLD_QUANTITY, GOLD_TYPE, PURCHASE_DATE, COMMENT)
+INSERT INTO GOLD_SEED (INITIAL_CAPITAL, GOLD_PRICE, GOLD_QUANTITY, GOLD_TYPE, PURCHASE_DATE, COMMENT, OWNER)
 VALUES 
-(1150800000, 82200000, 14, 'Miếng', '2024-07-20', 'Giá vàng lúc đó là 78 triệu thấp hơn mua ở quán là 82.2 triệu'),
-(117750000, 117750000, 1, 'Miếng', '2025-06-02', 'Giá vàng lúc đó là 117.75 triệu'),
-(514400000, 128600000, 4, 'Miếng', '2025-08-24', 'Giá vàng lúc đó là 126.6 nhưng ngoài tiệm là 128.6 triệu'),
-(132500000, 132500000, 1, 'Miếng', '2025-09-14', 'Giá vàng lúc đó là 131.1 nhưng ngoài tiệm là 132.5 triệu'),
-(170000000, 85000000, 2, 'Nhẫn', '2024-11-04', 'Giá nhẫn lúc đó là 87 triệu cao hơn mua ở quán là 85 triệu'),
-(99200000, 99200000, 1, 'Nhẫn', '2025-04-03','Giá vàng lúc đó là 102.2 triệu cao hơn mua ở quán thực ra là 99.2 triệu'),
-(58200000, 116400000, 0.5, 'Nhẫn', '2025-05-16','Giá vàng lúc đó là 116.4 triệu'),
-(10000000, 10000000, 0.1, 'Nhẫn', '2025-06-02', 'Giá vàng lúc đó là 113.7 triệu'),
-(30900000, 154500000, 0.2, 'Nhẫn', '2026-05-03', 'Giá vàng lúc đó là 165.5 nhưng ngoài tiệm là 154 triệu'),
-(29300000, 146500000, 0.2, 'Nhẫn', '2026-05-30', 'Giá vàng lúc đó là 158.8 nhưng ngoài tiệm là 146.5 triệu'),
-(26660000, 133300000, 0.2, 'Nhẫn', '2026-07-03', 'Giá vàng lúc đó là 145.3 nhưng ngoài tiệm là 133.3 triệu'),
-(26600000, 133000000, 0.2, 'Nhẫn', '2026-08-02', 'Giá vàng lúc đó là 140.5 nhưng ngoài tiệm là 133 triệu');
+(1150800000, 82200000, 14, 'Miếng', '2024-07-20', 'Giá vàng lúc đó là 78 triệu thấp hơn mua ở quán là 82.2 triệu', 'Chồng'),
+(117750000, 117750000, 1, 'Miếng', '2025-06-02', 'Giá vàng lúc đó là 117.75 triệu', 'Chồng'),
+(514400000, 128600000, 4, 'Miếng', '2025-08-24', 'Giá vàng lúc đó là 126.6 nhưng ngoài tiệm là 128.6 triệu', 'Vợ'),
+(132500000, 132500000, 1, 'Miếng', '2025-09-14', 'Giá vàng lúc đó là 131.1 nhưng ngoài tiệm là 132.5 triệu', 'Chồng'),
+(170000000, 85000000, 2, 'Nhẫn', '2024-11-04', 'Giá nhẫn lúc đó là 87 triệu cao hơn mua ở quán là 85 triệu', 'Chồng'),
+(99200000, 99200000, 1, 'Nhẫn', '2025-04-03','Giá vàng lúc đó là 102.2 triệu cao hơn mua ở quán thực ra là 99.2 triệu', 'Chồng'),
+(58200000, 116400000, 0.5, 'Nhẫn', '2025-05-16','Giá vàng lúc đó là 116.4 triệu', 'Chồng'),
+(10000000, 10000000, 0.1, 'Nhẫn', '2025-06-02', 'Giá vàng lúc đó là 113.7 triệu', 'Chồng'),
+(30900000, 154500000, 0.2, 'Nhẫn', '2026-05-03', 'Giá vàng lúc đó là 165.5 nhưng ngoài tiệm là 154 triệu', 'Chồng'),
+(29300000, 146500000, 0.2, 'Nhẫn', '2026-05-30', 'Giá vàng lúc đó là 158.8 nhưng ngoài tiệm là 146.5 triệu', 'Chồng'),
+(26660000, 133300000, 0.2, 'Nhẫn', '2026-07-03', 'Giá vàng lúc đó là 145.3 nhưng ngoài tiệm là 133.3 triệu', 'Chồng'),
+(26600000, 133000000, 0.2, 'Nhẫn', '2026-08-02', 'Giá vàng lúc đó là 140.5 nhưng ngoài tiệm là 133 triệu', 'Chồng');
 /* (42000000, 140000000, 0.3, 'Nhẫn', '2026-09-02', 'Giá vàng lúc đó là 140.5 nhưng ngoài tiệm là 140 triệu'); */
 INSERT INTO GOLD_INVESTMENTS SELECT * FROM GOLD_SEED WHERE NOT EXISTS (SELECT 1 FROM GOLD_INVESTMENTS);
 DROP TEMPORARY TABLE GOLD_SEED;
@@ -265,5 +266,6 @@ CREATE TABLE IF NOT EXISTS SAVINGS (
     UPDATED_AT DATETIME(6) NULL DEFAULT NULL,
     CREATED_BY VARCHAR(50) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
     UPDATED_BY VARCHAR(50) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    OWNER VARCHAR(10) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL, -- CHỦ SỞ HỮU: Vợ / Chồng
     INDEX IDX_SAVINGS_CLOSED_DATE (CLOSED_DATE)
 );

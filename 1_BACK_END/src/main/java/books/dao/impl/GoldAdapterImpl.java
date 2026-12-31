@@ -13,10 +13,10 @@ import java.util.List;
 
 @Repository
 public class GoldAdapterImpl implements GoldAdapter {
-    private static final String SQL_PURCHASES = "SELECT ID, GOLD_TYPE, PURCHASE_DATE, GOLD_QUANTITY, GOLD_PRICE, COMMENT FROM GOLD_INVESTMENTS ORDER BY PURCHASE_DATE DESC, ID DESC";
+    private static final String SQL_PURCHASES = "SELECT ID, GOLD_TYPE, PURCHASE_DATE, GOLD_QUANTITY, GOLD_PRICE, COMMENT, OWNER FROM GOLD_INVESTMENTS ORDER BY PURCHASE_DATE DESC, ID DESC";
     private static final String SQL_LATEST_PRICE = "SELECT CREATED_AT, DOMESTIC_SALE_PRICE, DOMESTIC_RING_SALE_PRICE FROM CHARTS ORDER BY CREATED_AT DESC, ID DESC LIMIT 1";
-    private static final String SQL_INSERT = "INSERT INTO GOLD_INVESTMENTS (GOLD_TYPE, PURCHASE_DATE, GOLD_QUANTITY, GOLD_PRICE, INITIAL_CAPITAL, COMMENT) VALUES (?, ?, ?, ?, ?, ?)";
-    private static final String SQL_UPDATE = "UPDATE GOLD_INVESTMENTS SET GOLD_TYPE = ?, PURCHASE_DATE = ?, GOLD_QUANTITY = ?, GOLD_PRICE = ?, INITIAL_CAPITAL = ?, COMMENT = ? WHERE ID = ?";
+    private static final String SQL_INSERT = "INSERT INTO GOLD_INVESTMENTS (GOLD_TYPE, PURCHASE_DATE, GOLD_QUANTITY, GOLD_PRICE, INITIAL_CAPITAL, COMMENT, OWNER) VALUES (?, ?, ?, ?, ?, ?, ?)";
+    private static final String SQL_UPDATE = "UPDATE GOLD_INVESTMENTS SET GOLD_TYPE = ?, PURCHASE_DATE = ?, GOLD_QUANTITY = ?, GOLD_PRICE = ?, INITIAL_CAPITAL = ?, COMMENT = ?, OWNER = ? WHERE ID = ?";
     private static final String SQL_DELETE = "DELETE FROM GOLD_INVESTMENTS WHERE ID = ?";
 
     @Override
@@ -33,6 +33,7 @@ public class GoldAdapterImpl implements GoldAdapter {
                 purchase.setQuantity(rs.getBigDecimal("GOLD_QUANTITY"));
                 purchase.setPrice(rs.getBigDecimal("GOLD_PRICE"));
                 purchase.setComment(rs.getString("COMMENT"));
+                purchase.setOwner(rs.getString("OWNER"));
                 purchases.add(purchase);
             }
         }
@@ -55,12 +56,12 @@ public class GoldAdapterImpl implements GoldAdapter {
 
     @Override
     public boolean insert(GoldPurchaseDTO p) throws Exception {
-        return execute(SQL_INSERT, p.getType(), p.getPurchaseDate(), p.getQuantity(), p.getPrice(), p.getCapital(), p.getComment());
+        return execute(SQL_INSERT, p.getType(), p.getPurchaseDate(), p.getQuantity(), p.getPrice(), p.getCapital(), p.getComment(), p.getOwner());
     }
 
     @Override
     public boolean update(GoldPurchaseDTO p) throws Exception {
-        return execute(SQL_UPDATE, p.getType(), p.getPurchaseDate(), p.getQuantity(), p.getPrice(), p.getCapital(), p.getComment(), p.getId());
+        return execute(SQL_UPDATE, p.getType(), p.getPurchaseDate(), p.getQuantity(), p.getPrice(), p.getCapital(), p.getComment(), p.getOwner(), p.getId());
     }
 
     @Override

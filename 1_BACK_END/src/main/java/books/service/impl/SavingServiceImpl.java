@@ -63,6 +63,9 @@ public class SavingServiceImpl implements SavingService {
             throw new IllegalArgumentException("Nơi gửi bắt buộc, tối đa 200 ký tự");
         }
         saving.setName(name);
+        if (!"Vợ".equals(saving.getOwner()) && !"Chồng".equals(saving.getOwner())) {
+            throw new IllegalArgumentException("Chủ sở hữu phải là Vợ hoặc Chồng");
+        }
         BigDecimal amount = saving.getAmount();
         if (amount == null || amount.signum() <= 0 || amount.compareTo(MAX_AMOUNT) > 0) {
             throw new IllegalArgumentException("Số tiền phải lớn hơn 0 và không quá " + MAX_AMOUNT.toPlainString());
