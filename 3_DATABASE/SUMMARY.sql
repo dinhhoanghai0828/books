@@ -113,35 +113,7 @@ CREATE TABLE `WORDS` (
 );
 
 
-DROP TABLE IF EXISTS `GOLD_INVESTMENTS`;
-CREATE TABLE GOLD_INVESTMENTS (
-    ID INT PRIMARY KEY AUTO_INCREMENT,
-	INITIAL_CAPITAL DECIMAL(15,2), -- SỐ VỐN ĐẦU TƯ BAN ĐẦU
-    GOLD_PRICE DECIMAL(15,2), -- GIÁ MUA VÀO MỖI CÂY VÀNG
-    GOLD_QUANTITY DECIMAL(4,1), -- SỐ LƯỢNG CÂY VÀNG MUA
-    GOLD_TYPE ENUM('Miếng', 'Nhẫn') NOT NULL, -- LOẠI VÀNG (MIẾNG HOẶC NHẪN)
-    PURCHASE_DATE DATE,
-	COMMENT VARCHAR(500)
-);
-
-
-INSERT INTO GOLD_INVESTMENTS (INITIAL_CAPITAL, GOLD_PRICE, GOLD_QUANTITY, GOLD_TYPE, PURCHASE_DATE, COMMENT)
-VALUES 
-(1150800000, 82200000, 14, 'Miếng', '2024-07-20', 'Giá vàng lúc đó là 78 triệu thấp hơn mua ở quán là 82.2 triệu'),
-(117750000, 117750000, 1, 'Miếng', '2025-06-02', 'Giá vàng lúc đó là 117.75 triệu'),
-(514400000, 128600000, 4, 'Miếng', '2025-08-24', 'Giá vàng lúc đó là 126.6 nhưng ngoài tiệm là 128.6 triệu'),
-(132500000, 132500000, 1, 'Miếng', '2025-09-14', 'Giá vàng lúc đó là 131.1 nhưng ngoài tiệm là 132.5 triệu'),
-(170000000, 85000000, 2, 'Nhẫn', '2024-11-04', 'Giá nhẫn lúc đó là 87 triệu cao hơn mua ở quán là 85 triệu'),
-(99200000, 99200000, 1, 'Nhẫn', '2025-04-03','Giá vàng lúc đó là 102.2 triệu cao hơn mua ở quán thực ra là 99.2 triệu'),
-(58200000, 116400000, 0.5, 'Nhẫn', '2025-05-16','Giá vàng lúc đó là 116.4 triệu'),
-(10000000, 10000000, 0.1, 'Nhẫn', '2025-06-02', 'Giá vàng lúc đó là 113.7 triệu'),
-(30900000, 154500000, 0.2, 'Nhẫn', '2026-05-03', 'Giá vàng lúc đó là 165.5 nhưng ngoài tiệm là 154 triệu'),
-(29300000, 146500000, 0.2, 'Nhẫn', '2026-05-30', 'Giá vàng lúc đó là 158.8 nhưng ngoài tiệm là 146.5 triệu'),
-(26660000, 133300000, 0.2, 'Nhẫn', '2026-07-03', 'Giá vàng lúc đó là 145.3 nhưng ngoài tiệm là 133.3 triệu'),
-(26600000, 133000000, 0.2, 'Nhẫn', '2026-08-02', 'Giá vàng lúc đó là 140.5 nhưng ngoài tiệm là 133 triệu');
-/* (42000000, 140000000, 0.3, 'Nhẫn', '2026-09-02', 'Giá vàng lúc đó là 140.5 nhưng ngoài tiệm là 140 triệu'); */
-
-
+-- Toan
 -- Bảng câu hỏi
 DROP TABLE IF EXISTS `QUESTIONS`;
 CREATE TABLE QUESTIONS (
@@ -229,6 +201,88 @@ CREATE TABLE MATH_ANSWERS (
     UNIQUE INDEX UK_MATH_ANSWERS_QUESTION_CODE(QUESTION_CODE, ANSWER_CODE)
 );
 
+
+
+
+-- Bảng chi tiêu: EXPENSES
+-- DROP rồi tạo lại: chạy file này sẽ đưa bảng về đúng dữ liệu của lần Export SQL gần nhất
+DROP TABLE IF EXISTS EXPENSES;
+CREATE TABLE EXPENSES (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    EXPENSE_DATE DATE NOT NULL,
+    CATEGORY VARCHAR(50) NOT NULL, -- MÃ LOẠI CHI TIÊU (AN_UONG, DI_LAI, ...)
+    AMOUNT DECIMAL(15,2) NOT NULL, -- SỐ TIỀN (VND)
+    COMMENT VARCHAR(500) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    CREATED_AT DATETIME(6) NULL DEFAULT NULL,
+    UPDATED_AT DATETIME(6) NULL DEFAULT NULL,
+    CREATED_BY VARCHAR(50) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    UPDATED_BY VARCHAR(50) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    INDEX IDX_EXPENSES_EXPENSE_DATE (EXPENSE_DATE),
+    INDEX IDX_EXPENSES_CATEGORY (CATEGORY)
+);
+-- >>> DATA EXPENSES (nút Export SQL ghi đè đoạn này, đừng sửa tay)
+-- <<< DATA EXPENSES
+
+-- DROP rồi tạo lại: chạy file này sẽ đưa bảng về đúng dữ liệu của lần Export SQL gần nhất
+DROP TABLE IF EXISTS GOLD_INVESTMENTS;
+CREATE TABLE GOLD_INVESTMENTS (
+    ID INT PRIMARY KEY AUTO_INCREMENT,
+	INITIAL_CAPITAL DECIMAL(15,2), -- SỐ VỐN ĐẦU TƯ BAN ĐẦU
+    GOLD_PRICE DECIMAL(15,2), -- GIÁ MUA VÀO MỖI CÂY VÀNG
+    GOLD_QUANTITY DECIMAL(4,1), -- SỐ LƯỢNG CÂY VÀNG MUA
+    GOLD_TYPE ENUM('Miếng', 'Nhẫn') NOT NULL, -- LOẠI VÀNG (MIẾNG HOẶC NHẪN)
+    PURCHASE_DATE DATE,
+	COMMENT VARCHAR(500),
+    OWNER VARCHAR(10) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL -- CHỦ SỞ HỮU: Vợ / Chồng
+);
+
+
+-- >>> DATA GOLD_INVESTMENTS (nút Export SQL ghi đè đoạn này, đừng sửa tay)
+INSERT INTO GOLD_INVESTMENTS (ID, INITIAL_CAPITAL, GOLD_PRICE, GOLD_QUANTITY, GOLD_TYPE, PURCHASE_DATE, COMMENT, OWNER) VALUES
+(1, 1150800000, 82200000, 14, 'Miếng', '2024-07-20', 'Giá vàng lúc đó là 78 triệu thấp hơn mua ở quán là 82.2 triệu', 'Chồng'),
+(2, 117750000, 117750000, 1, 'Miếng', '2025-06-02', 'Giá vàng lúc đó là 117.75 triệu', 'Chồng'),
+(3, 514400000, 128600000, 4, 'Miếng', '2025-08-24', 'Giá vàng lúc đó là 126.6 nhưng ngoài tiệm là 128.6 triệu', 'Vợ'),
+(4, 132500000, 132500000, 1, 'Miếng', '2025-09-14', 'Giá vàng lúc đó là 131.1 nhưng ngoài tiệm là 132.5 triệu', 'Chồng'),
+(5, 170000000, 85000000, 2, 'Nhẫn', '2024-11-04', 'Giá nhẫn lúc đó là 87 triệu cao hơn mua ở quán là 85 triệu', 'Chồng'),
+(6, 99200000, 99200000, 1, 'Nhẫn', '2025-04-03','Giá vàng lúc đó là 102.2 triệu cao hơn mua ở quán thực ra là 99.2 triệu', 'Chồng'),
+(7, 58200000, 116400000, 0.5, 'Nhẫn', '2025-05-16','Giá vàng lúc đó là 116.4 triệu', 'Chồng'),
+(8, 10000000, 10000000, 0.1, 'Nhẫn', '2025-06-02', 'Giá vàng lúc đó là 113.7 triệu', 'Chồng'),
+(9, 30900000, 154500000, 0.2, 'Nhẫn', '2026-05-03', 'Giá vàng lúc đó là 165.5 nhưng ngoài tiệm là 154 triệu', 'Chồng'),
+(10, 29300000, 146500000, 0.2, 'Nhẫn', '2026-05-30', 'Giá vàng lúc đó là 158.8 nhưng ngoài tiệm là 146.5 triệu', 'Chồng'),
+(11, 26660000, 133300000, 0.2, 'Nhẫn', '2026-07-03', 'Giá vàng lúc đó là 145.3 nhưng ngoài tiệm là 133.3 triệu', 'Chồng'),
+(12, 26600000, 133000000, 0.2, 'Nhẫn', '2026-08-02', 'Giá vàng lúc đó là 140.5 nhưng ngoài tiệm là 133 triệu', 'Chồng');
+-- <<< DATA GOLD_INVESTMENTS
+
+-- Bảng sổ tiết kiệm: SAVINGS
+-- DROP rồi tạo lại: chạy file này sẽ đưa bảng về đúng dữ liệu của lần Export SQL gần nhất
+DROP TABLE IF EXISTS SAVINGS;
+CREATE TABLE SAVINGS (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    NAME VARCHAR(200) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NOT NULL, -- NƠI GỬI / TÊN SỔ
+    AMOUNT DECIMAL(15,2) NOT NULL, -- SỐ TIỀN GỬI (VND)
+    DEPOSIT_DATE DATE NOT NULL,
+    INTEREST_RATE DECIMAL(5,2) NULL DEFAULT NULL, -- LÃI SUẤT %/NĂM
+    TERM_MONTHS INT NULL DEFAULT NULL, -- KỲ HẠN (THÁNG), NULL LÀ KHÔNG KỲ HẠN
+    CLOSED_DATE DATE NULL DEFAULT NULL, -- NGÀY TẤT TOÁN, NULL LÀ ĐANG GỬI
+    COMMENT VARCHAR(500) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    CREATED_AT DATETIME(6) NULL DEFAULT NULL,
+    UPDATED_AT DATETIME(6) NULL DEFAULT NULL,
+    CREATED_BY VARCHAR(50) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    UPDATED_BY VARCHAR(50) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL,
+    OWNER VARCHAR(10) CHARACTER SET UTF8 COLLATE UTF8_GENERAL_CI NULL DEFAULT NULL, -- CHỦ SỞ HỮU: Vợ / Chồng
+    INDEX IDX_SAVINGS_CLOSED_DATE (CLOSED_DATE)
+);
+-- >>> DATA SAVINGS (nút Export SQL ghi đè đoạn này, đừng sửa tay)
+INSERT INTO SAVINGS (ID, NAME, AMOUNT, DEPOSIT_DATE, INTEREST_RATE, TERM_MONTHS, CLOSED_DATE, COMMENT, CREATED_AT, UPDATED_AT, CREATED_BY, UPDATED_BY, OWNER) VALUES
+('1', 'VPBank', '35000000.00', '2027-01-01', '9.10', '12', '2028-02-01', 'Sổ của chồng', '2026-12-31 10:34:44.950310', '2026-12-31 15:44:58.358263', NULL, NULL, 'Chồng'),
+('2', 'VPBank', '110000000.00', '2026-09-26', '9.30', '12', '2027-09-26', 'Sổ của vợ', '2026-12-31 15:39:57.060818', '2026-12-31 15:40:20.990537', NULL, NULL, 'Vợ'),
+('3', 'VPBank', '80000000.00', '2026-09-29', '9.30', '12', '2027-09-29', 'Sổ của vợ', '2026-12-31 15:41:17.704384', NULL, NULL, NULL, 'Vợ'),
+('4', 'VPBank', '75000000.00', '2026-10-20', '9.30', '12', '2027-10-20', 'Sổ của vợ', '2026-12-31 15:42:05.988671', NULL, NULL, NULL, 'Vợ'),
+('5', 'VPBank', '140000000.00', '2026-10-30', '8.90', '12', '2027-10-30', 'Sổ của vợ', '2026-12-31 15:42:52.674785', NULL, NULL, NULL, 'Vợ'),
+('6', 'VPBank', '320000000.00', '2026-12-23', '9.10', '12', '2027-12-23', 'Sổ của vợ', '2026-12-31 15:43:37.045895', NULL, NULL, NULL, 'Vợ'),
+('7', 'OCB', '120000000.00', '2026-08-13', '8.40', '6', '2027-02-13', 'Sổ của vợ', '2026-12-31 15:45:48.524045', '2026-12-31 15:51:47.651946', NULL, NULL, 'Vợ'),
+('8', 'OCB', '240000000.00', '2026-07-13', '8.10', '6', '2027-01-13', 'Sổ của vợ', '2026-12-31 15:53:39.203363', NULL, NULL, NULL, 'Vợ');
+-- <<< DATA SAVINGS
 --	DU LIEU BANG CATEGORIES
 TRUNCATE TABLE CATEGORIES;
 TRUNCATE TABLE BOOKS;

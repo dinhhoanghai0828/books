@@ -15,7 +15,9 @@ import javax.sql.DataSource;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -83,26 +85,22 @@ public class RunSQLComponent {
 
     /** 3 bang cua trang Quan ly tai chinh. Gia vang da co CHART.sql */
     private static final String[] FINANCE_TABLES = {"EXPENSES", "SAVINGS", "GOLD_INVESTMENTS"};
-    private static final String FINANCE_FILE = "SQL_FINANCE.sql";
+    private static final String TABLES_FILE = "1_SQL_CREATE_TABLES.sql";
 
     /**
-     * Ghi du lieu 3 bang tai chinh ra file SQL_FINANCE.sql, moi lan export ghi de len file nay.
-     * Chay lai file khong ghi de dong dang co, nhung se them lai dong da xoa sau lan export.
+     * Ghi du lieu 3 bang tai chinh vao 1_SQL_CREATE_TABLES.sql, ghi de doan nam giua
+     * "-- >>> DATA <bang>" va "-- <<< DATA <bang>". Bang dang trong thi doan do de trong; ca 3 bang trong thi khong ghi.
+     * File DROP TABLE roi tao lai, nen chay lai se mat du lieu nhap sau lan export gan nhat.
      */
     public Map<String, Integer> generalFinance() throws SQLException, IOException {
+        Path file = Paths.get(path + TABLES_FILE);
+        String content = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
+        String newLine = content.contains("\r\n") ? "\r\n" : "\n";
         Map<String, Integer> counts = new LinkedHashMap<>();
-        StringBuilder sql = new StringBuilder("-- Sao luu chi tieu, tiet kiem, vang. Tao bang nut Export tren trang Tai chinh\n");
-        sql.append("-- Khong ghi de dong dang co. Phai chay TRUOC 1_SQL_CREATE_TABLES.sql de du lieu vang mau khong chen vao\n\n");
 
         try (Connection connection = resolveDataSource().getConnection();
              Statement statement = connection.createStatement()) {
             for (String table : FINANCE_TABLES) {
-                try (ResultSet ddl = statement.executeQuery("SHOW CREATE TABLE " + table)) {
-                    ddl.next();
-                    sql.append(ddl.getString(2).replaceFirst("(?i)CREATE TABLE `?" + table + "`?",
-                            "CREATE TABLE IF NOT EXISTS " + table)).append(";\n\n");
-                }
-
                 List<String> rows = new ArrayList<>();
                 List<String> columns = new ArrayList<>();
                 try (ResultSet resultSet = statement.executeQuery("SELECT * FROM " + table + " ORDER BY ID")) {
@@ -120,21 +118,37 @@ public class RunSQLComponent {
                 }
                 counts.put(table, rows.size());
 
-                if (!rows.isEmpty()) {
-                    // IGNORE: dong da co ID trong bang thi giu nguyen, khong ghi de
-                    sql.append("INSERT IGNORE INTO ").append(table).append(" (").append(String.join(", ", columns)).append(") VALUES\n");
-                    sql.append(String.join(",\n", rows)).append(";\n\n");
-                }
+                String data = rows.isEmpty() ? "" : insertSql(table, columns, rows, newLine);
+                content = replaceData(content, table, data, newLine);
             }
         }
 
-        // DB trong hoan toan thi khong ghi, tranh de mat ban sao luu dang co
+        // DB trong hoan toan thi khong ghi, tranh xoa mat du lieu dang luu trong file
         if (counts.values().stream().allMatch(count -> count == 0)) {
-            throw new IOException("Ca 3 bang deu trong, giu nguyen file " + FINANCE_FILE + " cu");
+            throw new IOException("Ca 3 bang deu trong, giu nguyen file " + TABLES_FILE);
         }
 
-        Files.write(Paths.get(path + FINANCE_FILE), sql.toString().getBytes(StandardCharsets.UTF_8));
+        // Ghi ra file tam roi doi ten, loi giua chung khong lam hong file tao bang
+        Path temp = Paths.get(path + TABLES_FILE + ".tmp");
+        Files.write(temp, content.getBytes(StandardCharsets.UTF_8));
+        Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING);
         return counts;
+    }
+
+    // Bang vua duoc tao lai nen chi can INSERT thuong
+    private static String insertSql(String table, List<String> columns, List<String> rows, String newLine) {
+        return "INSERT INTO " + table + " (" + String.join(", ", columns) + ") VALUES" + newLine
+                + String.join("," + newLine, rows) + ";";
+    }
+
+    // Thay phan giua 2 dong danh dau cua 1 bang, thieu danh dau thi bao loi va khong ghi file
+    private static String replaceData(String content, String table, String data, String newLine) throws IOException {
+        Matcher begin = Pattern.compile("(?m)^-- >>> DATA " + table + "\\b[^\r\n]*").matcher(content);
+        Matcher end = Pattern.compile("(?m)^-- <<< DATA " + table + "\\b").matcher(content);
+        if (!begin.find() || !end.find(begin.end())) {
+            throw new IOException("Khong thay danh dau DATA " + table + " trong " + TABLES_FILE);
+        }
+        return content.substring(0, begin.end()) + newLine + (data.isEmpty() ? "" : data + newLine) + content.substring(end.start());
     }
 
     // Moi dong du lieu nam tren 1 dong cua file, nen xuong dong duoc ghi thanh \n
@@ -148,10 +162,6 @@ public class RunSQLComponent {
     //    @PostConstruct
     public void insertContent() throws SQLException, IOException {
         List<String> scripts = new ArrayList<>();
-        // Ban sao luu tai chinh phai chay truoc 1_SQL_CREATE_TABLES (file nay nap du lieu vang mau vao bang trong)
-        if (new File(path + FINANCE_FILE).exists()) {
-            scripts.add(path + FINANCE_FILE);
-        }
         // Thêm các file cấu trúc cơ bản trước
         scripts.add(path + "1_SQL_CREATE_TABLES.sql");
         scripts.add(path + "2_SQL_CREATE_DATA.sql");

@@ -103,13 +103,13 @@ public class RunSQLController {
     }
 
     /**
-     * Sao luu 3 bang tai chinh (chi tieu, tiet kiem, vang) ra file 3_DATABASE/SQL_FINANCE.sql
+     * Sao luu 3 bang tai chinh (chi tieu, tiet kiem, vang) vao file 3_DATABASE/1_SQL_CREATE_TABLES.sql
      */
     @PostMapping("/finance-export")
     public ResponseEntity<?> financeExport() {
         try {
             Map<String, Integer> counts = runSQLComponent.generalFinance();
-            String message = String.format("Đã ghi 3_DATABASE/SQL_FINANCE.sql: %d khoản chi, %d sổ tiết kiệm, %d lần mua vàng.",
+            String message = String.format("Đã ghi vào 3_DATABASE/1_SQL_CREATE_TABLES.sql: %d khoản chi, %d sổ tiết kiệm, %d lần mua vàng.",
                     counts.get("EXPENSES"), counts.get("SAVINGS"), counts.get("GOLD_INVESTMENTS"));
             return new ResponseEntity<>(new BaseResponse("00", message), HttpStatus.OK);
         } catch (Exception e) {
