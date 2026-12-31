@@ -1,0 +1,424 @@
+/* Trang Hoc tu: moi quy tac deu gioi han trong .vc-page */
+
+.vc-page {
+  min-height: 100vh;
+  padding: 83px 0 48px; /* 67px header + 16px */
+  background: #faf7f3;
+  color: #3d3322;
+}
+
+.vc-inner {
+  padding: 0 clamp(12px, 2vw, 32px);
+}
+
+.vc-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.vc-heading h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4a2e1b;
+}
+
+.vc-loading {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.vc-summary,
+.vc-card,
+.vc-list li,
+.vc-unknown {
+  background: #fff;
+  border: 1px solid #ece4d9;
+  border-radius: 14px;
+}
+
+.vc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+}
+
+.vc-summary strong {
+  font-size: 28px;
+  color: #6f4528;
+}
+
+.vc-summary div > span {
+  display: block;
+  color: #8a7d70;
+}
+
+.vc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.vc-list {
+  list-style: none;
+  display: grid;
+  /* Man hinh cang rong cang nhieu cot, dien thoai 1 cot */
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+  gap: 8px;
+}
+
+.vc-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 66px;
+}
+
+.vc-list-text {
+  flex: 1;
+  min-width: 180px;
+}
+
+.vc-list-text strong {
+  display: block;
+  font-size: 17px;
+}
+
+.vc-list-text > span {
+  color: #6b5d48;
+}
+
+/* Moi nghia 1 o */
+.vc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.vc-chip {
+  padding: 1px 10px;
+  border: 1px solid #e6dccf;
+  border-radius: 999px;
+  background: #f7f2ea;
+  color: #5a4a33;
+}
+
+.vc-question .vc-chips {
+  justify-content: center;
+  gap: 8px;
+}
+
+.vc-question .vc-chip {
+  padding: 4px 16px;
+}
+
+.vc-level {
+  font-size: 12px;
+  color: #8a7d70;
+}
+
+.vc-unknown {
+  margin-top: 16px;
+  padding: 14px;
+}
+
+.vc-unknown summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.vc-unknown .vc-list {
+  margin-top: 12px;
+}
+
+.vc-draft.ant-input {
+  width: 220px;
+}
+
+/* ---------- The luyen tap ---------- */
+.vc-card {
+  padding: 20px;
+}
+
+.vc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vc-step {
+  font-weight: 600;
+  color: #8a7d70;
+}
+
+.vc-question {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.vc-word {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 700;
+  color: #4a2e1b;
+}
+
+.vc-word.is-vi {
+  font-size: 26px;
+}
+
+.vc-meanings {
+  margin-top: 4px;
+  font-size: 20px;
+}
+
+.vc-listen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vc-example {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f4efe8;
+  font-size: 17px;
+}
+
+.vc-example small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #6b5d48;
+}
+
+.vc-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.vc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 2px solid #e6dccf;
+  border-radius: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vc-option:hover:not(:disabled) {
+  border-color: #6f4528;
+}
+
+.vc-option:disabled {
+  cursor: default;
+}
+
+.vc-option kbd {
+  padding: 0 7px;
+  border: 1px solid #d9ccbb;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #8a7d70;
+}
+
+.vc-option.is-correct {
+  border-color: #389e0d;
+  background: #f6ffed;
+}
+
+.vc-option.is-wrong {
+  border-color: #cf1322;
+  background: #fff2f0;
+}
+
+.vc-hear.ant-btn {
+  width: 96px;
+  height: 96px;
+  font-size: 44px;
+  color: #6f4528;
+}
+
+.vc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Dap an to cho de bam */
+.vc-options .vc-option {
+  min-height: 72px;
+  font-size: 22px;
+}
+
+.vc-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.vc-done {
+  text-align: center;
+}
+
+/* ---------- Dien thoai ---------- */
+@media (max-width: 600px) {
+  .vc-summary > .ant-btn,
+  .vc-draft.ant-input {
+    width: 100%;
+  }
+
+  .vc-card {
+    padding: 14px;
+  }
+
+  .vc-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vc-hear .anticon {
+  font-size: 44px;
+}
+
+/* ---------- Ke lai cau chuyen (/recall) ---------- */
+.rc-parts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+
+.rc-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 20px;
+  border: 2px solid #e6dccf;
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rc-part:hover {
+  border-color: #6f4528;
+}
+
+.rc-part strong {
+  font-size: 22px;
+  color: #4a2e1b;
+}
+
+.rc-stars {
+  font-size: 24px;
+  color: #d48806;
+}
+
+.rc-stars.is-big {
+  font-size: 56px;
+}
+
+.rc-story {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.rc-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f4efe8;
+}
+
+.rc-line p {
+  font-size: 19px;
+}
+
+.rc-line small,
+.rc-choice small {
+  display: block;
+  font-size: 14px;
+  color: #6b5d48;
+}
+
+.rc-choices {
+  display: grid;
+  gap: 10px;
+}
+
+.rc-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rc-choice .vc-option {
+  flex: 1;
+  min-height: 64px;
+  font-size: 19px;
+}
+
+/* ---------- Shadowing ---------- */
+.sd-text {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.sd-text p {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 600;
+  color: #4a2e1b;
+}
+
+.sd-text small {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  color: #6b5d48;
+}
+
+.sd-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.sd-actions .ant-btn {
+  height: 64px;
+  font-size: 19px;
+}
+
+.sd-actions .ant-btn > span {
+  align-self: center;
+}

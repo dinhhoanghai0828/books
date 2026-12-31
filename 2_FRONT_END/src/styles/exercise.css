@@ -1,0 +1,127 @@
+/* Lam dep chung cho 5 bai luyen, dung sau match.css va sort.css */
+
+.ex-page .match-inner,
+.ex-page.sort-page .match-inner {
+  max-width: none;
+  padding: 0 clamp(10px, 2vw, 32px);
+}
+
+.ex-page.match-page .match-toolbar .match-inner {
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+
+.ex-page .sort-card {
+  padding: 18px 20px;
+}
+
+.ex-page .sort-number {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+.ex-page .sort-vi {
+  padding-top: 5px;
+  font-size: 20px;
+}
+
+.ex-page .sort-head .ant-btn {
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  color: #6f4528;
+}
+
+.ex-page .sort-chip {
+  font-size: 19px;
+}
+
+.ex-page .match-text {
+  font-size: 19px;
+}
+
+.ex-page .sort-correct {
+  font-size: 18px;
+}
+
+/* ---------- O nhap cau (nghe viet, dich) ---------- */
+.ex-page textarea.ant-input {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 19px;
+  background: #fbf8f4;
+}
+
+.ex-page .is-correct textarea.ant-input {
+  border-color: #b7eb8f;
+  background: #f6ffed;
+  color: #237804;
+}
+
+.ex-page .is-wrong textarea.ant-input {
+  border-color: #ffa39e;
+  background: #fff2f0;
+  color: #a8071a;
+}
+
+/* ---------- Dien tu ---------- */
+.ex-line {
+  margin-top: 12px;
+  font-size: 22px;
+  line-height: 2.2;
+}
+
+.ex-page input.ant-input.ex-input {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 2px 8px;
+  border: 2px dashed #c9a27e;
+  border-radius: 10px;
+  font-size: 20px;
+  text-align: center;
+  background: #fff7ec;
+}
+
+.ex-filled {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #237804;
+  background: #e8f7df;
+}
+
+.is-wrong .ex-filled {
+  color: #a8071a;
+  background: #ffeceb;
+}
+
+.ex-check.ant-btn {
+  margin-top: 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+  .ex-page .sort-card {
+    padding: 12px;
+  }
+
+  .ex-page .sort-vi {
+    font-size: 17px;
+  }
+
+  .ex-page .match-text {
+    font-size: 15px;
+  }
+
+  .ex-line {
+    font-size: 19px;
+  }
+}
+
+.ex-page .match-pages {
+  margin-top: 20px;
+}

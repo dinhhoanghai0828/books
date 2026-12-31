@@ -1,0 +1,104 @@
+/* Trang quan ly tai chinh, dung chung khung gc- cua trang bieu do. Class rieng co tien to fn- */
+
+.fn-category {
+  width: 240px;
+}
+
+.fn-keyword {
+  width: 260px;
+}
+
+.gc-stats.fn-stats {
+  grid-template-columns: 1fr 1fr;
+}
+
+.fn-year .gc-stat-value {
+  color: #6f4528;
+}
+
+.fn-full.ant-picker,
+.fn-full.ant-input-number {
+  width: 100%;
+}
+
+.gc-page .ant-table-cell.fn-comment {
+  min-width: 180px;
+  white-space: normal;
+}
+
+.fn-period.ant-btn {
+  height: auto;
+  padding: 0;
+}
+
+.fn-share {
+  margin-bottom: 8px;
+}
+
+.fn-share-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .fn-category,
+  .fn-keyword,
+  .gc-filter-row .ant-picker,
+  .gc-filter-row .ant-segmented {
+    width: 100%;
+  }
+
+  .gc-stats.fn-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gc-stat-value.fn-profit {
+  font-size: 20px;
+}
+
+/* Dong vang dang lai / dang lo */
+.gc-page .ant-table-tbody > tr.fn-row-up > td {
+  background: #e9f7ee;
+}
+
+.gc-page .ant-table-tbody > tr.fn-row-down > td {
+  background: #fdecec;
+}
+
+.fn-icon-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fn-stat-icon {
+  font-size: 18px;
+  color: #6f4528;
+}
+
+.fn-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.fn-full.ant-input-number-affix-wrapper,
+.gc-page .ant-input-number-group-wrapper.fn-full,
+.ant-modal .ant-input-number-group-wrapper.fn-full {
+  width: 100%;
+}
+
+.gc-stats.fn-assets {
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .gc-stats.fn-assets {
+    grid-template-columns: 1fr;
+  }
+}
