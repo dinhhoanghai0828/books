@@ -367,19 +367,6 @@ public class RunSQLComponent {
             resultSet = selectStmt.executeQuery();
 
             int i = 0;
-            int totalRows = 0;
-
-            // First pass: count total rows
-            while (resultSet.next()) {
-                totalRows++;
-            }
-            resultSet.close();
-            selectStmt.close();
-
-            // Second pass: process data
-            selectStmt = connection.prepareStatement("SELECT * FROM WORDS ORDER BY ENG ASC, VI ASC;", ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
-            selectStmt.setFetchSize(1000);
-            resultSet = selectStmt.executeQuery();
 
             while (resultSet.next()) {
                 try {
@@ -391,19 +378,20 @@ public class RunSQLComponent {
                     String vi = resultSet.getString("vi");
                     vi = vi.trim();
 
-                    if (i == totalRows - 1) {
-                        String sql = "\t" + "('" + eng + "','" + vi + "');" + "\n";
-                        sqls.append(sql);
-                    } else {
-                        String sql = "\t" + "('" + eng + "','" + vi + "')," + "\n";
-                        sqls.append(sql);
+                    if (i > 0) {
+                        sqls.append(",\n");
                     }
+                    sqls.append("\t('").append(eng).append("','").append(vi).append("')");
                 } catch (Exception e) {
                     System.out.println(resultSet.getString("eng"));
                     System.out.println(resultSet.getString("vi"));
                     throw e;
                 }
                 i++;
+            }
+
+            if (i > 0) {
+                sqls.append(";\n");
             }
 
             lastQuery = table + "\n\n\n" + lastQuery + sqls;
@@ -457,19 +445,6 @@ public class RunSQLComponent {
             volumeSql.append("TRUNCATE TABLE VOLUMES;\n");
 
             int i = 0;
-            int totalRows = 0;
-
-            // First pass: count total rows
-            while (resultSet.next()) {
-                totalRows++;
-            }
-            resultSet.close();
-            selectStmt.close();
-
-            // Second pass: process data
-            selectStmt = connection.prepareStatement("SELECT * FROM VOLUMES ORDER BY BOOK_SLUG ASC, NUMBER ASC;", ResultSet.TYPE_FORWARD_ONLY, ResultSet.CONCUR_READ_ONLY);
-            selectStmt.setFetchSize(1000);
-            resultSet = selectStmt.executeQuery();
 
             String currentBookSlug = null;
             List<String> currentGroupValues = new ArrayList<>();

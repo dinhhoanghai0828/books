@@ -26,7 +26,6 @@ body:has(.words-page) {
   z-index: 90;
   border-bottom: 1px solid #ece4d9;
   background: rgba(250, 247, 243, 0.96);
-  backdrop-filter: blur(6px);
 }
 
 .words-toolbar .words-inner {
@@ -198,4 +197,10 @@ body:has(.words-page) {
   .words-actions .ant-btn {
     flex: 1;
   }
+}
+
+/* Trinh duyet bo qua viec ve the nam ngoai man hinh (danh sach dai cuon muot hon) */
+.word-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
 }

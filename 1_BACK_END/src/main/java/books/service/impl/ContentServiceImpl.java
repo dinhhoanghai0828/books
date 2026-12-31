@@ -87,32 +87,11 @@ public class ContentServiceImpl implements ContentService {
         }
         
         // Check which words exist in dictionary (words table)
-        Set<String> wordsInDictionary = new HashSet<>();
-        for (String word : allWords) {
-            try {
-                List<books.entity.Word> foundWords = wordAdapter.getEngWords(word);
-                if (!foundWords.isEmpty()) {
-                    wordsInDictionary.add(word.toLowerCase());
-                }
-            } catch (Exception e) {
-                // If check fails, assume word is not in dictionary
-                continue;
-            }
-        }
-        
+        Set<String> wordsInDictionary = findDictionaryWords(allWords);
+
         // Check which words exist in MISSING_WORDS table (words to skip highlighting)
-        Set<String> wordsInMissingWordsTable = new HashSet<>();
-        for (String word : allWords) {
-            try {
-                boolean inMissingWords = wordAdapter.isInMissingWords(word);
-                if (inMissingWords) {
-                    wordsInMissingWordsTable.add(word.toLowerCase());
-                }
-            } catch (Exception e) {
-                continue;
-            }
-        }
-        
+        Set<String> wordsInMissingWordsTable = findSkippedWords(allWords);
+
         // For each content, find words NOT in dictionary AND NOT in MISSING_WORDS table
         for (ContentDTO content : contents) {
             List<String> missingWords = new ArrayList<>();
@@ -130,5 +109,42 @@ public class ContentServiceImpl implements ContentService {
         }
         
         return result;
+    }
+
+    private Set<String> findDictionaryWords(Set<String> allWords) {
+        try {
+            return wordAdapter.findDictionaryWords(allWords);
+        } catch (Exception batchError) {
+            // Look up one by one so that a single bad word does not affect the others
+            Set<String> found = new HashSet<>();
+            for (String word : allWords) {
+                try {
+                    if (!wordAdapter.getEngWords(word).isEmpty()) {
+                        found.add(word);
+                    }
+                } catch (Exception e) {
+                    // If check fails, assume word is not in dictionary
+                }
+            }
+            return found;
+        }
+    }
+
+    private Set<String> findSkippedWords(Set<String> allWords) {
+        try {
+            return wordAdapter.findMissingWords(allWords);
+        } catch (Exception batchError) {
+            Set<String> found = new HashSet<>();
+            for (String word : allWords) {
+                try {
+                    if (wordAdapter.isInMissingWords(word)) {
+                        found.add(word);
+                    }
+                } catch (Exception e) {
+                    // Ignore this word, same as if it is not in the table
+                }
+            }
+            return found;
+        }
     }
 }

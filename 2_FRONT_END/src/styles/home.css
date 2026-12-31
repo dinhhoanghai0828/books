@@ -353,3 +353,15 @@ body:has(.hm-page) {
     display: none;
   }
 }
+
+/* Trinh duyet bo qua viec ve the nam ngoai man hinh (danh sach dai cuon muot hon) */
+.hm-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 160px;
+}
+
+/* Dang tai lai: mo nhe danh sach cu (tre 150ms de khong nhay khi API nhanh) */
+.hm-grid.is-loading {
+  opacity: 0.55;
+  transition: opacity 0.2s 0.15s;
+}

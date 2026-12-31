@@ -326,3 +326,9 @@
 body:has(.content-container) {
   overflow: clip visible;
 }
+
+/* Trinh duyet bo qua viec ve the nam ngoai man hinh (danh sach dai cuon muot hon) */
+.lesson-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
+}

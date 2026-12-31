@@ -21,7 +21,7 @@ const CategoryPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [totalItems, setTotalItems] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   // Lay danh sach sach theo category slug (ho tro 1, 2, 3 cap do)
   const fetchBooks = async (page: number, size: number) => {

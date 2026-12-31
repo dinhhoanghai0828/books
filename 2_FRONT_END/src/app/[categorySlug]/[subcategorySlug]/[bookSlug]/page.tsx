@@ -11,7 +11,7 @@ import { getBooksByCategorySlug, getVolumes, getVolumeDetail } from '@/utils/api
 import { useHasMounted } from '@/utils/customHook';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, usePathname } from 'next/navigation';
 import '../../../../styles/global.css';
 import '../../../../styles/volume.css';
@@ -57,9 +57,13 @@ const ThreeLevelBookPage = () => {
   // Xác định mode và fetch dữ liệu
   // ============================================================
 
+  const shownSlug = useRef('');
+
   useEffect(() => {
     if (!bookSlug || !subcategorySlug) return;
-    setMode('loading');
+    // Doi trang (phan trang) thi giu danh sach cu, chi hien "Dang tai" khi sang slug khac
+    if (shownSlug.current !== bookSlug) setMode('loading');
+    shownSlug.current = bookSlug;
     detectAndFetch();
   }, [bookSlug, subcategorySlug, currentPage, pageSize]);
 

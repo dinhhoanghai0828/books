@@ -12,10 +12,12 @@ import {
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../../styles/audio.css';
 import ContentItem from './ContentItem';
+import CardSkeleton from '@/components/common/CardSkeleton/CardSkeleton';
 import { findActiveItem, parseTimeToSeconds } from './contentHelpers';
 
 export interface AudioLayoutProps {
   contents: ContentType[];
+  loading?: boolean;
   activeItemId: string | null;
   activeSource: 'audio' | 'video' | null;
   isVideoPlaying: boolean;
@@ -64,6 +66,7 @@ const formatTime = (seconds: number): string => {
 
 const AudioLayout: React.FC<AudioLayoutProps> = ({
   contents,
+  loading,
   activeItemId,
   activeSource,
   isVideoPlaying,
@@ -298,34 +301,45 @@ const AudioLayout: React.FC<AudioLayoutProps> = ({
     itemRefsRef.current[itemId] = el;
   }, [itemRefsRef]);
 
+  // Thanh phat ben duoi cap nhat thoi gian lien tuc, khong dung lai danh sach cau theo no
+  const items = useMemo(
+    () =>
+      contents?.map((item, i) => (
+        <ContentItem
+          key={item.id}
+          index={i + 1}
+          item={item}
+          isActive={activeItemId === String(item.id)}
+          isAudioPlaying={playStates[String(item.id)] ?? false}
+          isLooping={loopStates[String(item.id)] ?? false}
+          isVideoPlaying={isVideoPlaying}
+          showEnglish={showEnglish}
+          showVietnamese={showVietnamese}
+          highlightMissingWords={highlightMissingWords}
+          showVideoButton={false}
+          showAudioButton={true}
+          activeSource={activeSource}
+          onPlayPauseAudio={onPlayPauseAudio}
+          onPlayPauseVideo={() => { }}
+          onToggleLoop={onToggleLoop}
+          onGetMeaning={onGetMeaning}
+          onEdit={onEdit}
+          onInsertWord={onInsertWord}
+          onInsertAfter={onInsertAfter}
+          itemRef={(el) => handleItemRef(String(item.id), el)}
+        />
+      )),
+    // ContentItem bo qua thay doi cua cac ham callback nen chi can theo du lieu hien thi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [contents, activeItemId, activeSource, isVideoPlaying, playStates, loopStates, showEnglish, showVietnamese, highlightMissingWords]
+  );
+
   return (
     <div>
       {contents?.length > 0 ? (
-        contents.map((item, i) => (
-          <ContentItem
-            key={item.id}
-            index={i + 1}
-            item={item}
-            isActive={activeItemId === String(item.id)}
-            isAudioPlaying={playStates[String(item.id)] ?? false}
-            isLooping={loopStates[String(item.id)] ?? false}
-            isVideoPlaying={isVideoPlaying}
-            showEnglish={showEnglish}
-            showVietnamese={showVietnamese}
-            highlightMissingWords={highlightMissingWords}
-            showVideoButton={false}
-            showAudioButton={true}
-            activeSource={activeSource}
-            onPlayPauseAudio={onPlayPauseAudio}
-            onPlayPauseVideo={() => { }}
-            onToggleLoop={onToggleLoop}
-            onGetMeaning={onGetMeaning}
-            onEdit={onEdit}
-            onInsertWord={onInsertWord}
-            onInsertAfter={onInsertAfter}
-            itemRef={(el) => handleItemRef(String(item.id), el)}
-          />
-        ))
+        items
+      ) : loading ? (
+        <CardSkeleton cardClassName="lesson-card" />
       ) : (
         <Empty description="Không có dữ liệu" className="emptyClass" />
       )}

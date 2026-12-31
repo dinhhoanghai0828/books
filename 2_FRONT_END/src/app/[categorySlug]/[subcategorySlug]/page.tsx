@@ -24,7 +24,7 @@ const SubCategoryPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(100);
   const [totalItems, setTotalItems] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   // isVolumePage = true khi subcategorySlug thực ra là bookSlug (không tìm được books)
   const [isVolumePage, setIsVolumePage] = useState(false);
 

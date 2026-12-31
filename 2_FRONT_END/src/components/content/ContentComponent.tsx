@@ -41,6 +41,7 @@ interface ContentComponentProps {
 const ContentComponent = ({
   contents,
   volumeSlug,
+  loading,
   isPlaying,
   handlePauseAudio,
   onViewModeChange,
@@ -226,6 +227,13 @@ const ContentComponent = ({
 
   // Fetch missing words for highlighting
   useEffect(() => {
+    let stale = false;
+    // Hien cau ngay, to mau tu thieu khi API tra ve (giu to mau cu de khong nhap nhay)
+    setContentsWithMissingWords((prev) => {
+      const known = new Map(prev?.map((item) => [item.id, item.missingWords]));
+      return (contents ?? []).map((item) => ({ ...item, missingWords: known.get(item.id) }));
+    });
+
     const fetchMissingWords = async () => {
       if (!contents || contents.length === 0) return;
 
@@ -239,15 +247,16 @@ const ContentComponent = ({
           return { ...item, missingWords };
         });
         
-        setContentsWithMissingWords(updatedContents);
+        if (!stale) setContentsWithMissingWords(updatedContents);
       } catch (error) {
         console.error('Error fetching missing words:', error);
-        // If fetch fails, use original contents
-        setContentsWithMissingWords(contents);
       }
     };
 
     fetchMissingWords();
+    return () => {
+      stale = true;
+    };
   }, [contents]);
 
   // Load available voices for text-to-speech
@@ -744,6 +753,9 @@ const ContentComponent = ({
     onInsertAfter: setInsertAfterItem,
   }), [activeItemId, activeSource, isVideoPlaying, showEnglish, showVietnamese, highlightMissingWords, itemRefsRef, handleGetMeaning, renderTooltip, handleOpenEdit, handleOpenInsert]);
 
+  // Con dang tai, hoac cau da ve nhung chua dua vao danh sach: khong hien "Khong co du lieu"
+  const listLoading = loading || (contents?.length > 0 && !contentsWithMissingWords?.length);
+
   // ============================================================
   // RENDER LAYOUT
   // ============================================================
@@ -756,6 +768,7 @@ const ContentComponent = ({
           <VideoLayout
             {...commonItemProps}
             contents={contentsWithMissingWords}
+            loading={listLoading}
             videoPath={sharedVideoPath}
             videoRef={videoRef}
             listScrollRef={listScrollRef}
@@ -780,6 +793,7 @@ const ContentComponent = ({
     <AudioLayout
       {...commonItemProps}
       contents={contentsWithMissingWords}
+      loading={listLoading}
       playStates={playStates}
       loopStates={loopStates}
       onPlayPauseAudio={onPlayPauseAudio}

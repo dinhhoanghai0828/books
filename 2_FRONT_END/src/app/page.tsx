@@ -9,7 +9,7 @@ import { App, Layout } from 'antd';
 import { Content } from 'antd/es/layout/layout';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import '../styles/global.css';
 import '../styles/home.css';
 import { lessonFont } from '@/utils/fonts';
@@ -35,84 +35,59 @@ const HomePage = () => {
   const [selectedSpeed, setSelectedSpeed] = useState(1);
   const [highlightedEnKeywords, setHighlightedEnKeywords] = useState<string[]>([]);
   const [highlightedViKeywords, setHighlightedViKeywords] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  // Tang len de tai lai du tu khoa khong doi
+  const [reload, setReload] = useState(0);
 
-  // Lay danh sach noi dung theo tu khoa tim kiem va phan trang
-  const fetchContents = async () => {
+  // Goi lai API moi khi tu khoa, trang, kich thuoc trang thay doi hoac bam Tim.
+  // Ket qua cua lan goi cu bi bo qua de khong de len ket qua moi.
+  useEffect(() => {
+    let stale = false;
+    setLoading(true);
     NProgress.start();
-    try {
-      const response = await getContentSearch(searchValueEn, searchValueVi, currentPage, pageSize, reviewStatus);
-      setContents(response.data || []);
-      setTotalItems(response.totalElements || 0);
-    } catch (error) {
-      console.error('Loi khi lay noi dung:', error);
-    } finally {
+
+    const contentsRequest = getContentSearch(searchValueEn, searchValueVi, currentPage, pageSize, reviewStatus)
+      .then((response) => {
+        if (stale) return;
+        setContents(response.data || []);
+        setTotalItems(response.totalElements || 0);
+      })
+      .catch((error) => console.error('Loi khi lay noi dung:', error));
+
+    // Lay danh sach tu can highlight tuong ung voi ket qua tim kiem
+    const highlightRequest = getHighLightWords(searchValueEn, searchValueVi)
+      .then((response) => {
+        if (stale) return;
+        const words = Array.isArray(response) ? response : [];
+        setHighlightedEnKeywords(words.map((item) => item.eng));
+        setHighlightedViKeywords(words.map((item) => item.vi));
+      })
+      .catch((error) => console.error('Loi khi lay tu highlight:', error));
+
+    Promise.all([contentsRequest, highlightRequest]).finally(() => {
       NProgress.done();
-    }
-  };
+      if (!stale) setLoading(false);
+    });
+
+    return () => {
+      stale = true;
+    };
+  }, [searchValueEn, searchValueVi, currentPage, pageSize, reviewStatus, reload]);
 
   // Refresh content after adding new word
-  const handleWordAdded = () => {
-    fetchContents();
-    fetchHighlight();
-  };
-
-  // Lay danh sach tu can highlight tuong ung voi ket qua tim kiem
-  const fetchHighlight = async () => {
-    NProgress.start();
-    try {
-      const response = await getHighLightWords(searchValueEn, searchValueVi);
-      const words = Array.isArray(response) ? response : [];
-      setHighlightedEnKeywords(words.map((item) => item.eng));
-      setHighlightedViKeywords(words.map((item) => item.vi));
-    } catch (error) {
-      console.error('Loi khi lay tu highlight:', error);
-    } finally {
-      NProgress.done();
-    }
-  };
-
-  // Goi lai API moi khi tu khoa, trang hien tai, hoac kich thuoc trang thay doi
-  useEffect(() => {
-    fetchContents();
-    fetchHighlight();
-  }, [searchValueEn, searchValueVi, currentPage, pageSize, reviewStatus]);
+  const handleWordAdded = useCallback(() => setReload((n) => n + 1), []);
 
   // Cap nhat tu khoa tim kiem va reset ve trang dau
-  const handleSearch = async (searchEn: string, searchVi: string, searchReviewStatus?: string) => {
-    const trimmedEn = searchEn.trim();
-    const trimmedVi = searchVi.trim();
-    setSearchValueEn(trimmedEn);
-    setSearchValueVi(trimmedVi);
+  const handleSearch = useCallback((searchEn: string, searchVi: string, searchReviewStatus?: string) => {
+    setSearchValueEn(searchEn.trim());
+    setSearchValueVi(searchVi.trim());
     if (searchReviewStatus) {
       setReviewStatus(searchReviewStatus);
     }
     setCurrentPage(1);
-
-    // Gọi API ngay lập tức để tìm kiếm lại ngay cả khi từ khóa không đổi
-    NProgress.start();
-    try {
-      const response = await getContentSearch(trimmedEn, trimmedVi, 1, pageSize, searchReviewStatus || reviewStatus);
-      setContents(response.data || []);
-      setTotalItems(response.totalElements || 0);
-    } catch (error) {
-      console.error('Loi khi lay noi dung:', error);
-    } finally {
-      NProgress.done();
-    }
-
-    // Cập nhật highlight words
-    NProgress.start();
-    try {
-      const response = await getHighLightWords(trimmedEn, trimmedVi);
-      const words = Array.isArray(response) ? response : [];
-      setHighlightedEnKeywords(words.map((item) => item.eng));
-      setHighlightedViKeywords(words.map((item) => item.vi));
-    } catch (error) {
-      console.error('Loi khi lay tu highlight:', error);
-    } finally {
-      NProgress.done();
-    }
-  };
+    // Tim lai ngay ca khi tu khoa khong doi
+    setReload((n) => n + 1);
+  }, []);
 
   // Cap nhat trang va kich thuoc trang khi nguoi dung thay doi phan trang
   const handlePageChange = (page: number, size: number) => {
@@ -121,10 +96,10 @@ const HomePage = () => {
   };
 
   // Chuyen gia tri toc do tu dang "100%" sang he so so thuc (vi du: "100%" -> 1.0)
-  const handleSelectChange = (value: string) => {
+  const handleSelectChange = useCallback((value: string) => {
     const speed = parseFloat(value.replace('%', '')) / 100;
     setSelectedSpeed(speed);
-  };
+  }, []);
 
   if (!hasMounted) return null;
 
@@ -140,6 +115,7 @@ const HomePage = () => {
           />
           <HomeContent
             contents={contents}
+            loading={loading}
             playbackSpeed={selectedSpeed}
             searchValueEn={searchValueEn}
             searchValueVi={searchValueVi}

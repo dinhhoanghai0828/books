@@ -26,6 +26,7 @@ import {
 import debounce from 'lodash.debounce';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import React from 'react';
+import CardSkeleton from '@/components/common/CardSkeleton/CardSkeleton';
 
 const { Content } = Layout;
 
@@ -41,6 +42,7 @@ const { Content } = Layout;
 
 interface HomeContentProps {
   contents: ContentType[];
+  loading: boolean;
   playbackSpeed: number;
   searchValueEn: string;
   searchValueVi: string;
@@ -59,6 +61,7 @@ interface HomeContentProps {
 
 const HomeContent = React.memo(({
   contents,
+  loading,
   playbackSpeed,
   searchValueEn,
   searchValueVi,
@@ -75,7 +78,7 @@ const HomeContent = React.memo(({
   const currentPlayingIdRef = useRef<string | null>(null);
 
   // forceRender dung de ep React ve lai UI sau khi thay doi ref
-  const [, setRenderCount] = useState(0);
+  const [renderCount, setRenderCount] = useState(0);
   const forceRender = () => setRenderCount((c) => c + 1);
 
   // Trang thai tooltip tra nghia tu
@@ -113,6 +116,10 @@ const HomeContent = React.memo(({
 
   // Dong bo du lieu va khoi tao trang thai play/loop khi contents thay doi
   useEffect(() => {
+    // Danh sach doi thi nut dung cua cau cu khong con, nen dung luon audio
+    currentAudioRef.current?.pause();
+    currentAudioRef.current = null;
+    currentPlayingIdRef.current = null;
     const playState: Record<string, boolean> = {};
     const loopState: Record<string, boolean> = {};
     contents.forEach((item) => {
@@ -123,6 +130,9 @@ const HomeContent = React.memo(({
     loopStatesRef.current = loopState;
     setFilteredData(contents);
   }, [contents]);
+
+  // Roi trang thi dung audio dang phat
+  useEffect(() => () => currentAudioRef.current?.pause(), []);
 
   // Cap nhat toc do phat khi playbackSpeed thay doi
   useEffect(() => {
@@ -550,73 +560,83 @@ const HomeContent = React.memo(({
   // RENDER
   // ============================================================
 
+  // Chi dung lai danh sach the khi du lieu hoac trang thai phat thay doi,
+  // khong phai moi lan boi den tra tu / mo modal
+  const cards = useMemo(
+    () =>
+      filteredData?.map((item) => {
+        const playing = !!playStatesRef.current[item.id];
+        const looping = !!loopStatesRef.current[item.id];
+        return (
+          <article key={item.id} className={`hm-card${playing ? ' is-playing' : ''}`}>
+            <div className="hm-card-main">
+              {/* Nut Play / Pause */}
+              <Button
+                shape="circle"
+                className="hm-play"
+                aria-label={playing ? 'Tạm dừng' : 'Phát'}
+                icon={playing ? <PauseOutlined /> : <CaretRightOutlined />}
+                onClick={() => toggleAudio(item.id, item.audio, item.startTime, item.endTime)}
+              />
+              <div className="hm-text">
+                <div className="hm-eng">
+                  {highlightText(
+                    item.eng,
+                    highlightedEnKeywords.length > 0 ? highlightedEnKeywords : searchValueEn
+                  )}
+                </div>
+                <div className="hm-vi">
+                  {highlightText(
+                    item.vi,
+                    highlightedViKeywords.length > 0 ? highlightedViKeywords : searchValueVi
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="hm-footer">
+              <span className="hm-book">{item.bookEngName}</span>
+              {item.isReviewCompleted === 1 && (
+                <span className="hm-approved"><CheckOutlined /> Đã duyệt</span>
+              )}
+              <div className="hm-tools">
+                {/* Nut bat/tat lap lai, chi hoat dong khi item dang phat */}
+                <Button
+                  type="text"
+                  title="Lặp lại"
+                  className={looping ? 'is-on' : undefined}
+                  icon={<RetweetOutlined />}
+                  disabled={!playing}
+                  onClick={() => onToggleLoop(item.id)}
+                />
+                {/* Nut xem video (chi hien khi item co video) */}
+                {item.video && (
+                  <Button
+                    type="text"
+                    title="Xem video"
+                    icon={<VideoCameraOutlined />}
+                    onClick={() => handleOpenVideo(item.video!, item.startTime, item.endTime)}
+                  />
+                )}
+                {/* Nut mo modal chinh sua */}
+                <Button type="text" title="Chỉnh sửa" icon={<EditOutlined />} onClick={() => handleOpenEdit(item)} />
+              </div>
+            </div>
+          </article>
+        );
+      }),
+    // renderCount bao hieu playStatesRef / loopStatesRef da doi
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [filteredData, renderCount, toggleAudio, searchValueEn, searchValueVi, highlightedEnKeywords, highlightedViKeywords]
+  );
+
   return (
     <Content className="hm-results">
       {notifContextHolder}
 
       {filteredData && filteredData.length > 0 ? (
-        <div className="hm-grid">
-          {filteredData.map((item) => {
-            const playing = !!playStatesRef.current[item.id];
-            const looping = !!loopStatesRef.current[item.id];
-            return (
-              <article key={item.id} className={`hm-card${playing ? ' is-playing' : ''}`}>
-                <div className="hm-card-main">
-                  {/* Nut Play / Pause */}
-                  <Button
-                    shape="circle"
-                    className="hm-play"
-                    aria-label={playing ? 'Tạm dừng' : 'Phát'}
-                    icon={playing ? <PauseOutlined /> : <CaretRightOutlined />}
-                    onClick={() => toggleAudio(item.id, item.audio, item.startTime, item.endTime)}
-                  />
-                  <div className="hm-text">
-                    <div className="hm-eng">
-                      {highlightText(
-                        item.eng,
-                        highlightedEnKeywords.length > 0 ? highlightedEnKeywords : searchValueEn
-                      )}
-                    </div>
-                    <div className="hm-vi">
-                      {highlightText(
-                        item.vi,
-                        highlightedViKeywords.length > 0 ? highlightedViKeywords : searchValueVi
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="hm-footer">
-                  <span className="hm-book">{item.bookEngName}</span>
-                  {item.isReviewCompleted === 1 && (
-                    <span className="hm-approved"><CheckOutlined /> Đã duyệt</span>
-                  )}
-                  <div className="hm-tools">
-                    {/* Nut bat/tat lap lai, chi hoat dong khi item dang phat */}
-                    <Button
-                      type="text"
-                      title="Lặp lại"
-                      className={looping ? 'is-on' : undefined}
-                      icon={<RetweetOutlined />}
-                      disabled={!playing}
-                      onClick={() => onToggleLoop(item.id)}
-                    />
-                    {/* Nut xem video (chi hien khi item co video) */}
-                    {item.video && (
-                      <Button
-                        type="text"
-                        title="Xem video"
-                        icon={<VideoCameraOutlined />}
-                        onClick={() => handleOpenVideo(item.video!, item.startTime, item.endTime)}
-                      />
-                    )}
-                    {/* Nut mo modal chinh sua */}
-                    <Button type="text" title="Chỉnh sửa" icon={<EditOutlined />} onClick={() => handleOpenEdit(item)} />
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        <div className={`hm-grid${loading ? ' is-loading' : ''}`}>
+          {cards}
 
           {/* Khung tra nghia tu khi boi den */}
           <WordPopup
@@ -632,6 +652,8 @@ const HomeContent = React.memo(({
             onSpeak={speakText}
           />
         </div>
+      ) : loading || contents.length > 0 ? (
+        <CardSkeleton className="hm-grid" cardClassName="hm-card" />
       ) : (
         <Empty description="Không có dữ liệu" className="hm-empty" />
       )}

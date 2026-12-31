@@ -49,8 +49,8 @@ public class DBUtils {
         config.setMaxLifetime(
             getLongProperty("hikari.maxLifetime", 1800000L));
 
-        // Kiem tra connection con song truoc khi tra ra
-        config.setConnectionTestQuery("SELECT 1");
+        // Khong dat connectionTestQuery: HikariCP kiem tra connection bang Connection.isValid()
+        // cua JDBC4, nhe hon viec chay "SELECT 1" moi lan muon connection
         config.setPoolName("DBUtils-HikariPool");
 
         dataSource = new HikariDataSource(config);

@@ -20,7 +20,7 @@ const ContentPage = () => {
 
   const [contents, setContents] = useState<ContentType[]>([]);
   const [volume, setVolume]     = useState<Volume>();
-  const [loading, setLoading]   = useState(false);
+  const [loading, setLoading]   = useState(true);
 
   // ============================================================
   // DATA FETCHING

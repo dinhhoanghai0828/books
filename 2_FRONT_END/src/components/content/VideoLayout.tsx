@@ -3,6 +3,7 @@ import { Volume } from '@/interfaces/volume';
 import { Empty } from 'antd';
 import React, { useCallback, useEffect, useRef } from 'react';
 import ContentItem from './ContentItem';
+import CardSkeleton from '@/components/common/CardSkeleton/CardSkeleton';
 import { findActiveItem, parseTimeToSeconds } from './contentHelpers';
 
 // ============================================================
@@ -11,6 +12,7 @@ import { findActiveItem, parseTimeToSeconds } from './contentHelpers';
 
 export interface VideoLayoutProps {
   contents: ContentType[];
+  loading?: boolean;
   videoPath: string;
   videoRef: React.RefObject<HTMLVideoElement | null>;
   listScrollRef: React.RefObject<HTMLDivElement | null>;
@@ -44,6 +46,7 @@ export interface VideoLayoutProps {
 
 const VideoLayout: React.FC<VideoLayoutProps> = ({
   contents,
+  loading,
   videoPath,
   videoRef,
   listScrollRef,
@@ -195,6 +198,7 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
           ref={videoRef}
           src={`/media/${videoPath}`}
           controls
+          preload="metadata"
           style={{ width: '100%', display: 'block' }}
         />
       </div>
@@ -234,6 +238,8 @@ const VideoLayout: React.FC<VideoLayoutProps> = ({
               />
             );
           })
+        ) : loading ? (
+          <CardSkeleton cardClassName="lesson-card" />
         ) : (
           <Empty description="Không có dữ liệu" className="emptyClass" />
         )}

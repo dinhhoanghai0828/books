@@ -1,7 +1,9 @@
 import { Book } from '@/interfaces/book';
 import { Card, Col, Empty, Row } from 'antd';
 import { Content } from 'antd/es/layout/layout';
+import Image from 'next/image';
 import Link from 'next/link';
+import CardSkeleton from '@/components/common/CardSkeleton/CardSkeleton';
 import { usePathname } from 'next/navigation';
 
 interface BookContentComponentProps {
@@ -10,7 +12,7 @@ interface BookContentComponentProps {
 }
 
 // Hien thi danh sach sach duoi dang luoi card, moi card la 1 link den trang danh sach tap
-const BookContentComponent = ({ books }: BookContentComponentProps) => {
+const BookContentComponent = ({ books, loading }: BookContentComponentProps) => {
   const pathname = usePathname();
   const basePath = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 
@@ -24,6 +26,7 @@ const BookContentComponent = ({ books }: BookContentComponentProps) => {
                 <Card
                   cover={
                     <div style={{
+                      position: 'relative',
                       width: '100%',
                       aspectRatio: '2 / 3',
                       overflow: 'hidden',
@@ -32,16 +35,16 @@ const BookContentComponent = ({ books }: BookContentComponentProps) => {
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}>
-                      <img
-                        alt={item.eng}
-                        src={`/images/${item.img}`}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'contain',
-                          display: 'block',
-                        }}
-                      />
+                      {item.img && (
+                        // next/image tu thu nho, doi sang WebP va chi tai khi cuon toi
+                        <Image
+                          alt={item.eng}
+                          src={`/images/${item.img}`}
+                          fill
+                          sizes="(max-width: 768px) 50vw, (max-width: 992px) 33vw, (max-width: 1200px) 25vw, 16vw"
+                          style={{ objectFit: 'contain' }}
+                        />
+                      )}
                     </div>
                   }
                   hoverable
@@ -53,6 +56,8 @@ const BookContentComponent = ({ books }: BookContentComponentProps) => {
             </Col>
           ))}
         </Row>
+      ) : loading ? (
+        <CardSkeleton className="book-skeleton" cardClassName="book-skeleton-card" />
       ) : (
         <Empty description="Khong co du lieu" className="emptyClass" />
       )}

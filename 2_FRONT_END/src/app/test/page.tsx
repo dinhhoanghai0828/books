@@ -45,6 +45,8 @@ const TestPage = () => {
 
   // Quan ly audio bang ref de tranh stale closure
   const currentAudioRef = useRef<HTMLAudioElement | null>(null);
+  // Roi trang thi dung audio dang phat
+  useEffect(() => () => currentAudioRef.current?.pause(), []);
   const [currentPlayingId, setCurrentPlayingId] = useState<string | null>(null);
 
   // ============================================================

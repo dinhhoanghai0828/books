@@ -263,3 +263,39 @@ body {
   }
 }
 /* =====================================TEST END========================================= */
+
+/* ---------- Chuyen trang ---------- */
+/* Chi dung opacity: transform se lam lech phan trang dang position: fixed */
+.page-fade {
+  animation: page-fade 0.18s ease-out;
+}
+
+@keyframes page-fade {
+  from { opacity: 0; }
+}
+
+.route-loading {
+  width: 36px;
+  height: 36px;
+  margin: 140px auto;
+  border: 3px solid #e6dccf;
+  border-top-color: #6f4528;
+  border-radius: 50%;
+  /* Cho 150ms moi hien de trang tai nhanh khong bi nhay */
+  opacity: 0;
+  animation: route-spin 0.8s linear infinite, route-show 0.1s 0.15s forwards;
+}
+
+@keyframes route-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes route-show {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade {
+    animation: none;
+  }
+}

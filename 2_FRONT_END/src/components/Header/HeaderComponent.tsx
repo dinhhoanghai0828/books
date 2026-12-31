@@ -171,7 +171,6 @@ const HeaderComponent = () => {
             mode="horizontal"
             items={buildMenuItems(menuItems)}
             style={{ display: 'inline-block', width: 'calc(100% - 120px)' }}
-            popupClassName="header-dropdown-menu"
         />
         {/* TAM TAT DANG NHAP: nut Dang xuat
         <Button

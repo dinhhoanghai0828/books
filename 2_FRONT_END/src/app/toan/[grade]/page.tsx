@@ -80,6 +80,7 @@ const MathGradePage = () => {
 
   // Fetch questions when category is selected
   useEffect(() => {
+    let stale = false;
     if (selectedCategory) {
       const fetchQuestions = async () => {
         setLoadingQuestions(true);
@@ -107,16 +108,19 @@ const MathGradePage = () => {
             ? orderedQuestions.slice(0, questionLimit)
             : orderedQuestions;
 
-          setQuestions(finalQuestions);
+          if (!stale) setQuestions(finalQuestions);
         } catch (error) {
           console.error('Lỗi khi lấy danh sách câu hỏi:', error);
           message.error('Không thể tải câu hỏi');
         } finally {
-          setLoadingQuestions(false);
+          if (!stale) setLoadingQuestions(false);
         }
       };
       fetchQuestions();
     }
+    return () => {
+      stale = true;
+    };
   }, [selectedCategory, difficultyFilter, questionLimit, questionOrder]);
 
   // Build menu items from categories

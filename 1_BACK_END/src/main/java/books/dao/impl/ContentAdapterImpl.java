@@ -106,15 +106,17 @@ public class ContentAdapterImpl implements ContentAdapter {
         String thisMethod = "CategoryAdapterImpl.getWordsFromDB";
         Set<String> foundWords = new HashSet<>();
         if (!allWords.isEmpty()) {
-            // Tạo query với tất cả các từ cần kiểm tra
-            String placeholders = String.join(",", Collections.nCopies(allWords.size(), "?"));
-            String sql = "SELECT LOWER(ENG) AS ENG FROM WORDS WHERE LOWER(ENG) IN (" + placeholders + ")";
+            // Tạo query với tất cả các từ cần kiểm tra (bỏ từ trùng)
+            // Collation của ENG không phân biệt hoa thường nên không bọc LOWER(ENG) để còn dùng được index
+            Set<String> uniqueWords = new LinkedHashSet<>(allWords);
+            String placeholders = String.join(",", Collections.nCopies(uniqueWords.size(), "?"));
+            String sql = "SELECT LOWER(ENG) AS ENG FROM WORDS WHERE ENG IN (" + placeholders + ")";
             PreparedStatement pstmt = null;
             ResultSet rs = null;
             try {
                 pstmt = DBUtils.prepareStatement(con, sql);
                 int i = 1;
-                for (String word : allWords) {
+                for (String word : uniqueWords) {
                     pstmt.setString(i++, word);
                 }
                 rs = pstmt.executeQuery();

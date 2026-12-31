@@ -8,7 +8,7 @@ import { useHasMounted } from '@/utils/customHook';
 import { App } from 'antd';
 import NProgress from 'nprogress';
 import 'nprogress/nprogress.css';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import '../../styles/global.css';
 import '../../styles/words.css';
 
@@ -24,7 +24,11 @@ const WordsPage = () => {
     const [totalItems, setTotalItems] = useState(0);
     const [loading, setLoading]       = useState(true);
 
+    // Chi nhan ket qua cua lan goi moi nhat
+    const latestRequest = useRef(0);
+
     const fetchWords = async () => {
+        const requestId = ++latestRequest.current;
         NProgress.start();
         setLoading(true);
         try {
@@ -34,13 +38,14 @@ const WordsPage = () => {
                 currentPage,
                 pageSize
             );
+            if (requestId !== latestRequest.current) return;
             setWords(response.data || []);
             setTotalItems(response.totalElements || 0);
         } catch (error) {
             console.error('Loi khi lay danh sach tu:', error);
         } finally {
             NProgress.done();
-            setLoading(false);
+            if (requestId === latestRequest.current) setLoading(false);
         }
     };
 
@@ -48,11 +53,16 @@ const WordsPage = () => {
         fetchWords();
     }, [searchEng, searchVi, currentPage, pageSize]);
 
-    const handleSearch = (eng: string, vi: string) => {
+    // Giu nguyen tham chieu ham de memo cua o tim kiem va danh sach co tac dung
+    const fetchRef = useRef(fetchWords);
+    fetchRef.current = fetchWords;
+    const refresh = useCallback(() => { fetchRef.current(); }, []);
+
+    const handleSearch = useCallback((eng: string, vi: string) => {
         setSearchEng(eng);
         setSearchVi(vi);
         setCurrentPage(1);
-    };
+    }, []);
 
     const handlePageChange = (page: number, size: number) => {
         setCurrentPage(page);
@@ -66,13 +76,13 @@ const WordsPage = () => {
             <main className="words-page">
                 <WordsSearch
                     onSearch={handleSearch}
-                    onWordAdded={fetchWords}
+                    onWordAdded={refresh}
                     total={totalItems}
                 />
                 <WordsContent
                     words={words}
                     loading={loading}
-                    onRefresh={fetchWords}
+                    onRefresh={refresh}
                     searchEng={searchEng}
                     searchVi={searchVi}
                 />

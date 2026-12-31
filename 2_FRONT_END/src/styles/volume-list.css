@@ -263,3 +263,9 @@ a.vl-body {
     gap: 10px;
   }
 }
+
+/* Trinh duyet bo qua viec ve the nam ngoai man hinh (danh sach dai cuon muot hon) */
+.vl-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 170px;
+}

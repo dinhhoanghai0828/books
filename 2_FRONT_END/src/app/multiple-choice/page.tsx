@@ -17,21 +17,7 @@ import {Button, Modal, Radio, Select, Spin, Tooltip, Typography, message} from '
 import debounce from 'lodash.debounce';
 import {useRouter, useSearchParams} from 'next/navigation';
 import {Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {
-    AlignmentType,
-    Document,
-    HeadingLevel,
-    Packer,
-    PageBreak,
-    Paragraph,
-    Table,
-    TableCell,
-    TableRow,
-    TextRun,
-    WidthType,
-    BorderStyle,
-} from 'docx';
-import {saveAs} from 'file-saver';
+import type {Paragraph, TableCell, TableRow} from 'docx';
 import '../../styles/global.css';
 
 const {Text} = Typography;
@@ -395,6 +381,18 @@ const MultipleChoicePage = () => {
 
     const exportToWord = async () => {
         if (questions.length === 0) { message.warning('Không có câu hỏi để xuất'); return; }
+
+        // Thu vien tao file Word nang nen chi tai khi can xuat
+        const libs = await Promise.all([import('docx'), import('file-saver')]).catch((error) => {
+            console.error(error);
+            message.error('Không tải được công cụ xuất Word, vui lòng thử lại');
+            return null;
+        });
+        if (!libs) return;
+        const [docxLib, fileSaver] = libs;
+        // file-saver la goi CommonJS: khi import dong, ham nam o default
+        const saveAs = fileSaver.default ?? fileSaver.saveAs;
+        const {AlignmentType, Document, HeadingLevel, Packer, PageBreak, Paragraph, Table, TableCell, TableRow, TextRun, WidthType, BorderStyle} = docxLib;
 
         // ── Hàm tạo border transparent cho table cell ──
         const noBorder = {

@@ -26,7 +26,6 @@ body:has(.match-page) {
   z-index: 90;
   border-bottom: 1px solid #ece4d9;
   background: rgba(250, 247, 243, 0.96);
-  backdrop-filter: blur(6px);
 }
 
 .match-toolbar .match-inner {

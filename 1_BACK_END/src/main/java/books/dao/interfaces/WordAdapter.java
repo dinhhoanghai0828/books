@@ -2,6 +2,8 @@ package books.dao.interfaces;
 
 import books.entity.Word;
 
+import java.util.Collection;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 
@@ -23,4 +25,6 @@ public interface WordAdapter {
     boolean deleteWord(Long id) throws Exception;
 
     boolean isInMissingWords(String eng) throws Exception;
+    Set<String> findDictionaryWords(Collection<String> candidates) throws Exception;
+    Set<String> findMissingWords(Collection<String> candidates) throws Exception;
 }

@@ -71,6 +71,8 @@ const MatchSentencesPage = () => {
   const viRefs = useRef<Record<string, HTMLDivElement>>({});
   const [matchedLinePaths, setMatchedLinePaths] = useState<Array<{ enId: string; viId: string; path: string; color: string }>>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // Roi trang thi dung audio dang phat
+  useEffect(() => () => audioRef.current?.pause(), []);
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(null);
 
   // State for word meaning tooltip

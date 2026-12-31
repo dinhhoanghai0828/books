@@ -12,6 +12,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -21,15 +24,24 @@ import java.util.Map;
 public class WordAdapterImpl implements WordAdapter {
     private static final Logger logger = LoggerFactory.getLogger(WordAdapterImpl.class);
     private static final String SQL_GET_ENG_WORDS    = "SELECT ENG FROM WORDS WHERE ENG LIKE ? GROUP BY ENG";
-    private static final String SQL_GET_VI_WORDS     = "SELECT VI FROM WORDS WHERE BINARY VI LIKE ? GROUP BY VI";
+    private static final String SQL_GET_VI_WORDS     = "SELECT VI FROM WORDS WHERE VI LIKE ? AND BINARY VI LIKE ? GROUP BY VI";
     private static final String SQL_GET_HIGHLIGHT_WORDS = "SELECT ENG, VI FROM WORDS WHERE 1 = 1 ";
     private static final String SQL_GET_MEANING_WORDS   = "SELECT ENG, VI FROM WORDS WHERE 1 = 1 ";
+    private static final int WORD_LOOKUP_BATCH_SIZE = 500;
     private static final String SQL_INSERT_WORD      = "INSERT INTO WORDS (ENG, VI) VALUES (?, ?)";
     private static final String SQL_COUNT_WORDS      = "SELECT COUNT(*) FROM WORDS WHERE 1 = 1 ";
     private static final String SQL_GET_WORDS        = "SELECT ID, ENG, VI FROM WORDS WHERE 1 = 1 ";
     private static final String SQL_UPDATE_WORD      = "UPDATE WORDS SET ENG = ?, VI = ? WHERE ID = ?";
     private static final String SQL_DELETE_WORD      = "DELETE FROM WORDS WHERE ID = ?";
-    private static final String SQL_CHECK_MISSING_WORDS = "SELECT COUNT(*) FROM MISSING_WORDS WHERE LOWER(ENG) = LOWER(?)";
+    private static final String SQL_CHECK_MISSING_WORDS = "SELECT COUNT(*) FROM MISSING_WORDS WHERE ENG = ?";
+
+    /**
+     * Mau cho dieu kien "VI LIKE ?" (dung de tan dung index truoc khi LIKE BINARY loc lai).
+     * Cot VI la utf8 (toi da 3 byte): ky tu 4 byte (emoji) se gay loi collation, nen khi do khong loc truoc.
+     */
+    private static String indexPrefilter(String vi) {
+        return vi.codePoints().anyMatch(Character::isSupplementaryCodePoint) ? "%" : vi + "%";
+    }
 
     @Override
     public List<Word> getEngWords(String eng) throws Exception {
@@ -68,7 +80,8 @@ public class WordAdapterImpl implements WordAdapter {
         try {
             con = DBUtils.getConnection(thisMethod, true, Connection.TRANSACTION_READ_COMMITTED);
             pstmt = DBUtils.prepareStatement(con, SQL_GET_VI_WORDS);
-            pstmt.setString(1, vi + "%");
+            pstmt.setString(1, indexPrefilter(vi));
+            pstmt.setString(2, vi + "%");
             rs = DBUtils.executeQuery(pstmt, SQL_GET_VI_WORDS);
             while (rs.next()) {
                 Word word = new Word();
@@ -142,7 +155,8 @@ public class WordAdapterImpl implements WordAdapter {
                 sql.append(" AND ENG LIKE ? ORDER BY ENG ASC, LENGTH(VI) ASC");
             }
             if (StringUtils.isNotBlank(vi)) {
-                sql.append(" AND VI LIKE BINARY ? ORDER BY VI ASC, LENGTH(ENG) ASC");
+                // VI LIKE dung duoc index va loc truoc, LIKE BINARY giu nguyen ket qua
+                sql.append(" AND VI LIKE ? AND VI LIKE BINARY ? ORDER BY VI ASC, LENGTH(ENG) ASC");
             }
 
             pstmt = DBUtils.prepareStatement(con, sql.toString());
@@ -151,6 +165,7 @@ public class WordAdapterImpl implements WordAdapter {
                 pstmt.setString(index++, eng + '%');
             }
             if (StringUtils.isNotBlank(vi)) {
+                pstmt.setString(index++, indexPrefilter(vi));
                 pstmt.setString(index++, vi + '%');
             }
             rs = DBUtils.executeQuery(pstmt, sql.toString());
@@ -180,9 +195,10 @@ public class WordAdapterImpl implements WordAdapter {
             con = DBUtils.getConnection(thisMethod, false, Connection.TRANSACTION_READ_COMMITTED);
 
             // Kiem tra tung cap (eng, vi) truoc khi insert
-            String sqlCheck = "SELECT COUNT(*) FROM WORDS WHERE LOWER(ENG) = LOWER(?) AND LOWER(VI) = LOWER(?)";
+            // Collation cua ENG/VI khong phan biet hoa thuong: khong boc LOWER() tren cot de dung duoc index
+            String sqlCheck = "SELECT COUNT(*) FROM WORDS WHERE ENG = ? AND VI = ?";
+            pstmtCheck = DBUtils.prepareStatement(con, sqlCheck);
             for (String vi : viList) {
-                pstmtCheck = DBUtils.prepareStatement(con, sqlCheck);
                 pstmtCheck.setString(1, eng.trim().toLowerCase());
                 pstmtCheck.setString(2, vi.trim().toLowerCase());
                 ResultSet rs = pstmtCheck.executeQuery();
@@ -194,8 +210,6 @@ public class WordAdapterImpl implements WordAdapter {
                     );
                 }
                 rs.close();
-                DBUtils.closeStatement(pstmtCheck);
-                pstmtCheck = null;
             }
 
             // Tat ca cac cap deu hop le, thuc hien insert
@@ -306,7 +320,7 @@ public class WordAdapterImpl implements WordAdapter {
             con = DBUtils.getConnection(thisMethod, false, Connection.TRANSACTION_READ_COMMITTED);
 
             // Kiem tra cap (eng, vi) da ton tai chua, bo qua chinh record dang sua
-            String sqlCheck = "SELECT COUNT(*) FROM WORDS WHERE LOWER(ENG) = LOWER(?) AND LOWER(VI) = LOWER(?) AND ID != ?";
+            String sqlCheck = "SELECT COUNT(*) FROM WORDS WHERE ENG = ? AND VI = ? AND ID != ?";
             pstmtCheck = DBUtils.prepareStatement(con, sqlCheck);
             pstmtCheck.setString(1, eng.trim());
             pstmtCheck.setString(2, vi.trim());
@@ -383,5 +397,62 @@ public class WordAdapterImpl implements WordAdapter {
         } finally {
             DBUtils.closeAll(thisMethod, con, pstmt, rs);
         }
+    }
+
+    @Override
+    public Set<String> findDictionaryWords(Collection<String> candidates) throws Exception {
+        // Cung dieu kien voi getEngWords: co tu nao trong WORDS bat dau bang chuoi nay
+        return findMatching("WordAdapterImpl.findDictionaryWords", candidates,
+                "SELECT 1 FROM WORDS WHERE ENG LIKE ?", "%");
+    }
+
+    @Override
+    public Set<String> findMissingWords(Collection<String> candidates) throws Exception {
+        // Cung dieu kien voi isInMissingWords
+        return findMatching("WordAdapterImpl.findMissingWords", candidates,
+                "SELECT 1 FROM MISSING_WORDS WHERE ENG = ?", "");
+    }
+
+    /**
+     * Kiem tra nhieu tu trong mot lan goi DB: moi tu la mot nhanh UNION ALL tra ve vi tri cua tu do
+     * neu existsSql co dong. Nho vay moi nhanh van dung index va viec so khop van do DB thuc hien.
+     */
+    private Set<String> findMatching(String thisMethod, Collection<String> candidates, String existsSql,
+                                     String paramSuffix) throws Exception {
+        Set<String> matched = new HashSet<>();
+        if (candidates.isEmpty()) {
+            return matched;
+        }
+        List<String> list = new ArrayList<>(candidates);
+        Connection con = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        try {
+            con = DBUtils.getConnection(thisMethod, true, Connection.TRANSACTION_READ_COMMITTED);
+            for (int from = 0; from < list.size(); from += WORD_LOOKUP_BATCH_SIZE) {
+                int to = Math.min(from + WORD_LOOKUP_BATCH_SIZE, list.size());
+                StringBuilder sql = new StringBuilder();
+                for (int i = from; i < to; i++) {
+                    if (i > from) {
+                        sql.append(" UNION ALL ");
+                    }
+                    sql.append("SELECT ").append(i).append(" AS IDX FROM DUAL WHERE EXISTS (")
+                       .append(existsSql).append(')');
+                }
+                pstmt = DBUtils.prepareStatement(con, sql.toString());
+                for (int i = from; i < to; i++) {
+                    pstmt.setString(i - from + 1, list.get(i) + paramSuffix);
+                }
+                rs = pstmt.executeQuery();
+                while (rs.next()) {
+                    matched.add(list.get(rs.getInt("IDX")));
+                }
+                rs.close();
+                pstmt.close();
+            }
+        } finally {
+            DBUtils.closeAll(thisMethod, con, pstmt, rs);
+        }
+        return matched;
     }
 }

@@ -4,8 +4,7 @@ import { Word } from '@/interfaces/word';
 import { App, AutoComplete, Button, Form, Input, Modal, notification, Select, Space } from 'antd';
 import { MinusCircleOutlined, PlusOutlined, SearchOutlined, SyncOutlined } from '@ant-design/icons';
 import debounce from 'lodash.debounce';
-import throttle from 'lodash.throttle';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import React from 'react';
 
 // ============================================================
@@ -64,42 +63,47 @@ const HomeSearch = React.memo(({
   const [addLoading, setAddLoading] = useState(false);
   const [addForm] = Form.useForm();
 
+  // Chi nhan goi y cua lan go moi nhat
+  const latestEn = useRef(0);
+  const latestVi = useRef(0);
+
   // Lay goi y tu tieng Anh (debounce 300ms)
-  const debounceFetchEn = useCallback(
-    debounce(async (value: string) => {
-      try {
-        const results: Word[] = await getSuggestions(value, '');
-        setSuggestionsEn(results.map((item) => item.eng));
-      } catch (error) {
-        console.error('Loi khi lay goi y tieng Anh:', error);
-      }
-    }, 300),
+  const fetchEn = useMemo(
+    () =>
+      debounce(async (value: string) => {
+        const id = ++latestEn.current;
+        const results: Word[] = value.trim() ? await getSuggestions(value, '') : [];
+        if (id === latestEn.current) setSuggestionsEn(results.map((item) => item.eng));
+      }, 300),
     []
   );
 
-  // Lay goi y tu tieng Viet (throttle 300ms)
-  const throttleFetchVi = useCallback(
-    throttle(async (value: string) => {
-      try {
-        const results: Word[] = await getSuggestions('', value);
-        setSuggestionsVi(results.map((item) => item.vi));
-      } catch (error) {
-        console.error('Loi khi lay goi y tieng Viet:', error);
-      }
-    }, 300),
+  // Lay goi y tu tieng Viet (debounce 300ms)
+  const fetchVi = useMemo(
+    () =>
+      debounce(async (value: string) => {
+        const id = ++latestVi.current;
+        const results: Word[] = value.trim() ? await getSuggestions('', value) : [];
+        if (id === latestVi.current) setSuggestionsVi(results.map((item) => item.vi));
+      }, 300),
     []
   );
+
+  useEffect(() => () => {
+    fetchEn.cancel();
+    fetchVi.cancel();
+  }, [fetchEn, fetchVi]);
 
   // Xu ly thay doi o nhap tieng Anh
   const handleChangeEn = (value: string) => {
     setSearchValueEn(value);
-    debounceFetchEn(value);
+    fetchEn(value);
   };
 
   // Xu ly thay doi o nhap tieng Viet
   const handleChangeVi = (value: string) => {
     setSearchValueVi(value);
-    throttleFetchVi(value);
+    fetchVi(value);
   };
 
   // Thuc hien tim kiem voi gia tri hien tai

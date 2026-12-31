@@ -17,8 +17,12 @@ import java.util.List;
 @Repository
 public class TestAdapterImpl implements TestAdapter {
     private static final Logger logger = LoggerFactory.getLogger(TestAdapterImpl.class);
-    private static final String SQL_GET_TEST = "SELECT C.*, V.ENG AS VOLUME_ENG, V.VI AS VOLUME_VI, V.AUDIO AS AUDIO, V.NUMBER AS NUMBER, B.ENG AS BOOK_ENG FROM CONTENTS C JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG INNER JOIN BOOKS B ON B.SLUG = V.BOOK_SLUG WHERE V.IS_LANGUAGE_APPROVED = 1 ORDER BY RAND() LIMIT ?";
-    private static final String SQL_GET_TEST_BY_VOLUME_SLUG = "SELECT C.*, V.ENG AS VOLUME_ENG, V.VI AS VOLUME_VI, V.AUDIO AS AUDIO, V.NUMBER AS NUMBER, B.ENG AS BOOK_ENG FROM CONTENTS C JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG INNER JOIN BOOKS B ON B.SLUG = V.BOOK_SLUG WHERE V.IS_LANGUAGE_APPROVED = 1 AND V.SLUG = ? ORDER BY RAND() LIMIT ?";
+    // Chon ngau nhien chi tren cac ID (dong hep), sau do moi doc day du cac dong duoc chon
+    private static final String SQL_PICK_TEST = "SELECT C.ID AS CONTENT_ID, V.ID AS VOLUME_ID, B.ID AS BOOK_ID, RAND() AS SORT_KEY FROM CONTENTS C JOIN VOLUMES V ON C.VOLUME_SLUG = V.SLUG INNER JOIN BOOKS B ON B.SLUG = V.BOOK_SLUG WHERE V.IS_LANGUAGE_APPROVED = 1";
+    private static final String SQL_SELECT_TEST = "SELECT C.*, V.ENG AS VOLUME_ENG, V.VI AS VOLUME_VI, V.AUDIO AS AUDIO, V.NUMBER AS NUMBER, B.ENG AS BOOK_ENG FROM (";
+    private static final String SQL_JOIN_TEST = " ORDER BY SORT_KEY LIMIT ?) T JOIN CONTENTS C ON C.ID = T.CONTENT_ID JOIN VOLUMES V ON V.ID = T.VOLUME_ID JOIN BOOKS B ON B.ID = T.BOOK_ID ORDER BY T.SORT_KEY";
+    private static final String SQL_GET_TEST = SQL_SELECT_TEST + SQL_PICK_TEST + SQL_JOIN_TEST;
+    private static final String SQL_GET_TEST_BY_VOLUME_SLUG = SQL_SELECT_TEST + SQL_PICK_TEST + " AND V.SLUG = ?" + SQL_JOIN_TEST;
 
     @Override
     public List<Content> getTest(String volumeSlug, String limit) throws Exception {
