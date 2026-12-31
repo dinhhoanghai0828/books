@@ -1,19 +1,10 @@
 'use client';
 import { ContentType } from '@/interfaces/content';
 import { getTests } from '@/utils/apiService';
-import {
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  PauseOutlined,
-  PlayCircleOutlined,
-  ReloadOutlined,
-} from '@ant-design/icons';
-import { Button, Modal, Spin, Typography, message, Input } from 'antd';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { ExerciseCard, ExerciseShell, sameAnswer } from '@/components/exercise/ExerciseShell';
+import { Button, Input, message, Spin } from 'antd';
+import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
-import '../../styles/global.css';
-
-const { Text } = Typography;
 
 // So cau hoi mac dinh moi lan kiem tra
 const DEFAULT_LIMIT = '20';
@@ -23,7 +14,6 @@ const DEFAULT_LIMIT = '20';
 // ============================================================
 
 const FillBlanksPage = () => {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const volumeSlug = searchParams?.get('volumeSlug') || '';
 
@@ -35,9 +25,6 @@ const FillBlanksPage = () => {
   const [loading, setLoading] = useState(true);
   const [isChecked, setIsChecked] = useState(false);
   const [score, setScore] = useState(0);
-  const [openConfirmModal, setOpenConfirmModal] = useState(false);
-  const [confirmLoading, setConfirmLoading] = useState(false);
-  const [openResultModal, setOpenResultModal] = useState(false);
   const [limit] = useState(DEFAULT_LIMIT);
 
   // Quan ly audio bang ref de tranh stale closure
@@ -54,7 +41,7 @@ const FillBlanksPage = () => {
   const fetchData = async (limitValue: string) => {
     setLoading(true);
     try {
-      const response = await getTests(volumeSlug, limitValue);
+      const response = await getTests(volumeSlug, volumeSlug ? '1000' : limitValue);
       setSentences(response);
       
       // Tạo blanks từ missingWords
@@ -136,9 +123,8 @@ const FillBlanksPage = () => {
     // Kiểm tra từng blank
     let allCorrect = true;
     blanks.forEach((word, idx) => {
-      const userAnswer = (answers[idx] || '').trim().toLowerCase();
-      const correctWord = word.toLowerCase();
-      if (userAnswer !== correctWord) {
+      const userAnswer = answers[idx] || '';
+        if (!sameAnswer(userAnswer, word)) {
         allCorrect = false;
       }
     });
@@ -154,34 +140,26 @@ const FillBlanksPage = () => {
   };
 
   const handleCheckResults = () => {
-    setConfirmLoading(true);
-    setTimeout(() => {
-      setOpenConfirmModal(false);
-      setConfirmLoading(false);
+    const results = sentences.reduce((acc, sentence) => {
+      const blanks = blanksData[sentence.id]?.blanks || [];
+      const answers = blankAnswers[sentence.id] || {};
+      
+      // Kiểm tra từng blank
+      let allCorrect = true;
+      blanks.forEach((word, idx) => {
+        const userAnswer = answers[idx] || '';
+        if (!sameAnswer(userAnswer, word)) {
+          allCorrect = false;
+        }
+      });
+      
+      acc[sentence.id] = allCorrect;
+      return acc;
+    }, {} as Record<string, boolean>);
 
-      const results = sentences.reduce((acc, sentence) => {
-        const blanks = blanksData[sentence.id]?.blanks || [];
-        const answers = blankAnswers[sentence.id] || {};
-        
-        // Kiểm tra từng blank
-        let allCorrect = true;
-        blanks.forEach((word, idx) => {
-          const userAnswer = (answers[idx] || '').trim().toLowerCase();
-          const correctWord = word.toLowerCase();
-          if (userAnswer !== correctWord) {
-            allCorrect = false;
-          }
-        });
-        
-        acc[sentence.id] = allCorrect;
-        return acc;
-      }, {} as Record<string, boolean>);
-
-      setCheckedResults(results);
-      setIsChecked(true);
-      setScore(Object.values(results).filter(Boolean).length);
-      setOpenResultModal(true);
-    }, 100);
+    setCheckedResults(results);
+    setIsChecked(true);
+    setScore(Object.values(results).filter(Boolean).length);
   };
 
   const reloadTest = async () => {
@@ -221,7 +199,7 @@ const FillBlanksPage = () => {
     endTime: string
   ) => {
     if (!audioPath || !startTime || !endTime) {
-      message.error('Khong co tep am thanh hoac thoi gian khong hop le.');
+      message.error('Không có tệp âm thanh hoặc thời gian không hợp lệ.');
       return;
     }
 
@@ -229,7 +207,7 @@ const FillBlanksPage = () => {
     const end = parseTimeToSeconds(endTime);
 
     if (start >= end) {
-      message.error('Thoi gian bat dau phai nho hon thoi gian ket thuc.');
+      message.error('Thời gian bắt đầu phải nhỏ hơn thời gian kết thúc.');
       return;
     }
 
@@ -259,7 +237,7 @@ const FillBlanksPage = () => {
     currentAudioRef.current = audio;
     setCurrentPlayingId(itemId);
 
-    audio.play().catch(() => message.error('Khong the phat am thanh.'));
+    audio.play().catch(() => message.error('Không thể phát âm thanh.'));
   };
 
   // ============================================================
@@ -267,197 +245,70 @@ const FillBlanksPage = () => {
   // ============================================================
 
   return (
-    <div className="test-container" style={{ marginTop: 50, marginBottom: 70 }}>
-      <Typography.Title level={3} className="test-title">
-        Điền từ còn thiếu
-      </Typography.Title>
-
-      <div className="back-button-container">
-        <Button onClick={() => router.back()} className="back-btn">
-          ⬅ Quay lại
-        </Button>
-      </div>
-
-      {loading ? (
-        <Spin size="large" />
-      ) : sentences.length === 0 ? (
-        <div style={{ textAlign: 'center', marginTop: 50 }}>
-          <Text style={{ fontSize: 18, color: '#999' }}>Không có bài kiểm tra</Text>
-        </div>
-      ) : (
-        sentences.map((sentence) => {
-          const blanks = blanksData[sentence.id];
-          if (!blanks) return null;
-
-          return (
-            <div key={sentence.id} className="sentence-container">
-              <Text className="viClass">{sentence.vi}</Text>
-
-              <Button
-                type="link"
-                icon={
-                  currentPlayingId === sentence.id
-                    ? <PauseOutlined />
-                    : <PlayCircleOutlined />
-                }
-                onClick={() =>
-                  toggleAudio(sentence.id, sentence.audio, sentence.startTime, sentence.endTime)
-                }
-              />
-
-              {isChecked && checkedResults[sentence.id] !== undefined && (
-                <Text className="result-icon">
-                  {checkedResults[sentence.id] ? '✅' : '❌'}
-                </Text>
-              )}
-
-              <div className="engClass" style={{ marginTop: 10 }}>
-                {blanks.sentence.map((part, idx) => {
-                  const blankIndex = blanks.sentence.slice(0, idx).filter(p => p === '___').length;
-                  const isIndividualChecked = individualChecked[sentence.id];
-                  const isCorrect = checkedResults[sentence.id];
-                  const userAnswer = blankAnswers[sentence.id]?.[blankIndex] || '';
-                  
-                  return (
-                    <Text key={idx} style={{ marginRight: 4 }}>
-                      {part === '___' ? (
-                        isChecked || isIndividualChecked ? (
-                          <span style={{ 
-                            borderBottom: `2px solid ${isCorrect ? '#52c41a' : '#ff4d4f'}`, 
-                            minWidth: 60, 
-                            display: 'inline-block',
-                            padding: '0 8px',
-                            color: isCorrect ? 'green' : 'red'
-                          }}>
-                            {userAnswer || '?'}
-                          </span>
-                        ) : (
-                          <Input
-                            placeholder=""
-                            value={userAnswer}
-                            onChange={(e) => handleBlankChange(sentence.id, blankIndex, e.target.value)}
-                            style={{ 
-                              width: 80, 
-                              display: 'inline-block',
-                              margin: '0 4px',
-                              border: 'none',
-                              borderBottom: '2px solid #52c41a',
-                              borderRadius: 0,
-                              background: 'transparent',
-                              textAlign: 'center',
-                              outline: 'none',
-                              boxShadow: 'none'
-                            }}
-                            size="small"
-                          />
-                        )
-                      ) : (
-                        part
-                      )}
-                    </Text>
-                  );
-                })}
-              </div>
-
-              {!isChecked && !individualChecked[sentence.id] && (
-                <div style={{ marginTop: 10 }}>
-                  <Button
-                    type="primary"
-                    size="small"
-                    onClick={() => handleCheckIndividual(sentence.id)}
-                  >
-                    Kiểm tra
-                  </Button>
-                </div>
-              )}
-
-              {(isChecked || individualChecked[sentence.id]) && !checkedResults[sentence.id] && (
-                <div style={{ marginTop: 10 }}>
-                  <Text style={{ fontSize: 14, color: 'red' }}>Đáp án đúng: {blanks.blanks.join(', ')}</Text>
-                </div>
-              )}
-
-              <div className="testBookEngName" style={{ textAlign: 'right', marginTop: 5 }}>
-                {sentence.bookEngName}
-              </div>
-            </div>
-          );
-        })
-      )}
-
-      {/* Nut kiem tra ket qua va lam lai - chi hien khi co du lieu */}
-      {sentences.length > 0 && (
-        <div className="button-container">
-          <Button
-            type="primary"
-            onClick={() => setOpenConfirmModal(true)}
-            className="check-btn"
-            disabled={isChecked}
-          >
-            Ket qua
-          </Button>
-          <Button onClick={reloadTest} className="reload-btn">
-            <ReloadOutlined /> Lam lai
-          </Button>
-        </div>
-      )}
-
-      <Modal
-        title="Xac nhan"
-        open={openConfirmModal}
-        onOk={handleCheckResults}
-        confirmLoading={confirmLoading}
-        onCancel={() => setOpenConfirmModal(false)}
-        centered
-      >
-        <p>Ban co chac chan muon kiem tra ket qua?</p>
-      </Modal>
-
-      {isChecked && (
-        <Modal
-          title={
-            <div style={{ textAlign: 'center', fontSize: 28, fontWeight: 'bold' }}>
-              Ket qua
-            </div>
-          }
-          open={openResultModal}
-          onOk={() => setOpenResultModal(false)}
-          onCancel={() => setOpenResultModal(false)}
-          width={600}
-          centered
-          footer={
-            <div style={{ textAlign: 'center' }}>
-              <Button type="primary" onClick={() => setOpenResultModal(false)}>
-                OK
-              </Button>
-              <Button onClick={() => setOpenResultModal(false)} style={{ marginLeft: 10 }}>
-                Huy
-              </Button>
-            </div>
-          }
+    <ExerciseShell
+      title="Điền từ còn thiếu"
+      hint='Điền từ còn thiếu vào chỗ trống. Bấm "Kiểm tra" ở từng câu để biết đúng sai.'
+      loading={loading}
+      total={sentences.length}
+      done={sentences.filter((s) => individualChecked[s.id] || (blanksData[s.id] && blanksData[s.id].blanks.every((_, i) => blankAnswers[s.id]?.[i]?.trim()))).length}
+      isChecked={isChecked}
+      score={score}
+      onCheck={handleCheckResults}
+      onReload={reloadTest}
+    >
+      {sentences.map((sentence, index) => (
+        <ExerciseCard
+          key={sentence.id}
+          number={index + 1}
+          heading={sentence.vi}
+          result={checkedResults[sentence.id]}
+          playing={currentPlayingId === sentence.id}
+          onPlay={() => toggleAudio(sentence.id, sentence.audio, sentence.startTime, sentence.endTime)}
+          answer={blanksData[sentence.id]?.blanks.join(', ') ?? ''}
+          book={sentence.bookEngName}
         >
-          <div style={{ textAlign: 'center', fontSize: 24 }}>
-            {score === sentences.length ? (
-              <CheckCircleOutlined style={{ color: 'green', fontSize: 64 }} />
-            ) : (
-              <CloseCircleOutlined style={{ color: 'red', fontSize: 64 }} />
-            )}
-          </div>
-          <Text
-            className="score"
-            style={{
-              display: 'block',
-              textAlign: 'center',
-              marginTop: 10,
-              fontSize: 20,
-              fontWeight: 'bold',
-            }}
-          >
-            Diem: {score} / {limit}
-          </Text>
-        </Modal>
-      )}
-    </div>
+            {(() => {
+              const blanks = blanksData[sentence.id];
+              if (!blanks) return null;
+              const revealed = isChecked || individualChecked[sentence.id];
+              let blankIndex = 0;
+              return (
+                <>
+                  <div className="ex-line">
+                    {blanks.sentence.map((part, idx) => {
+                      if (part !== '___') return <span key={idx}>{part} </span>;
+                      const at = blankIndex++;
+                      const value = blankAnswers[sentence.id]?.[at] || '';
+                      return revealed ? (
+                        <span key={idx} className="ex-filled">
+                          {value || '?'}
+                        </span>
+                      ) : (
+                        <Input
+                          key={idx}
+                          className="ex-input"
+                          aria-label="Từ còn thiếu"
+                          value={value}
+                          onChange={(e) => handleBlankChange(sentence.id, at, e.target.value)}
+                          onPressEnter={() => handleCheckIndividual(sentence.id)}
+                          style={{ width: Math.max(5, (blanks.blanks[at]?.length ?? 5) + 3) + 'ch' }}
+                          spellCheck={false}
+                          autoComplete="off"
+                        />
+                      );
+                    })}
+                  </div>
+                  {!revealed && (
+                    <Button className="ex-check" type="primary" ghost onClick={() => handleCheckIndividual(sentence.id)}>
+                      Kiểm tra
+                    </Button>
+                  )}
+                </>
+              );
+            })()}
+        </ExerciseCard>
+      ))}
+    </ExerciseShell>
   );
 };
 

@@ -15,6 +15,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import '../../styles/global.css';
 import '../../styles/match.css';
 import '../../styles/sort.css';
+import '../../styles/exercise.css';
 
 // So cau hoi mac dinh moi lan kiem tra
 const DEFAULT_LIMIT = '20';
@@ -57,7 +58,7 @@ const TestPage = () => {
   const fetchData = async (limitValue: string) => {
     setLoading(true);
     try {
-      const response = await getTests(volumeSlug, limitValue);
+      const response = await getTests(volumeSlug, volumeSlug ? '1000' : limitValue);
       setSentences(response);
       const shuffled = response.reduce((acc, sentence) => {
         acc[sentence.id] = shuffleArray(sentence.eng.split(' '));
@@ -231,7 +232,7 @@ const TestPage = () => {
   const allCorrect = score === total;
 
   return (
-    <main className="match-page sort-page">
+    <main className="match-page sort-page ex-page">
       <div className="match-toolbar">
         <div className="match-inner">
           <div className="match-heading">

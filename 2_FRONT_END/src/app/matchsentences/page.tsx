@@ -11,12 +11,13 @@ import {
   PlayCircleOutlined,
   PauseOutlined,
 } from '@ant-design/icons';
-import { Button, Empty, Modal, Progress, Spin, message } from 'antd';
+import { Button, Empty, Modal, Pagination, Progress, Spin, message } from 'antd';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState, useRef, useMemo, useCallback } from 'react';
 import debounce from 'lodash.debounce';
 import '../../styles/global.css';
 import '../../styles/match.css';
+import '../../styles/exercise.css';
 
 // So cau hoi mac dinh moi lan kiem tra
 const DEFAULT_LIMIT = '20';
@@ -24,6 +25,14 @@ const DEFAULT_LIMIT = '20';
 // Xao tron mang
 
 const shuffleArray = <T,>(arr: T[]): T[] => [...arr].sort(() => Math.random() - 0.5);
+
+const PAGE_SIZE = 10; // so cap cau tren 1 trang
+
+// Xao tron trong tung trang de cau Anh va cau Viet cua no luon cung trang
+const shuffleByPage = <T,>(arr: T[]): T[] =>
+  Array.from({ length: Math.ceil(arr.length / PAGE_SIZE) }, (_, i) =>
+    shuffleArray(arr.slice(i * PAGE_SIZE, (i + 1) * PAGE_SIZE))
+  ).flat();
 
 // Chuyen doi thoi gian tu format HH:MM:SS.mmm sang milliseconds
 const parseTimeToMs = (timeStr: string): number => {
@@ -59,6 +68,7 @@ const MatchSentencesPage = () => {
   const [matchedPairs, setMatchedPairs] = useState<{ enId: string; viId: string; matchNumber: number }[]>([]);
   const [checkedResults, setCheckedResults] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
   const [isChecked, setIsChecked] = useState(false);
   const [score, setScore] = useState(0);
   const [openConfirmModal, setOpenConfirmModal] = useState(false);
@@ -150,12 +160,13 @@ const MatchSentencesPage = () => {
   const fetchData = async (limitValue: string) => {
     setLoading(true);
     try {
-      const response = await getTests(volumeSlug, limitValue);
+      const response = await getTests(volumeSlug, volumeSlug ? '1000' : limitValue);
       setSentences(response);
 
       // Tạo bản sao xáo trộn cho EN và VI
-      const shuffledEn = shuffleArray(response);
-      const shuffledVi = shuffleArray(response);
+      const shuffledEn = shuffleByPage(response);
+      const shuffledVi = shuffleByPage(response);
+      setPage(1);
 
       setShuffledEn(shuffledEn);
       setShuffledVi(shuffledVi);
@@ -486,7 +497,7 @@ const MatchSentencesPage = () => {
       const lines = matchedPairs.map((pair) => {
         const enEl = enRefs.current[pair.enId];
         const viEl = viRefs.current[pair.viId];
-        if (!enEl || !viEl) return null;
+        if (!enEl?.isConnected || !viEl?.isConnected) return null;
 
         const enRect = enEl.getBoundingClientRect();
         const viRect = viEl.getBoundingClientRect();
@@ -513,7 +524,7 @@ const MatchSentencesPage = () => {
     drawLines();
 
     return () => observer.disconnect();
-  }, [matchedPairs, checkedResults, shuffledEn, shuffledVi, loading]);
+  }, [matchedPairs, checkedResults, shuffledEn, shuffledVi, loading, page]);
 
   // ============================================================
   // RENDER
@@ -521,6 +532,13 @@ const MatchSentencesPage = () => {
 
   const total = sentences.length;
   const allCorrect = score === matchedPairs.length;
+  const pageStart = (page - 1) * PAGE_SIZE;
+  const changePage = (next: number) => {
+    setSelectedEn(null);
+    setSelectedVi(null);
+    setPage(next);
+    window.scrollTo({ top: 0 });
+  };
 
   const renderCard = (item: ContentType, side: 'en' | 'vi') => {
     const match = matchedPairs.find(p => (side === 'en' ? p.enId : p.viId) === item.id);
@@ -593,7 +611,7 @@ const MatchSentencesPage = () => {
   };
 
   return (
-      <main className="match-page">
+      <main className="match-page ex-page">
         <div className="match-toolbar">
           <div className="match-inner">
             <div className="match-heading">
@@ -640,14 +658,24 @@ const MatchSentencesPage = () => {
 
                   <section className="match-column">
                     <h2>Tiếng Anh</h2>
-                    {shuffledEn.map((item) => renderCard(item, 'en'))}
+                    {shuffledEn.slice(pageStart, pageStart + PAGE_SIZE).map((item) => renderCard(item, 'en'))}
                   </section>
 
                   <section className="match-column">
                     <h2>Tiếng Việt</h2>
-                    {shuffledVi.map((item) => renderCard(item, 'vi'))}
+                    {shuffledVi.slice(pageStart, pageStart + PAGE_SIZE).map((item) => renderCard(item, 'vi'))}
                   </section>
                 </div>
+                <Pagination
+                  className="match-pages"
+                  align="center"
+                  current={page}
+                  pageSize={PAGE_SIZE}
+                  total={total}
+                  onChange={changePage}
+                  showSizeChanger={false}
+                  hideOnSinglePage
+                />
               </>
           )}
         </div>
