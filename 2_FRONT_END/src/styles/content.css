@@ -332,3 +332,83 @@ body:has(.content-container) {
   content-visibility: auto;
   contain-intrinsic-size: auto 130px;
 }
+
+/* ---------- Menu "Kiem tra" (hien ngoai khung bai hoc) ---------- */
+.study-menu .ant-dropdown-menu {
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(74, 46, 27, 0.18);
+}
+
+.study-menu .ant-dropdown-menu-item-group-title {
+  padding: 10px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a7d70;
+}
+
+/* Vach ngan giua cac nhom */
+.study-menu .ant-dropdown-menu-item-group + .ant-dropdown-menu-item-group {
+  margin-top: 6px;
+  border-top: 1px solid #ece4d9;
+}
+
+.study-menu .ant-dropdown-menu-item-group-list {
+  margin: 0;
+  padding: 0;
+}
+
+.study-menu .ant-dropdown-menu-item.study-item {
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+
+.study-menu .ant-dropdown-menu-item.study-item:hover {
+  background: #f4efe8;
+}
+
+.study-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.study-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+.study-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3d3322;
+}
+
+.study-text small {
+  display: block;
+  font-size: 12px;
+  color: #8a7d70;
+}
+
+/* Moi nhom 1 mau */
+.study-item.is-vocab .study-icon { background: #fdf0d5; color: #9a6200; }
+.study-item.is-sentence .study-icon { background: #e6f0fb; color: #1d5fa8; }
+.study-item.is-listen .study-icon { background: #e8f5e4; color: #2f7a1f; }
+.study-item.is-quiz .study-icon { background: #f3e8fb; color: #7a37a8; }
+
+/* Muc hoc tu la muc chinh nen co nen rieng */
+.study-menu .ant-dropdown-menu-item.study-item.is-vocab {
+  background: #fffaf0;
+}

@@ -5,10 +5,18 @@ import {
   FileWordOutlined,
   DownOutlined,
   CheckOutlined,
+  BulbOutlined,
+  CheckSquareOutlined,
+  CustomerServiceOutlined,
+  FormOutlined,
+  LinkOutlined,
+  OrderedListOutlined,
+  TranslationOutlined,
 } from '@ant-design/icons';
 import { Button, Segmented, notification, Dropdown } from 'antd';
 import { App } from 'antd';
 import React, { useState } from 'react';
+import { lessonFont } from '@/utils/fonts';
 import { runContentsExport, runWordGeneral, downloadSingleVolumeWord } from '@/utils/apiService';
 
 // ============================================================
@@ -33,6 +41,7 @@ export interface ContentToolbarProps {
   onMultipleChoice: () => void;
   onDictation: () => void;
   onTranslation: () => void;
+  onVocabulary: () => void;
   onInsertWord: () => void;
   volumeSlug: string | string[];
 }
@@ -57,6 +66,7 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
   onMultipleChoice,
   onDictation,
   onTranslation,
+  onVocabulary,
   onInsertWord,
   volumeSlug,
 }) => {
@@ -203,6 +213,62 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
       onClick: onToggleMissingWords,
     },
   ];
+  // Menu "Kiem tra": chia nhom, moi muc co so thu tu, bieu tuong va mo ta ngan
+  const studyGroups = [
+    {
+      title: 'Từ vựng',
+      tone: 'vocab',
+      entries: [
+        { title: 'Học từ & cụm từ', hint: 'Ghi nhớ từ mới trong bài', icon: <BulbOutlined />, onClick: onVocabulary },
+      ],
+    },
+    {
+      title: 'Luyện câu',
+      tone: 'sentence',
+      entries: [
+        { title: 'Ghép câu', hint: 'Nối câu Anh với câu Việt', icon: <LinkOutlined />, onClick: onMatchSentences },
+        { title: 'Sắp xếp câu', hint: 'Xếp các từ thành câu đúng', icon: <OrderedListOutlined />, onClick: onTest },
+        { title: 'Điền từ còn thiếu', hint: 'Hoàn thành chỗ trống', icon: <FormOutlined />, onClick: onFillBlanks },
+      ],
+    },
+    {
+      title: 'Nghe & dịch',
+      tone: 'listen',
+      entries: [
+        { title: 'Nghe viết toàn bộ câu', hint: 'Nghe audio rồi gõ lại', icon: <CustomerServiceOutlined />, onClick: onDictation },
+        { title: 'Dịch thuật', hint: 'Dịch câu Việt sang tiếng Anh', icon: <TranslationOutlined />, onClick: onTranslation },
+      ],
+    },
+    {
+      title: 'Trắc nghiệm',
+      tone: 'quiz',
+      entries: [
+        { title: 'Lựa chọn đáp án đúng', hint: 'Trả lời câu hỏi về bài', icon: <CheckSquareOutlined />, onClick: onMultipleChoice },
+      ],
+    },
+  ];
+  // So thu tu chay lien tuc qua cac nhom
+  const studyOrder = studyGroups.flatMap((group) => group.entries.map((entry) => entry.title));
+  const studyMenuItems = studyGroups.map((group) => ({
+    type: 'group' as const,
+    key: group.tone,
+    label: group.title,
+    children: group.entries.map((entry) => ({
+      key: entry.title,
+      className: `study-item is-${group.tone}`,
+      onClick: entry.onClick,
+      label: (
+        <div className="study-row">
+          <span className="study-icon">{entry.icon}</span>
+          <span className="study-text">
+            <strong>{studyOrder.indexOf(entry.title) + 1}. {entry.title}</strong>
+            <small>{entry.hint}</small>
+          </span>
+        </div>
+      ),
+    })),
+  }));
+
   return (
     <>
       {notifContextHolder}
@@ -238,41 +304,10 @@ const ContentToolbar: React.FC<ContentToolbarProps> = ({
 
         {/* Group 2: Học tập */}
         <Dropdown
-          menu={{
-            items: [
-              {
-                key: 'ghép câu',
-                label: '1. Ghép câu',
-                onClick: onMatchSentences,
-              },
-              {
-                key: 'sắp xếp câu',
-                label: '2. Sắp xếp câu',
-                onClick: onTest,
-              },
-              {
-                key: 'điền từ',
-                label: '3. Điền từ còn thiếu',
-                onClick: onFillBlanks,
-              },
-              {
-                key: 'nghe viết',
-                label: '4. Nghe viết toàn bộ câu',
-                onClick: onDictation,
-              },
-              {
-                key: 'dịch thuật',
-                label: '5. Dịch thuật',
-                onClick: onTranslation,
-              },
-              {
-                key: 'lựa chọn đáp án',
-                label: '6. Lựa chọn đáp án đúng',
-                onClick: onMultipleChoice,
-              },
-            ],
-          }}
+          menu={{ items: studyMenuItems }}
           trigger={['click']}
+          placement="bottom"
+          overlayClassName={`study-menu ${lessonFont.className}`}
         >
           <Button type="primary" icon={<CheckOutlined />}>
             Kiểm tra

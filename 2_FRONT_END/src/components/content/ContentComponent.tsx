@@ -843,6 +843,7 @@ const ContentComponent = ({
         onMultipleChoice={() => router.push(`/multiple-choice?volumeSlug=${volumeSlug}`)}
         onDictation={() => router.push(`/dictation?volumeSlug=${volumeSlug}`)}
         onTranslation={() => router.push(`/translation?volumeSlug=${volumeSlug}`)}
+        onVocabulary={() => router.push(`/vocabulary?volumeSlug=${volumeSlug}`)}
         onInsertWord={handleOpenInsert}
         volumeSlug={volumeSlug}
       />
