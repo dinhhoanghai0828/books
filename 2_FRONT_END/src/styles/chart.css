@@ -2,14 +2,13 @@
 
 .gc-page {
   min-height: 100vh;
-  padding: 24px 20px 48px;
+  padding: 20px clamp(10px, 1.6vw, 32px) 48px;
   background: #f8f6f3;
   color: #3b2a1c;
 }
 
 .gc-container {
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .gc-head {
@@ -156,6 +155,15 @@
   border-radius: 2px;
 }
 
+/* Chieu cao bieu do co gian theo chieu cao man hinh */
+.gc-plot-main {
+  height: clamp(260px, 52vh, 620px);
+}
+
+.gc-plot-small {
+  height: clamp(220px, 32vh, 380px);
+}
+
 .gc-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -196,12 +204,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .gc-stats {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
+}
 
+@media (max-width: 1024px) {
   .gc-grid-2 {
     grid-template-columns: 1fr;
     gap: 0;
@@ -210,7 +220,15 @@
 
 @media (max-width: 600px) {
   .gc-page {
-    padding: 14px 10px 32px;
+    padding-top: 14px;
+  }
+
+  .gc-head .ant-segmented {
+    width: 100%;
+  }
+
+  .gc-head .ant-segmented-item {
+    flex: 1;
   }
 
   .gc-card {
@@ -227,6 +245,7 @@
 
   .gc-actions,
   .gc-actions button,
+  .gc-price-filters,
   .gc-price-filters fieldset {
     width: 100%;
   }
